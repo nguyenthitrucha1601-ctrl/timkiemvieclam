@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-fixed": "#a1f4c8",
+          "on-secondary-fixed": "#002109",
+          "on-secondary-container": "#456d4b",
+          "inverse-surface": "#27313f",
+          "error": "#ba1a1a",
+          "on-primary-fixed": "#00210d",
+          "error-container": "#ffdad6",
+          "on-primary": "#ffffff",
+          "tertiary-fixed-dim": "#86d7ad",
+          "on-surface-variant": "#404941",
+          "on-primary-container": "#b7fac5",
+          "tertiary": "#005d3e",
+          "on-error": "#ffffff",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-high": "#e2ece4",
+          "on-secondary": "#ffffff",
+          "on-surface": "#121c2a",
+          "on-tertiary": "#ffffff",
+          "secondary": "#2d6a4f",
+          "background": "#f4f8f5",
+          "outline-variant": "#c0c9be",
+          "primary-fixed": "#aff2bd",
+          "on-primary-fixed-variant": "#0e522b",
+          "surface-container-highest": "#d8e6dc",
+          "secondary-container": "#d0f0db",
+          "inverse-primary": "#94d5a2",
+          "primary": "#1d5d35",
+          "surface-dim": "#d9e2db",
+          "on-error-container": "#93000a",
+          "primary-container": "#246b3e",
+          "outline": "#707970",
+          "inverse-on-surface": "#eaf1ff",
+          "surface-container": "#eaf3ec",
+          "surface-container-low": "#f2f7f3",
+          "surface-bright": "#f8f9ff",
+          "secondary-fixed-dim": "#a5d1a8",
+          "tertiary-container": "#1b4332",
+          "on-secondary-fixed-variant": "#284f2f",
+          "on-background": "#121c2a",
+          "primary-fixed-dim": "#94d5a2",
+          "surface": "#f4f8f5",
+          "surface-tint": "#2c6a40",
+          "on-tertiary-fixed-variant": "#005236",
+          "on-tertiary-fixed": "#002113",
+          "on-tertiary-container": "#a9fcd0",
+          "surface-variant": "#dbe5dc",
+          "secondary-fixed": "#c1eec2"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin": "2rem",
+          "space-lg": "1.5rem",
+          "space-xl": "2rem",
+          "space-xs": "0.25rem",
+          "gutter": "1.5rem",
+          "gutter-sm": "1rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "margin-mobile": "1rem"
+        },
+        "fontFamily": {
+          "body-sm": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "headline-xl-mobile": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+          "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+          "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "headline-md": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+          "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+          "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+          "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+          "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+        }
+      }
+    }
+  };
+</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(27,67,50,0.06)] border-b border-surface-variant/40"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-gutter"><div class="flex items-center gap-8"><a class="flex items-center gap-space-sm" data-path="trang-chu" href="#"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[22px]">work</span></div><span class="font-headline-md text-headline-md text-primary tracking-tight font-bold">JobConnect</span></a><nav class="hidden xl:flex items-center gap-6" data-active-classes="text-primary font-label-lg font-semibold"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="viec-lam" href="#">Việc làm</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="cong-ty" href="#">Công ty</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="cam-nang-nghe-nghiep" href="#">Cẩm nang nghề nghiệp</a><a aria-current="page" class="transition-colors py-space-xs text-primary font-label-lg font-semibold relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary" data-path="tao-cv" href="#">Tạo CV</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button aria-label="Tìm kiếm việc làm" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Thông báo tuyển dụng" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button></div><a class="hidden md:inline-flex items-center justify-center h-11 px-5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm hover:shadow transition-all" data-path="dang-tin-tuyen-dung" href="#">Đăng tin tuyển dụng</a><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ring-2 ring-primary-fixed"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden lg:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight font-semibold">Nguyễn Văn An</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Ứng viên</span></div><span class="material-symbols-outlined text-on-surface-variant text-[20px] hidden lg:inline-block">expand_more</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- Dynamic Career Ambient Background with Forest Green Palette -->
+<div class="relative w-full bg-surface-container-low pb-space-xl">
+<!-- Fluid Top Ribbon with Forest Green / Deep Pine Aesthetic -->
+<div class="relative w-full overflow-hidden bg-gradient-to-r from-[#1b4332] via-[#2d6a4f] to-[#406745] py-space-xl text-on-primary shadow-inner">
+<div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-tertiary-fixed/15 blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/3 -bottom-16 h-56 w-56 rounded-full bg-secondary-fixed/15 blur-2xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-lg">
+<!-- Profile Badge Segment -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-lg">
+<div class="relative">
+<img class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover shadow-xl ring-4 ring-tertiary-fixed/30" data-alt="Professional studio portrait headshot of a confident 30-year-old Vietnamese male software engineer named Nguyen Van An, clean navy blazer, modern tech office background with warm bokeh, cinematic soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3DRtdFkH7w4zOnd-_d12fMuJs9mUBVNKTfyySsgommO2hjzy77xzCb6j_7GLB-OfWViBm9HKE4vQi1ksAKT6l1pxA7QbgU1NVE3rNRe8eLImSSNKXamQivJ57rWtIyHjTFXhVzEl0Hmi7XfWnP4fXR4_kjUtpOBqlW6SK1CdfsDS-zYBsNxqgaRe6EGkyeGpTnpWndt0Vezdcfb0hW0jDlIBPZLYz25JMOVKnWG0L23Egl8XWaPqt"/>
+<span class="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-[#002109] shadow-md border-2 border-[#1b4332]" title="Tài khoản đã xác thực">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="space-y-space-xs">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg tracking-tight text-on-primary">Nguyễn Văn An</h1>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#143d2b] border border-tertiary-fixed/30 text-tertiary-fixed font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse"></span>
+                  Đang sẵn sàng nhận cơ hội mới
+                </div>
+</div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body-md text-body-md text-surface-container">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">terminal</span>
+                  Senior Frontend Developer
+                </span>
+<span class="hidden sm:inline opacity-40">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">location_on</span>
+                  TP. Hồ Chí Minh (Hybrid / Remote)
+                </span>
+<span class="hidden sm:inline opacity-40">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">work_history</span>
+                  6+ năm kinh nghiệm
+                </span>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="flex items-center gap-space-sm pt-2 lg:pt-0">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-lowest/15 hover:bg-surface-container-lowest/25 border border-tertiary-fixed/30 text-on-primary backdrop-blur-md font-label-lg text-label-lg transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+              Xem CV công khai
+            </button>
+<button class="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-tertiary-fixed text-[#00210d] font-label-lg text-label-lg hover:bg-tertiary-fixed-dim transition-all shadow-md font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+              Cập nhật hồ sơ
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Container with Subtle Negative Margin Elevation -->
+<div class="max-w-7xl mx-auto px-6 lg:px-12 -mt-8 relative z-20">
+<!-- Metric Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-space-xl">
+<!-- Metric 1: Jobs Applied -->
+<div class="p-6 rounded-xl bg-surface-container-lowest border border-surface-variant shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Việc làm đã nộp</p>
+<h2 class="font-headline-xl text-headline-xl text-primary mt-1">08</h2>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">send</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-variant/50 flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1 text-primary font-label-md text-label-md font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 2 Phỏng vấn
+            </span>
+<span>•</span>
+<span class="inline-flex items-center gap-1 text-tertiary font-label-md text-label-md font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 1 Đề nghị việc làm
+            </span>
+</div>
+</div>
+<!-- Metric 2: Saved Jobs -->
+<div class="p-6 rounded-xl bg-surface-container-lowest border border-surface-variant shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Đã lưu &amp; Theo dõi</p>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-1">14</h2>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-variant/50 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span>3 vị trí sắp hết hạn nộp</span>
+<a class="text-primary font-label-md text-label-md hover:underline font-semibold" href="#">Xem ngay</a>
+</div>
+</div>
+<!-- Metric 3: Profile Views -->
+<div class="p-6 rounded-xl bg-surface-container-lowest border border-surface-variant shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Lượt xem hồ sơ</p>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-1">128</h2>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">visibility</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-variant/50 flex items-center gap-2 font-body-sm text-body-sm">
+<span class="inline-flex items-center text-primary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +18%
+            </span>
+<span class="text-on-surface-variant">so với 7 ngày trước</span>
+</div>
+</div>
+<!-- Metric 4: Profile Strength with SVG Radial Dial -->
+<div class="p-6 rounded-xl bg-surface-container-lowest border border-surface-variant shadow-sm hover:shadow-md transition-all flex items-center justify-between">
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">Độ hoàn thiện</p>
+<div class="font-headline-xl text-headline-xl text-primary">90%</div>
+<span class="inline-block px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Rất xuất sắc</span>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center">
+<!-- Inline SVG Progress Gauge in Forest Green -->
+<svg class="w-16 h-16 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="90, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="material-symbols-outlined absolute text-[20px] text-primary">done_all</span>
+</div>
+</div>
+</div>
+<!-- Dashboard Main Mosaic Architecture -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Left Content Column (Applications & Recommendations) -->
+<div class="xl:col-span-8 space-y-space-xl">
+<!-- Section 1: Application Tracking Table -->
+<div class="bg-surface-container-lowest rounded-xl p-6 lg:p-8 shadow-sm border border-surface-variant/60">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[26px]">folder_managed</span>
+                  Theo dõi đơn ứng tuyển
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Cập nhật tiến trình tuyển dụng thời gian thực từ các doanh nghiệp</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-primary bg-secondary-container px-3 py-1.5 rounded-lg font-semibold">8 hồ sơ hoạt động</span>
+<button class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" title="Bộ lọc nâng cao" type="button">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Application Items List -->
+<div class="space-y-3">
+<!-- Item 1: Offer Received -->
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container border border-surface-variant/40 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-4 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm flex-shrink-0 shadow-sm">
+                    V
+                  </div>
+<div class="min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate hover:text-primary transition-colors cursor-pointer">
+                      Lead Frontend Engineer (NextJS / Design System)
+                    </h4>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant mt-0.5">
+<span class="font-semibold text-on-surface">VNG Tech Hub</span>
+<span>•</span>
+<span>Nộp ngày: 18/02/2025</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end w-full md:w-auto gap-4 flex-shrink-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-primary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">celebration</span>
+                    Đã nhận Offer
+                  </span>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary border border-primary/20 font-label-md text-label-md shadow-sm hover:bg-primary hover:text-on-primary transition-all font-semibold" type="button">
+<span>Xem Offer</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Item 2: Interview Round 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container border border-surface-variant/40 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-4 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest text-primary flex items-center justify-center font-headline-sm text-headline-sm flex-shrink-0">
+                    O
+                  </div>
+<div class="min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate hover:text-primary transition-colors cursor-pointer">
+                      Senior React / TypeScript Architect
+                    </h4>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant mt-0.5">
+<span class="font-semibold text-on-surface">One Mount Group</span>
+<span>•</span>
+<span>Nộp ngày: 22/02/2025</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end w-full md:w-auto gap-4 flex-shrink-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-[#00210d] font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+                    Phỏng vấn Vòng 1 (14:30 28/02)
+                  </span>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary border border-surface-variant font-label-md text-label-md shadow-sm hover:bg-surface-container transition-all font-semibold" type="button">
+<span>Vào phòng họp</span>
+<span class="material-symbols-outlined text-[16px]">videocam</span>
+</button>
+</div>
+</div>
+<!-- Item 3: Viewed -->
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container border border-surface-variant/40 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-4 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container text-on-surface-variant flex items-center justify-center font-headline-sm text-headline-sm flex-shrink-0">
+                    F
+                  </div>
+<div class="min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate hover:text-primary transition-colors cursor-pointer">
+                      Staff Web Frontend Developer (Micro-frontend)
+                    </h4>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant mt-0.5">
+<span class="font-semibold text-on-surface">FPT Software Global</span>
+<span>•</span>
+<span>Nộp ngày: 24/02/2025</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end w-full md:w-auto gap-4 flex-shrink-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">mark_email_read</span>
+                    HR đã xem hồ sơ
+                  </span>
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors" title="Chi tiết đơn nộp" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Item 4: Submitted -->
+<div class="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container border border-surface-variant/40 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-center gap-4 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-secondary flex items-center justify-center font-headline-sm text-headline-sm flex-shrink-0">
+                    T
+                  </div>
+<div class="min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate hover:text-primary transition-colors cursor-pointer">
+                      Senior Frontend Engineer (Fintech Experience)
+                    </h4>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant mt-0.5">
+<span class="font-semibold text-on-surface">Techcombank Digital</span>
+<span>•</span>
+<span>Nộp ngày: 25/02/2025</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end w-full md:w-auto gap-4 flex-shrink-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-outline font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">hourglass_top</span>
+                    Đang xử lý đơn
+                  </span>
+<button class="p-2 rounded-lg text-on-surface-variant hover:text-primary transition-colors" title="Chi tiết đơn nộp" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Table Footer Indicator -->
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Hiển thị 4 trên 8 đơn ứng tuyển</span>
+<a class="inline-flex items-center gap-1 text-primary font-label-lg text-label-lg hover:underline font-semibold" href="#">
+                Xem toàn bộ lịch sử ứng tuyển
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Section 2: AI Recommended Jobs -->
+<div class="bg-surface-container-lowest rounded-xl p-6 lg:p-8 shadow-sm border border-surface-variant/60">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+<div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container text-primary font-label-sm text-label-sm mb-2 font-semibold">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                  AI MATCHING 95%+
+                </div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Việc làm gợi ý theo năng lực của bạn</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Phân tích tự động dựa trên kỹ năng React, TypeScript &amp; kiến trúc Web quy mô lớn</p>
+</div>
+<a class="text-primary font-label-lg text-label-lg hover:underline inline-flex items-center gap-1 self-start sm:self-auto font-semibold" href="#">
+                Tất cả việc làm phù hợp
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Job Card 1 -->
+<div class="p-5 rounded-xl bg-surface-container-low hover:bg-surface-container hover:-translate-y-1 border border-surface-variant/40 transition-all flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest border border-surface-variant/50 flex items-center justify-center text-primary font-bold shadow-sm">
+                      GR
+                    </div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-semibold">
+                      98% Match
+                    </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 hover:text-primary cursor-pointer">
+                    Principal React Engineer
+                  </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Grab R&amp;D Center Vietnam</p>
+<div class="mt-4 space-y-2">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-primary font-semibold">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+                      $3,200 - $4,200 Net
+                    </div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                      Quận 7, TP. HCM (2 ngày WFH)
+                    </div>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-4">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">React 19</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">TypeScript</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">GraphQL</span>
+</div>
+</div>
+<div class="mt-6 pt-4 flex items-center gap-2">
+<button class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md text-center transition-all shadow-sm font-semibold" type="button">
+                    Ứng tuyển 1-Click
+                  </button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Lưu việc làm" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="p-5 rounded-xl bg-surface-container-low hover:bg-surface-container hover:-translate-y-1 border border-surface-variant/40 transition-all flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest border border-surface-variant/50 flex items-center justify-center text-primary font-bold shadow-sm">
+                      TK
+                    </div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-semibold">
+                      96% Match
+                    </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 hover:text-primary cursor-pointer">
+                    Senior Next.js Developer
+                  </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Tiki E-commerce Platform</p>
+<div class="mt-4 space-y-2">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-primary font-semibold">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+                      55 - 75 Triệu VNĐ
+                    </div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                      Bình Thạnh, TP. HCM
+                    </div>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-4">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Next.js</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">SSR/SSG</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tailwind</span>
+</div>
+</div>
+<div class="mt-6 pt-4 flex items-center gap-2">
+<button class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md text-center transition-all shadow-sm font-semibold" type="button">
+                    Ứng tuyển 1-Click
+                  </button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Lưu việc làm" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<!-- Job Card 3 -->
+<div class="p-5 rounded-xl bg-surface-container-low hover:bg-surface-container hover:-translate-y-1 border border-surface-variant/40 transition-all flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-start justify-between mb-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest border border-surface-variant/50 flex items-center justify-center text-primary font-bold shadow-sm">
+                      ST
+                    </div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-semibold">
+                      95% Match
+                    </span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface line-clamp-1 hover:text-primary cursor-pointer">
+                    Frontend Tech Lead
+                  </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">SeaMoney Fintech Global</p>
+<div class="mt-4 space-y-2">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-primary font-semibold">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+                      $3,500 - $4,800 Net
+                    </div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                      100% Remote (Hà Nội/HCM)
+                    </div>
+</div>
+<div class="flex flex-wrap gap-1.5 mt-4">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Architecture</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">CI/CD</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Performance</span>
+</div>
+</div>
+<div class="mt-6 pt-4 flex items-center gap-2">
+<button class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md text-center transition-all shadow-sm font-semibold" type="button">
+                    Ứng tuyển 1-Click
+                  </button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Lưu việc làm" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Content Column (CV Management, Career Intelligence & Tools) -->
+<div class="xl:col-span-4 space-y-space-xl">
+<!-- CV Management Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 lg:p-8 shadow-sm border border-surface-variant/60">
+<div class="flex items-center justify-between mb-5">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">description</span>
+                Quản lý CV ứng tuyển
+              </h3>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-primary font-semibold">
+                1/3 Bản CV
+              </span>
+</div>
+<!-- Primary Active CV Preview Box -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-surface-variant/40 shadow-sm">
+<div class="flex items-start gap-3">
+<div class="w-12 h-14 rounded-lg bg-error-container text-error flex flex-col items-center justify-center flex-shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+<span class="font-label-sm text-[9px] uppercase tracking-tighter font-bold">PDF</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold truncate" title="Nguyen_Van_An_Senior_Frontend.pdf">
+                      Nguyen_Van_An_Senior_Frontend.pdf
+                    </h4>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-semibold">
+                      CV Mặc định
+                    </span>
+<span class="font-body-sm text-[12px] text-on-surface-variant">1.4 MB</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">history</span> Cập nhật 3 ngày trước
+                  </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-2 gap-2 mt-4 pt-3">
+<button class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors shadow-sm border border-surface-variant/40" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">download</span>
+                  Tải xuống
+                </button>
+<button class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors shadow-sm border border-surface-variant/40" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">edit</span>
+                  Chỉnh sửa
+                </button>
+</div>
+</div>
+<!-- Create New CV Trigger -->
+<button class="mt-4 w-full py-3 rounded-xl bg-secondary-container hover:bg-primary hover:text-on-primary text-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all font-semibold" type="button">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+              Tạo bản CV mới với AI Builder
+            </button>
+</div>
+<!-- AI CV Optimization Recommendation (Forest Gradient) -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#1b4332] via-[#2d6a4f] to-[#123124] p-6 text-on-tertiary shadow-md">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-tertiary-fixed/15 blur-xl pointer-events-none"></div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm uppercase tracking-wider text-tertiary-fixed mb-2 font-semibold">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+              Trợ lý AI Tối ưu CV
+            </div>
+<h4 class="font-headline-sm text-headline-sm text-on-tertiary mb-2">
+              Gợi ý cải thiện độ phù hợp
+            </h4>
+<p class="font-body-md text-body-md text-surface-container-high leading-relaxed">
+              “Thêm chứng chỉ <strong class="text-tertiary-fixed font-semibold">AWS Certified Cloud Practitioner</strong> hoặc chứng chỉ Next.js để tăng <span class="text-tertiary-fixed font-bold">+35%</span> cơ hội lọt qua vòng quét ATS của các tập đoàn đa quốc gia.”
+            </p>
+<div class="mt-5 pt-3 flex items-center justify-between border-t border-white/10">
+<a class="inline-flex items-center gap-1 text-tertiary-fixed font-label-md text-label-md hover:underline font-semibold" href="#">
+                Áp dụng gợi ý ngay
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+<span class="font-label-sm text-label-sm text-surface-container-high">ATS Score: 88/100</span>
+</div>
+</div>
+<!-- Weekly Skill Radar / Growth Snapshot -->
+<div class="bg-surface-container-lowest rounded-xl p-6 lg:p-8 shadow-sm border border-surface-variant/60 space-y-4">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">insights</span>
+                Nhu cầu kỹ năng thị trường
+              </h4>
+<span class="font-label-sm text-label-sm text-primary bg-secondary-container px-2 py-0.5 rounded font-semibold">Tuần này</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Top công nghệ các nhà tuyển dụng tìm kiếm từ hồ sơ của bạn:</p>
+<div class="space-y-3">
+<div>
+<div class="flex items-center justify-between font-label-md text-label-md mb-1">
+<span class="text-on-surface">React &amp; Next.js 14+</span>
+<span class="text-primary font-semibold">94% Nhu cầu cao</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container">
+<div class="h-2 rounded-full bg-primary" style="width: 94%;"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between font-label-md text-label-md mb-1">
+<span class="text-on-surface">TypeScript &amp; Clean Architecture</span>
+<span class="text-secondary font-semibold">88% Phù hợp</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container">
+<div class="h-2 rounded-full bg-secondary" style="width: 88%;"></div>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between font-label-md text-label-md mb-1">
+<span class="text-on-surface">Micro-Frontend &amp; Module Federation</span>
+<span class="text-primary font-semibold">72% Đang tăng</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container">
+<div class="h-2 rounded-full bg-[#38764b]" style="width: 72%;"></div>
+</div>
+</div>
+</div>
+<!-- Profile Privacy & Broadcast Setting -->
+<div class="pt-4 mt-2 border-t border-surface-variant/40">
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Bật chế độ tìm việc ẩn danh</p>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Ẩn hồ sơ với công ty hiện tại của bạn</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Career Consultant Support Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-variant/60 flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[26px]">support_agent</span>
+</div>
+<div class="min-w-0 flex-1">
+<h5 class="font-label-lg text-label-lg text-on-surface font-semibold">Cần cố vấn lương &amp; phỏng vấn?</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kết nối 1-1 với Chuyên gia Headhunter JobConnect</p>
+</div>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary text-primary transition-all flex-shrink-0" title="Đặt lịch hẹn" type="button">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(27,67,50,0.03)] border-t border-surface-variant/40"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter mb-space-xl"><div class="lg:col-span-2 space-y-space-md pr-space-md"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">work</span></div><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">JobConnect</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Hệ sinh thái kết nối nhân tài và doanh nghiệp hàng đầu tại Việt Nam. Tìm kiếm việc làm chuẩn xác, tạo CV chuyên nghiệp và bứt phá sự nghiệp.</p><div class="flex items-center gap-space-md text-on-surface-variant"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">support_agent</span><span class="font-label-md text-label-md">Hotline: (028) 7109 8888</span></div><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">mail</span><span class="font-label-md text-label-md">lienhe@jobconnect.vn</span></div></div></div><div class="space-y-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface">Dành cho ứng viên</h3><ul class="space-y-space-xs"><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Việc làm mới nhất</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="tao-cv" href="#">Mẫu CV tiếng Việt</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="cam-nang-nghe-nghiep" href="#">Cẩm nang phỏng vấn</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Khảo sát lương 2025</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface">Nhà tuyển dụng</h3><ul class="space-y-space-xs"><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="dang-tin-tuyen-dung" href="#">Đăng tin tuyển dụng</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="cong-ty" href="#">Tìm hồ sơ ứng viên</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="cong-ty" href="#">Giải pháp nhân sự</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="cong-ty" href="#">Báo cáo thị trường IT</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface">Ngành nghề hot</h3><ul class="space-y-space-xs"><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Công nghệ thông tin</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Tài chính - Ngân hàng</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Marketing - Truyền thông</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Bán hàng - Kinh doanh</a></li></ul></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 JobConnect Vietnam Corporation. Tất cả quyền được bảo lưu.</p><div class="flex items-center gap-space-lg"><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" data-path="cam-nang-nghe-nghiep" href="#">Điều khoản sử dụng</a><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" data-path="cam-nang-nghe-nghiep" href="#">Chính sách bảo mật</a><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" data-path="cam-nang-nghe-nghiep" href="#">Quy chế hoạt động</a></div></div></div></footer></body></html>

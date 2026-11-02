@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary": "#1d5d35",
+          "primary-container": "#2e7d32",
+          "primary-dark": "#1b4332",
+          "primary-emerald": "#2d6a4f",
+          "primary-btn": "#38764b",
+          "on-primary": "#ffffff",
+          "secondary": "#2d6a4f",
+          "secondary-container": "#e8f5e9",
+          "on-secondary-container": "#1d5d35",
+          "background": "#f4f6f8",
+          "surface": "#ffffff",
+          "surface-container": "#f1f5f2",
+          "surface-container-low": "#f8fbf9",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-high": "#e5ede7",
+          "on-surface": "#1b251d",
+          "on-surface-variant": "#526356",
+          "outline": "#8a9e8f",
+          "outline-variant": "#d5dfd7",
+          "error": "#d32f2f",
+          "error-container": "#ffebee",
+          "on-error-container": "#c62828"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "fontFamily": {
+          "sans": ["Plus Jakarta Sans", "sans-serif"]
+        }
+      }
+    }
+  }
+</script></head><body class="bg-[#f5f7f5] font-sans text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100 shadow-xs"><div class="h-18 max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between gap-4 py-3"><div class="flex items-center gap-8"><a class="flex items-center gap-2.5" data-path="trang-chu" href="#"><div class="w-10 h-10 rounded-lg bg-[#2d6a4f] flex items-center justify-center text-white shadow-xs"><span class="material-symbols-outlined text-[24px]">work</span></div><div class="flex flex-col"><span class="font-bold text-[22px] text-[#1b4332] tracking-tight leading-none">job<span class="text-[#2d6a4f]">portal</span></span><span class="text-[9px] uppercase tracking-wider text-gray-500 font-semibold mt-0.5">Tìm việc · Tuyển dụng</span></div></a><nav class="hidden xl:flex items-center gap-6"><a aria-current="page" class="transition-colors py-1 text-[#2d6a4f] font-semibold text-[14px]" data-path="viec-lam" href="#">Việc làm</a><a class="text-[14px] font-medium text-gray-600 hover:text-[#2d6a4f] transition-colors py-1" data-path="cong-ty" href="#">Doanh nghiệp</a><a class="text-[14px] font-medium text-gray-600 hover:text-[#2d6a4f] transition-colors py-1" data-path="dich-vu" href="#">Dịch vụ tuyển dụng</a><a class="text-[14px] font-medium text-gray-600 hover:text-[#2d6a4f] transition-colors py-1" data-path="goc-nghe-nghiep" href="#">Góc nghề nghiệp</a></nav></div><div class="flex items-center gap-3"><a class="font-semibold text-[14px] text-gray-700 hover:text-[#2d6a4f] px-3 py-2 transition-colors" href="#">Đăng nhập</a><a class="inline-flex items-center justify-center h-10 px-5 rounded-lg bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-semibold text-[14px] shadow-xs transition-colors" data-path="dang-tin-tuyen-dung" href="#">Tạo tài khoản</a><div class="flex items-center gap-2 pl-2 border-l border-gray-200"><div class="w-8 h-8 rounded-full bg-[#e8f5e9] text-[#2d6a4f] flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">person</span></div><span class="material-symbols-outlined text-gray-400 text-[18px] hidden lg:inline-block">expand_more</span></div></div></div></header><main class="w-full pt-16 bg-[#f5f7f5] min-h-[calc(100vh-64px)]"><div class="flex flex-col w-full">
+<!-- Top Green Banner with Integrated Search Input Bar matching sample image -->
+<section class="w-full bg-[#2d6a4f] py-6 px-6 lg:px-12 shadow-inner">
+<div class="max-w-7xl mx-auto">
+<div class="bg-white rounded-xl shadow-md p-1.5 flex flex-col md:flex-row items-center gap-2">
+<!-- Input Keyword -->
+<div class="flex-1 flex items-center px-4 w-full h-11 border-b md:border-b-0 md:border-r border-gray-100">
+<span class="material-symbols-outlined text-gray-400 text-[22px] mr-3">search</span>
+<input class="w-full bg-transparent text-[14px] text-gray-800 placeholder-gray-400 focus:outline-none" placeholder="Vị trí tuyển dụng, tên công ty..." type="text" value="Senior Frontend Developer"/>
+</div>
+<!-- Location Selector -->
+<div class="w-full md:w-64 flex items-center px-4 h-11 justify-between cursor-pointer border-b md:border-b-0 border-gray-100">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-gray-400 text-[20px]">location_on</span>
+<span class="text-[14px] text-gray-700 truncate">TP. Hồ Chí Minh</span>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-[18px]">expand_more</span>
+</div>
+<!-- Submit Button -->
+<button class="w-full md:w-auto h-11 px-7 rounded-lg bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-semibold text-[14px] flex items-center justify-center gap-2 transition-all shadow-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<span>Tìm kiếm</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Breadcrumb bar -->
+<div class="max-w-7xl mx-auto px-6 lg:px-12 pt-4 pb-2 w-full">
+<nav class="flex items-center gap-2 text-[12px] text-gray-500">
+<a class="hover:text-[#2d6a4f] transition-colors" href="#">Trang chủ</a>
+<span class="text-gray-300">/</span>
+<span class="text-gray-700 font-medium">Tìm việc làm</span>
+</nav>
+</div>
+<!-- Main Content Workspace: Sidebar & Feed -->
+<section class="w-full pb-12">
+<div class="max-w-7xl mx-auto px-6 lg:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Filter Sidebar matching Reference Design -->
+<aside class="lg:col-span-4 xl:col-span-3 space-y-4 sticky top-24">
+<div class="bg-white rounded-xl p-5 border border-gray-200/80 shadow-xs space-y-5">
+<!-- Filter Header -->
+<div class="flex items-center justify-between pb-3 border-b border-gray-100">
+<div class="flex items-center gap-2 text-[#1b4332] font-semibold text-[16px]">
+<span class="material-symbols-outlined text-[#2d6a4f] text-[20px]">tune</span>
+<span>Lọc nâng cao</span>
+</div>
+<button class="text-[12px] text-gray-400 hover:text-[#2d6a4f] transition-colors" type="button">
+                Đặt lại
+              </button>
+</div>
+<!-- Filter Section: Ngành nghề -->
+<div class="space-y-2.5">
+<span class="font-bold text-[14px] text-gray-800 block">Ngành nghề</span>
+<div class="space-y-2 text-[13px]">
+<label class="flex items-center gap-2.5 cursor-pointer text-gray-700 hover:text-[#2d6a4f]">
+<input checked="" class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="industry" type="radio"/>
+<span>Tất cả ngành nghề</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer text-[#2d6a4f] font-semibold">
+<input class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="industry" type="radio"/>
+<span>Công nghệ thông tin</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer text-gray-700 hover:text-[#2d6a4f]">
+<input class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="industry" type="radio"/>
+<span>Dịch vụ khách hàng</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer text-gray-700 hover:text-[#2d6a4f]">
+<input class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="industry" type="radio"/>
+<span>Marketing</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer text-gray-700 hover:text-[#2d6a4f]">
+<input class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="industry" type="radio"/>
+<span>Nhân sự</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer text-gray-700 hover:text-[#2d6a4f]">
+<input class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="industry" type="radio"/>
+<span>Thiết kế</span>
+</label>
+</div>
+</div>
+<!-- Filter Section: Hình thức làm việc -->
+<div class="space-y-2.5 pt-3 border-t border-gray-100">
+<span class="font-bold text-[14px] text-gray-800 block">Hình thức làm việc</span>
+<div class="space-y-2 text-[13px]">
+<label class="flex items-center gap-2.5 cursor-pointer text-[#2d6a4f] font-semibold">
+<input checked="" class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="work_type" type="radio"/>
+<span>Tất cả hình thức</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer text-gray-700 hover:text-[#2d6a4f]">
+<input class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="work_type" type="radio"/>
+<span>Tại văn phòng</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer text-gray-700 hover:text-[#2d6a4f]">
+<input class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="work_type" type="radio"/>
+<span>Linh hoạt (Hybrid)</span>
+</label>
+<label class="flex items-center gap-2.5 cursor-pointer text-gray-700 hover:text-[#2d6a4f]">
+<input class="w-4 h-4 text-[#2d6a4f] focus:ring-0 accent-[#2d6a4f] cursor-pointer" name="work_type" type="radio"/>
+<span>Từ xa (Remote)</span>
+</label>
+</div>
+</div>
+<!-- Filter Section: Mức lương mong muốn -->
+<div class="space-y-2.5 pt-3 border-t border-gray-100">
+<span class="font-bold text-[14px] text-gray-800 block">Mức lương mong muốn</span>
+<div class="relative">
+<select class="w-full h-10 px-3 bg-white border border-gray-200 rounded-lg text-[13px] text-gray-700 focus:outline-none focus:border-[#2d6a4f] appearance-none cursor-pointer">
+<option>Tất cả mức lương</option>
+<option>Dưới 15 triệu</option>
+<option selected="">25 - 40 triệu</option>
+<option>Trên 40 triệu</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-gray-400 pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Filter Section: Kinh nghiệm -->
+<div class="space-y-2.5 pt-3 border-t border-gray-100">
+<span class="font-bold text-[14px] text-gray-800 block">Kinh nghiệm</span>
+<input class="w-full h-10 px-3 bg-white border border-gray-200 rounded-lg text-[13px] text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#2d6a4f]" placeholder="Ví dụ: 3 - 5 năm" type="text" value="3 - 5 năm"/>
+</div>
+<!-- Filter Action CTA Buttons -->
+<div class="pt-2">
+<button class="w-full py-2.5 rounded-lg bg-[#2d6a4f] text-white font-semibold text-[13px] shadow-xs hover:bg-[#1b4332] transition-all flex items-center justify-center gap-2" type="button">
+<span>Áp dụng bộ lọc</span>
+</button>
+</div>
+</div>
+<!-- Career Insight Mini Banner -->
+<div class="bg-[#e8f5e9] border border-[#c8e6c9] rounded-xl p-4 text-[#1b4332] space-y-2">
+<div class="flex items-center gap-1.5 text-[#2d6a4f] font-semibold text-[13px]">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span>Xu hướng IT 2025</span>
+</div>
+<p class="text-[12px] text-gray-600 leading-relaxed">Nhu cầu tuyển dụng Senior Frontend tăng 34% tại TP.HCM trong Q1.</p>
+</div>
+</aside>
+<!-- Right Job Listings Feed matching sample screenshot -->
+<div class="lg:col-span-8 xl:col-span-9 space-y-4">
+<!-- Top Intro Card -->
+<div class="bg-white rounded-xl p-6 border border-gray-200/80 shadow-xs relative">
+<div class="flex justify-between items-start">
+<div class="space-y-1.5 max-w-xl">
+<h1 class="text-[22px] font-bold text-gray-900 tracking-tight">Tìm việc làm phù hợp với bạn</h1>
+<p class="text-[13px] text-gray-500">Khám phá cơ hội từ doanh nghiệp hàng đầu. Chủ động chọn bước tiếp theo trong sự nghiệp.</p>
+</div>
+<div class="w-10 h-10 rounded-xl bg-[#e8f5e9] text-[#2d6a4f] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">description</span>
+</div>
+</div>
+<!-- Quick search tag pills -->
+<div class="flex items-center gap-2 mt-4 flex-wrap">
+<span class="text-[12px] text-gray-500 font-medium">Tìm kiếm nhanh:</span>
+<button class="px-3 py-1 rounded-md bg-gray-100 hover:bg-[#e8f5e9] hover:text-[#2d6a4f] text-[12px] text-gray-700 transition-colors" type="button">React</button>
+<button class="px-3 py-1 rounded-md bg-gray-100 hover:bg-[#e8f5e9] hover:text-[#2d6a4f] text-[12px] text-gray-700 transition-colors" type="button">Marketing</button>
+<button class="px-3 py-1 rounded-md bg-gray-100 hover:bg-[#e8f5e9] hover:text-[#2d6a4f] text-[12px] text-gray-700 transition-colors" type="button">Nhân sự</button>
+<button class="px-3 py-1 rounded-md bg-[#e8f5e9] text-[#2d6a4f] font-medium text-[12px]" type="button">TypeScript</button>
+</div>
+</div>
+<!-- Results Counter & Sort bar -->
+<div class="flex items-center justify-between px-2 pt-1">
+<div class="text-[13px] text-gray-600">
+              Tìm thấy <span class="font-bold text-[#2d6a4f]">148</span> việc làm phù hợp
+            </div>
+<div class="flex items-center gap-1.5 text-[12px] text-gray-500">
+<span class="material-symbols-outlined text-[#2d6a4f] text-[16px]">check</span>
+<span>Ưu tiên tin mới</span>
+</div>
+</div>
+<!-- Job Cards Feed List -->
+<div class="space-y-3">
+<!-- Card 1 -->
+<article class="bg-white rounded-xl p-5 border border-gray-200/80 shadow-xs hover:border-[#2d6a4f]/50 hover:shadow-sm transition-all group relative">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0">
+<!-- Company Logo Thumbnail with AD style initials / emblem -->
+<div class="w-14 h-14 rounded-lg bg-[#f0f4f1] border border-gray-200/70 flex flex-col items-center justify-center shrink-0">
+<span class="font-bold text-[#2d6a4f] text-[18px] leading-tight">VN</span>
+<span class="text-[8px] uppercase font-bold text-gray-400 tracking-wider">FINTECH</span>
+</div>
+<div class="space-y-1 min-w-0">
+<h2 class="font-bold text-[16px] text-gray-900 group-hover:text-[#2d6a4f] transition-colors truncate">
+                      Senior Frontend Developer (React, TypeScript &amp; Micro-frontends)
+                    </h2>
+<p class="text-[12px] text-gray-500 font-medium">VNG DIGITAL FINTECH CORP</p>
+<div class="flex items-center gap-4 text-[12px] text-gray-500 pt-1 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">location_on</span> Cần Thơ / TP.HCM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">apartment</span> Tại văn phòng &amp; Hybrid</span>
+</div>
+<div class="flex items-center gap-1.5 pt-2 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">IT - Phần mềm</span>
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">3 - 5 năm</span>
+<span class="px-2 py-0.5 rounded bg-[#e8f5e9] text-[#2d6a4f] font-medium text-[11px]">Đang tuyển</span>
+</div>
+</div>
+</div>
+<!-- Right Side: Salary & Bookmark -->
+<div class="flex flex-col items-end justify-between h-24 shrink-0">
+<span class="font-bold text-[16px] text-[#2d6a4f] tracking-tight">35–50 triệu</span>
+<div class="flex items-center gap-2">
+<span class="text-[11px] text-gray-400">Mới đăng</span>
+<button aria-label="Lưu việc làm" class="text-gray-400 hover:text-[#2d6a4f] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-white rounded-xl p-5 border border-gray-200/80 shadow-xs hover:border-[#2d6a4f]/50 hover:shadow-sm transition-all group relative">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0">
+<div class="w-14 h-14 rounded-lg bg-[#f0f4f1] border border-gray-200/70 flex flex-col items-center justify-center shrink-0">
+<span class="font-bold text-[#2d6a4f] text-[18px] leading-tight">NX</span>
+<span class="text-[8px] uppercase font-bold text-gray-400 tracking-wider">GLOBAL</span>
+</div>
+<div class="space-y-1 min-w-0">
+<h2 class="font-bold text-[16px] text-gray-900 group-hover:text-[#2d6a4f] transition-colors truncate">
+                      Lead Web Engineer - Frontend Architecture (React/NextJS)
+                    </h2>
+<p class="text-[12px] text-gray-500 font-medium">NEXUS GLOBAL TECHNOLOGIES VN</p>
+<div class="flex items-center gap-4 text-[12px] text-gray-500 pt-1 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">location_on</span> Toàn quốc</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">public</span> Từ xa (Remote 100%)</span>
+</div>
+<div class="flex items-center gap-1.5 pt-2 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">Next.js 14</span>
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">Architecture</span>
+<span class="px-2 py-0.5 rounded bg-[#e8f5e9] text-[#2d6a4f] font-medium text-[11px]">Đang tuyển</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between h-24 shrink-0">
+<span class="font-bold text-[16px] text-[#2d6a4f] tracking-tight">50–75 triệu</span>
+<div class="flex items-center gap-2">
+<span class="text-[11px] text-gray-400">4 giờ trước</span>
+<button aria-label="Lưu việc làm" class="text-gray-400 hover:text-[#2d6a4f] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-white rounded-xl p-5 border border-gray-200/80 shadow-xs hover:border-[#2d6a4f]/50 hover:shadow-sm transition-all group relative">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0">
+<div class="w-14 h-14 rounded-lg bg-[#f0f4f1] border border-gray-200/70 flex flex-col items-center justify-center shrink-0">
+<span class="font-bold text-[#2d6a4f] text-[18px] leading-tight">TK</span>
+<span class="text-[8px] uppercase font-bold text-gray-400 tracking-wider">RETAIL</span>
+</div>
+<div class="space-y-1 min-w-0">
+<h2 class="font-bold text-[16px] text-gray-900 group-hover:text-[#2d6a4f] transition-colors truncate">
+                      Senior UI/UX Frontend Specialist (Design Systems &amp; React)
+                    </h2>
+<p class="text-[12px] text-gray-500 font-medium">TIKI RETAIL PLATFORM</p>
+<div class="flex items-center gap-4 text-[12px] text-gray-500 pt-1 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">location_on</span> Quận 3, TP.HCM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">apartment</span> Tại văn phòng</span>
+</div>
+<div class="flex items-center gap-1.5 pt-2 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">Design Tokens</span>
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">React</span>
+<span class="px-2 py-0.5 rounded bg-[#e8f5e9] text-[#2d6a4f] font-medium text-[11px]">Đang tuyển</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between h-24 shrink-0">
+<span class="font-bold text-[16px] text-[#2d6a4f] tracking-tight">28–42 triệu</span>
+<div class="flex items-center gap-2">
+<span class="text-[11px] text-gray-400">5 giờ trước</span>
+<button aria-label="Lưu việc làm" class="text-gray-400 hover:text-[#2d6a4f] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="bg-white rounded-xl p-5 border border-gray-200/80 shadow-xs hover:border-[#2d6a4f]/50 hover:shadow-sm transition-all group relative">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0">
+<div class="w-14 h-14 rounded-lg bg-[#f0f4f1] border border-gray-200/70 flex flex-col items-center justify-center shrink-0">
+<span class="font-bold text-[#2d6a4f] text-[18px] leading-tight">KM</span>
+<span class="text-[8px] uppercase font-bold text-gray-400 tracking-wider">SOLUTIONS</span>
+</div>
+<div class="space-y-1 min-w-0">
+<h2 class="font-bold text-[16px] text-gray-900 group-hover:text-[#2d6a4f] transition-colors truncate">
+                      Senior Frontend Engineer (React/Vue - Khách hàng Singapore)
+                    </h2>
+<p class="text-[12px] text-gray-500 font-medium">KMS SOLUTIONS VIETNAM</p>
+<div class="flex items-center gap-4 text-[12px] text-gray-500 pt-1 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">location_on</span> Tân Bình, TP.HCM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">apartment</span> Tại văn phòng</span>
+</div>
+<div class="flex items-center gap-1.5 pt-2 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">React.js</span>
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">Vue 3</span>
+<span class="px-2 py-0.5 rounded bg-[#e8f5e9] text-[#2d6a4f] font-medium text-[11px]">Đang tuyển</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between h-24 shrink-0">
+<span class="font-bold text-[16px] text-[#2d6a4f] tracking-tight">30–45 triệu</span>
+<div class="flex items-center gap-2">
+<span class="text-[11px] text-gray-400">1 ngày trước</span>
+<button aria-label="Lưu việc làm" class="text-gray-400 hover:text-[#2d6a4f] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="bg-white rounded-xl p-5 border border-gray-200/80 shadow-xs hover:border-[#2d6a4f]/50 hover:shadow-sm transition-all group relative">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0">
+<div class="w-14 h-14 rounded-lg bg-[#f0f4f1] border border-gray-200/70 flex flex-col items-center justify-center shrink-0">
+<span class="font-bold text-[#2d6a4f] text-[18px] leading-tight">TC</span>
+<span class="text-[8px] uppercase font-bold text-gray-400 tracking-wider">BANK</span>
+</div>
+<div class="space-y-1 min-w-0">
+<h2 class="font-bold text-[16px] text-gray-900 group-hover:text-[#2d6a4f] transition-colors truncate">
+                      Senior Web Developer (Banking Internet Portal &amp; Security)
+                    </h2>
+<p class="text-[12px] text-gray-500 font-medium">TECHCOMBANK DIGITAL HUB</p>
+<div class="flex items-center gap-4 text-[12px] text-gray-500 pt-1 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">location_on</span> Quận 1, TP.HCM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">apartment</span> Tại văn phòng</span>
+</div>
+<div class="flex items-center gap-1.5 pt-2 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">React 18</span>
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">Redux</span>
+<span class="px-2 py-0.5 rounded bg-[#e8f5e9] text-[#2d6a4f] font-medium text-[11px]">Đang tuyển</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between h-24 shrink-0">
+<span class="font-bold text-[16px] text-[#2d6a4f] tracking-tight">40–55 triệu</span>
+<div class="flex items-center gap-2">
+<span class="text-[11px] text-gray-400">1 ngày trước</span>
+<button aria-label="Lưu việc làm" class="text-gray-400 hover:text-[#2d6a4f] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="bg-white rounded-xl p-5 border border-gray-200/80 shadow-xs hover:border-[#2d6a4f]/50 hover:shadow-sm transition-all group relative">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-start gap-4 min-w-0">
+<div class="w-14 h-14 rounded-lg bg-[#f0f4f1] border border-gray-200/70 flex flex-col items-center justify-center shrink-0">
+<span class="font-bold text-[#2d6a4f] text-[18px] leading-tight">BS</span>
+<span class="text-[8px] uppercase font-bold text-gray-400 tracking-wider">PLATFORM</span>
+</div>
+<div class="space-y-1 min-w-0">
+<h2 class="font-bold text-[16px] text-gray-900 group-hover:text-[#2d6a4f] transition-colors truncate">
+                      Frontend Specialist - Modern SaaS Dashboard (NextJS/Tailwind)
+                    </h2>
+<p class="text-[12px] text-gray-500 font-medium">BASE.VN ENTERPRISE PLATFORMS</p>
+<div class="flex items-center gap-4 text-[12px] text-gray-500 pt-1 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">location_on</span> Bình Thạnh, TP.HCM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-gray-400">apartment</span> Linh hoạt</span>
+</div>
+<div class="flex items-center gap-1.5 pt-2 flex-wrap">
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">Next.js</span>
+<span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px]">Tailwind</span>
+<span class="px-2 py-0.5 rounded bg-[#e8f5e9] text-[#2d6a4f] font-medium text-[11px]">Đang tuyển</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between h-24 shrink-0">
+<span class="font-bold text-[16px] text-[#2d6a4f] tracking-tight">25–38 triệu</span>
+<div class="flex items-center gap-2">
+<span class="text-[11px] text-gray-400">2 ngày trước</span>
+<button aria-label="Lưu việc làm" class="text-gray-400 hover:text-[#2d6a4f] transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination Bar in Green Theme -->
+<div class="bg-white rounded-xl p-4 border border-gray-200/80 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+<span class="text-[13px] text-gray-500">
+              Hiển thị <span class="font-semibold text-gray-900">1 - 6</span> trong tổng số <span class="font-semibold text-gray-900">148</span> cơ hội việc làm
+            </span>
+<div class="flex items-center gap-1">
+<button class="w-9 h-9 rounded-lg flex items-center justify-center text-gray-300 cursor-not-allowed border border-gray-100" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-[#2d6a4f] text-white font-bold text-[13px] shadow-xs" type="button">
+                1
+              </button>
+<button class="w-9 h-9 rounded-lg text-gray-700 hover:bg-[#e8f5e9] hover:text-[#2d6a4f] font-medium text-[13px] transition-colors" type="button">
+                2
+              </button>
+<button class="w-9 h-9 rounded-lg text-gray-700 hover:bg-[#e8f5e9] hover:text-[#2d6a4f] font-medium text-[13px] transition-colors" type="button">
+                3
+              </button>
+<span class="w-7 text-center text-gray-400 text-[13px]">...</span>
+<button class="w-9 h-9 rounded-lg text-gray-700 hover:bg-[#e8f5e9] hover:text-[#2d6a4f] font-medium text-[13px] transition-colors" type="button">
+                25
+              </button>
+<button class="w-9 h-9 rounded-lg flex items-center justify-center text-gray-700 hover:bg-[#e8f5e9] hover:text-[#2d6a4f] border border-gray-100 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Subscription Box with Theme Alignment -->
+<section class="bg-white rounded-xl p-6 border border-gray-200/80 shadow-xs relative overflow-hidden mt-6">
+<div class="max-w-2xl space-y-2 relative z-10">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e8f5e9] text-[#2d6a4f] font-semibold text-[11px]">
+<span class="material-symbols-outlined text-[14px]">mail</span> Thông báo cơ hội mới
+              </div>
+<h3 class="text-[18px] font-bold text-gray-900 tracking-tight">
+                Không bỏ lỡ cơ hội Senior Frontend Developer tại TP. Hồ Chí Minh
+              </h3>
+<p class="text-[13px] text-gray-500">
+                Nhận thông báo việc làm mới nhất được gửi thẳng về hộp thư của bạn mỗi buổi sáng.
+              </p>
+<form class="flex flex-col sm:flex-row items-center gap-2 pt-2" onsubmit="event.preventDefault();">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-[18px]">mail</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-gray-50 border border-gray-200 text-gray-800 placeholder-gray-400 text-[13px] focus:outline-none focus:border-[#2d6a4f]" placeholder="Nhập địa chỉ email của bạn..." type="email"/>
+</div>
+<button class="w-full sm:w-auto h-10 px-6 rounded-lg bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-semibold text-[13px] whitespace-nowrap transition-all shadow-xs" type="submit">
+                  Đăng ký ngay
+                </button>
+</form>
+<p class="text-[11px] text-gray-400">Bảo mật thông tin 100%. Hủy đăng ký bất cứ lúc nào.</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-white border-t border-gray-200"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-12"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-10"><div class="lg:col-span-2 space-y-4 pr-6"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-[#2d6a4f] flex items-center justify-center text-white"><span class="material-symbols-outlined text-[18px]">work</span></div><span class="font-bold text-[20px] text-[#1b4332] tracking-tight">job<span class="text-[#2d6a4f]">portal</span></span></div><p class="text-[13px] text-gray-500 leading-relaxed max-w-sm">Hệ sinh thái kết nối nhân tài và doanh nghiệp hàng đầu tại Việt Nam. Tìm kiếm việc làm chuẩn xác và bứt phá sự nghiệp.</p><div class="flex flex-col gap-1.5 text-gray-600 text-[12px]"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-[#2d6a4f]">support_agent</span><span>Hotline: (028) 7109 8888</span></div><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-[#2d6a4f]">mail</span><span>lienhe@jobportal.vn</span></div></div></div><div class="space-y-3"><h3 class="font-bold text-[14px] text-gray-900">Dành cho ứng viên</h3><ul class="space-y-2 text-[13px] text-gray-500"><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Việc làm mới nhất</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Mẫu CV tiếng Việt</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Cẩm nang phỏng vấn</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Khảo sát lương 2025</a></li></ul></div><div class="space-y-3"><h3 class="font-bold text-[14px] text-gray-900">Nhà tuyển dụng</h3><ul class="space-y-2 text-[13px] text-gray-500"><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Đăng tin tuyển dụng</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Tìm hồ sơ ứng viên</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Giải pháp nhân sự</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Báo cáo thị trường IT</a></li></ul></div><div class="space-y-3"><h3 class="font-bold text-[14px] text-gray-900">Ngành nghề hot</h3><ul class="space-y-2 text-[13px] text-gray-500"><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Công nghệ thông tin</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Tài chính - Ngân hàng</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Marketing - Truyền thông</a></li><li><a class="hover:text-[#2d6a4f] transition-colors" href="#">Bán hàng - Kinh doanh</a></li></ul></div></div><div class="pt-6 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-4"><p class="text-[12px] text-gray-400">© 2026 JobPortal Vietnam Corporation. Tất cả quyền được bảo lưu.</p><div class="flex items-center gap-6 text-[12px] text-gray-500"><a class="hover:text-[#2d6a4f] transition-colors" href="#">Điều khoản sử dụng</a><a class="hover:text-[#2d6a4f] transition-colors" href="#">Chính sách bảo mật</a><a class="hover:text-[#2d6a4f] transition-colors" href="#">Quy chế hoạt động</a></div></div></div></footer></body></html>

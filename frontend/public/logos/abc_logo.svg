@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+    <defs>
+      <linearGradient id="abc-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2563EB"/>
+        <stop offset="100%" stop-color="#0284C7"/>
+      </linearGradient>
+    </defs>
+    <rect width="160" height="160" rx="36" fill="url(#abc-bg)"/>
+    <g transform="translate(25, 26)">
+      <!-- Tech Hexagon -->
+      <polygon points="55,10 85,28 85,64 55,82 25,64 25,28" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+      <circle cx="55" cy="46" r="10" fill="#38BDF8"/>
+      <text x="55" y="106" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="18" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">ABC TECH</text>
+    </g>
+  </svg>

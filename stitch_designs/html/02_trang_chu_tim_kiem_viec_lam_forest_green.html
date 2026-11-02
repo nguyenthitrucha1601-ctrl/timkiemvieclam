@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-fixed": "#a1f4c8",
+          "on-secondary-fixed": "#002109",
+          "on-secondary-container": "#284f2f",
+          "inverse-surface": "#27313f",
+          "error": "#ba1a1a",
+          "on-primary-fixed": "#00210d",
+          "error-container": "#ffdad6",
+          "on-primary": "#ffffff",
+          "tertiary-fixed-dim": "#86d7ad",
+          "on-surface-variant": "#4b5563",
+          "on-primary-container": "#ffffff",
+          "tertiary": "#005d3e",
+          "on-error": "#ffffff",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-high": "#e8f5ec",
+          "on-secondary": "#ffffff",
+          "on-surface": "#1b2d20",
+          "on-tertiary": "#ffffff",
+          "secondary": "#2d6a4f",
+          "background": "#f8faf8",
+          "outline-variant": "#d1dcd3",
+          "primary-fixed": "#d4f2dc",
+          "on-primary-fixed-variant": "#0e522b",
+          "surface-container-highest": "#e1eee4",
+          "secondary-container": "#d8f3dc",
+          "inverse-primary": "#94d5a2",
+          "primary": "#2d6a4f",
+          "surface-dim": "#e7ece8",
+          "on-error-container": "#93000a",
+          "primary-container": "#38764b",
+          "outline": "#707970",
+          "inverse-on-surface": "#f0fdf4",
+          "surface-container": "#f1f8f3",
+          "surface-container-low": "#f6fbf7",
+          "surface-bright": "#f8faf8",
+          "secondary-fixed-dim": "#a5d1a8",
+          "tertiary-container": "#227754",
+          "on-secondary-fixed-variant": "#284f2f",
+          "on-background": "#121c2a",
+          "primary-fixed-dim": "#94d5a2",
+          "surface": "#fbfdfb",
+          "surface-tint": "#2c6a40",
+          "on-tertiary-fixed-variant": "#005236",
+          "on-tertiary-fixed": "#002113",
+          "on-tertiary-container": "#a9fcd0",
+          "surface-variant": "#e3ede5",
+          "secondary-fixed": "#c1eec2"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.375rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "2xl": "1rem",
+          "full": "9999px"
+        },
+        "fontFamily": {
+          "sans": ["Plus Jakarta Sans", "sans-serif"],
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "display-hero": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"]
+        }
+      }
+    }
+  };
+</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-surface-container-highest shadow-[0_1px_4px_rgba(0,0,0,0.03)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-gutter"><div class="flex items-center gap-8"><a class="flex items-center gap-2.5" data-path="trang-chu" href="#"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/20"><span class="material-symbols-outlined text-[24px]">business_center</span></div><div class="flex flex-col"><span class="font-headline-sm text-[20px] font-bold text-primary tracking-tight leading-none">JobPortal</span><span class="text-[10px] tracking-wider text-primary/70 font-semibold uppercase mt-0.5">Tìm việc • Tuyển dụng</span></div></a><nav class="hidden xl:flex items-center gap-6" data-active-classes="text-primary font-label-lg font-semibold"><a class="font-label-lg text-label-lg text-on-surface hover:text-primary transition-colors py-space-xs font-semibold" data-path="viec-lam" href="#">Việc làm</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="cong-ty" href="#">Doanh nghiệp</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="cam-nang-nghe-nghiep" href="#">Góc nghề nghiệp</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="tao-cv" href="#">Tạo CV</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><button aria-label="Tìm kiếm việc làm" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Thông báo tuyển dụng" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></button></div><a class="hidden md:inline-flex items-center justify-center h-11 px-5 rounded-lg bg-primary hover:bg-tertiary text-on-primary font-label-lg text-label-lg shadow-sm hover:shadow-md transition-all font-semibold" data-path="dang-tin-tuyen-dung" href="#">Đăng tin tuyển dụng</a><div class="flex items-center gap-space-sm pl-space-xs"><div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center font-bold text-sm"><span>NA</span></div><div class="hidden lg:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight font-semibold">Nguyễn Văn An</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Ứng viên</span></div><span class="material-symbols-outlined text-on-surface-variant text-[20px] hidden lg:inline-block">expand_more</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- HERO DISCOVERY SECTION (Forest Green Tone matching JobPortal style) -->
+<section class="relative w-full bg-gradient-to-b from-[#24533e] via-[#2d6a4f] to-[#1e4634] overflow-hidden pt-12 pb-24 px-6 lg:px-12 text-white">
+<!-- Soft ambient glow -->
+<div class="absolute -top-32 -left-20 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 -right-20 w-80 h-80 bg-tertiary-fixed/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
+<!-- Eyebrow label -->
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-md shadow-sm mb-6">
+<span class="w-2 h-2 rounded-full bg-[#aff2bd] animate-pulse"></span>
+<span class="font-label-md text-label-md text-white/90">Thị trường việc làm hàng đầu Việt Nam • Quý 2/2025</span>
+</div>
+<!-- Main Heading & Subtitle -->
+<h1 class="font-headline-xl text-[36px] sm:text-[46px] lg:text-[50px] font-bold text-white max-w-4xl tracking-tight mb-4 leading-tight">
+        Tìm kiếm công việc mơ ước, <br class="hidden sm:inline"/>
+<span class="text-[#aff2bd]">nâng tầm sự nghiệp</span> tương lai
+      </h1>
+<p class="font-body-lg text-body-lg text-white/80 max-w-2xl mb-10">
+        Khám phá hơn 25.000 cơ hội việc làm hấp dẫn từ các tập đoàn công nghệ và doanh nghiệp hàng đầu. Kết nối chính xác, phỏng vấn nhanh chóng, bứt phá thu nhập.
+      </p>
+<!-- Multi-field Omnibar Search Console (Clean modern style from inspiration) -->
+<div class="w-full max-w-5xl bg-white rounded-2xl shadow-2xl p-2.5 sm:p-3.5 border border-emerald-900/10">
+<form class="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-2.5 items-center" onsubmit="event.preventDefault();">
+<!-- Keyword input (Col 5) -->
+<div class="md:col-span-5 flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-surface-container-low border border-transparent focus-within:border-primary/30 focus-within:bg-white transition-all">
+<span class="material-symbols-outlined text-primary text-[22px]">search</span>
+<div class="flex flex-col text-left w-full min-w-0">
+<label class="font-label-sm text-[11px] text-gray-500 font-medium" for="search-keyword">Vị trí, từ khóa hoặc công ty</label>
+<input class="w-full bg-transparent font-body-md text-gray-800 placeholder:text-gray-400 focus:outline-none truncate text-sm" id="search-keyword" placeholder="VD: Senior ReactJS, Product Lead..." type="text"/>
+</div>
+</div>
+<!-- Location selection (Col 3) -->
+<div class="md:col-span-3 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-surface-container-low border border-transparent focus-within:border-primary/30 focus-within:bg-white transition-all">
+<span class="material-symbols-outlined text-primary text-[22px]">location_on</span>
+<div class="flex flex-col text-left w-full min-w-0">
+<label class="font-label-sm text-[11px] text-gray-500 font-medium" for="search-location">Địa điểm</label>
+<select class="w-full bg-transparent font-body-md text-gray-800 focus:outline-none cursor-pointer text-sm" id="search-location">
+<option value="all">Tất cả địa điểm</option>
+<option value="hcm">TP. Hồ Chí Minh</option>
+<option value="hn">Hà Nội</option>
+<option value="dn">Đà Nẵng</option>
+<option value="remote">Remote / Làm từ xa</option>
+</select>
+</div>
+</div>
+<!-- Industry / Sector (Col 2) -->
+<div class="md:col-span-2 flex items-center gap-2 px-3 py-2.5 rounded-xl bg-surface-container-low border border-transparent focus-within:border-primary/30 focus-within:bg-white transition-all">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<div class="flex flex-col text-left w-full min-w-0">
+<label class="font-label-sm text-[11px] text-gray-500 font-medium" for="search-industry">Ngành nghề</label>
+<select class="w-full bg-transparent font-body-md text-gray-800 focus:outline-none cursor-pointer text-sm" id="search-industry">
+<option value="all">Mọi ngành</option>
+<option value="it">Công nghệ TT</option>
+<option value="mkt">Marketing</option>
+<option value="fin">Tài chính</option>
+<option value="sales">Kinh doanh</option>
+<option value="hr">Nhân sự</option>
+</select>
+</div>
+</div>
+<!-- CTA Submit Button (Col 2) -->
+<div class="md:col-span-2 flex items-center justify-center">
+<button class="w-full h-[52px] rounded-xl bg-primary hover:bg-[#1f4a37] text-white font-label-lg text-label-lg font-semibold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span>Tìm kiếm</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Trending Keywords -->
+<div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-6">
+<span class="font-label-md text-label-md text-white/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-[#aff2bd]">trending_up</span>
+          Tìm kiếm nhanh:
+        </span>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm backdrop-blur-sm transition-colors border border-white/10" href="#">ReactJS</a>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm backdrop-blur-sm transition-colors border border-white/10" href="#">UI/UX Designer</a>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm backdrop-blur-sm transition-colors border border-white/10" href="#">Digital Marketing</a>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm backdrop-blur-sm transition-colors border border-white/10" href="#">Kế toán tổng hợp</a>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm backdrop-blur-sm transition-colors border border-white/10" href="#">Java Developer</a>
+<a class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-sm text-label-sm backdrop-blur-sm transition-colors border border-white/10" href="#">Product Owner</a>
+</div>
+</div>
+</section>
+<!-- QUICK STATS BAR -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 -mt-10 relative z-20">
+<div class="bg-white rounded-2xl shadow-xl border border-surface-container-highest p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+<div class="flex flex-col items-center space-y-1">
+<div class="w-12 h-12 rounded-full bg-secondary-container/50 flex items-center justify-center mb-1 text-primary">
+<span class="material-symbols-outlined text-[26px]">work</span>
+</div>
+<span class="font-headline-xl text-[28px] sm:text-headline-xl text-primary font-bold tracking-tight">25.000+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Việc làm đang tuyển</span>
+</div>
+<div class="flex flex-col items-center space-y-1">
+<div class="w-12 h-12 rounded-full bg-secondary-container/50 flex items-center justify-center mb-1 text-primary">
+<span class="material-symbols-outlined text-[26px]">corporate_fare</span>
+</div>
+<span class="font-headline-xl text-[28px] sm:text-headline-xl text-primary font-bold tracking-tight">5.800+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Doanh nghiệp hàng đầu</span>
+</div>
+<div class="flex flex-col items-center space-y-1">
+<div class="w-12 h-12 rounded-full bg-secondary-container/50 flex items-center justify-center mb-1 text-primary">
+<span class="material-symbols-outlined text-[26px]">group</span>
+</div>
+<span class="font-headline-xl text-[28px] sm:text-headline-xl text-primary font-bold tracking-tight">1.2M+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Ứng viên tin dùng</span>
+</div>
+<div class="flex flex-col items-center space-y-1">
+<div class="w-12 h-12 rounded-full bg-secondary-container/50 flex items-center justify-center mb-1 text-primary">
+<span class="material-symbols-outlined text-[26px]">verified</span>
+</div>
+<span class="font-headline-xl text-[28px] sm:text-headline-xl text-primary font-bold tracking-tight">98%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Tỷ lệ kết nối thành công</span>
+</div>
+</div>
+</section>
+<!-- TOP JOB CATEGORIES SECTION -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-20 pb-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md uppercase tracking-wider mb-1.5 font-bold">
+<span class="material-symbols-outlined text-[18px]">category</span>
+<span>Khám phá theo lĩnh vực</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-bold">Danh mục ngành nghề nổi bật</h2>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-tertiary transition-colors font-semibold" href="#">
+<span>Xem tất cả 45 ngành nghề</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Grid 8 Category Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+<!-- Cat 1 -->
+<a class="group p-6 rounded-2xl bg-white border border-surface-container-highest/80 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between" href="#">
+<div class="flex items-center justify-between mb-5">
+<div class="w-13 h-13 p-3 rounded-xl bg-secondary-container/50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">terminal</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-semibold mb-1">Công nghệ thông tin</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4.210 việc làm đang mở</p>
+</div>
+</a>
+<!-- Cat 2 -->
+<a class="group p-6 rounded-2xl bg-white border border-surface-container-highest/80 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between" href="#">
+<div class="flex items-center justify-between mb-5">
+<div class="w-13 h-13 p-3 rounded-xl bg-secondary-container/50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">storefront</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-semibold mb-1">Kinh doanh / Bán hàng</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3.450 việc làm đang mở</p>
+</div>
+</a>
+<!-- Cat 3 -->
+<a class="group p-6 rounded-2xl bg-white border border-surface-container-highest/80 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between" href="#">
+<div class="flex items-center justify-between mb-5">
+<div class="w-13 h-13 p-3 rounded-xl bg-secondary-container/50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">campaign</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-semibold mb-1">Marketing / Truyền thông</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2.120 việc làm đang mở</p>
+</div>
+</a>
+<!-- Cat 4 -->
+<a class="group p-6 rounded-2xl bg-white border border-surface-container-highest/80 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between" href="#">
+<div class="flex items-center justify-between mb-5">
+<div class="w-13 h-13 p-3 rounded-xl bg-secondary-container/50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">account_balance</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-semibold mb-1">Tài chính - Ngân hàng</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1.890 việc làm đang mở</p>
+</div>
+</a>
+<!-- Cat 5 -->
+<a class="group p-6 rounded-2xl bg-white border border-surface-container-highest/80 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between" href="#">
+<div class="flex items-center justify-between mb-5">
+<div class="w-13 h-13 p-3 rounded-xl bg-secondary-container/50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">palette</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-semibold mb-1">Thiết kế &amp; Sáng tạo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1.340 việc làm đang mở</p>
+</div>
+</a>
+<!-- Cat 6 -->
+<a class="group p-6 rounded-2xl bg-white border border-surface-container-highest/80 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between" href="#">
+<div class="flex items-center justify-between mb-5">
+<div class="w-13 h-13 p-3 rounded-xl bg-secondary-container/50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">badge</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-semibold mb-1">Nhân sự &amp; Hành chính</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">980 việc làm đang mở</p>
+</div>
+</a>
+<!-- Cat 7 -->
+<a class="group p-6 rounded-2xl bg-white border border-surface-container-highest/80 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between" href="#">
+<div class="flex items-center justify-between mb-5">
+<div class="w-13 h-13 p-3 rounded-xl bg-secondary-container/50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">local_shipping</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-semibold mb-1">Logistics &amp; Chuỗi cung ứng</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1.150 việc làm đang mở</p>
+</div>
+</a>
+<!-- Cat 8 -->
+<a class="group p-6 rounded-2xl bg-white border border-surface-container-highest/80 shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-0.5 transition-all flex flex-col justify-between" href="#">
+<div class="flex items-center justify-between mb-5">
+<div class="w-13 h-13 p-3 rounded-xl bg-secondary-container/50 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">support_agent</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 group-hover:text-primary transition-all">chevron_right</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-semibold mb-1">Chăm sóc khách hàng</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">870 việc làm đang mở</p>
+</div>
+</a>
+</div>
+</section>
+<!-- FEATURED JOBS SECTION (Job Cards inspired by jobportal inspiration card design) -->
+<section class="w-full bg-[#f4f7f4] py-20 px-6 lg:px-12 border-y border-surface-container-highest">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md uppercase tracking-wider mb-1.5 font-bold">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Cơ hội tuyển chọn</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-bold">Việc làm hấp dẫn &amp; Nổi bật nhất</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Được kiểm duyệt và xác thực trực tiếp bởi đội ngũ chuyên gia JobPortal</p>
+</div>
+<div class="flex items-center gap-2 bg-white p-1 rounded-xl border border-surface-container-highest">
+<button class="px-4 py-2 rounded-lg bg-primary text-white font-label-md text-label-md font-semibold transition-colors">Tất cả</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container font-label-md text-label-md text-on-surface-variant transition-colors font-medium">Lương cao</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container font-label-md text-label-md text-on-surface-variant transition-colors font-medium">Remote</button>
+</div>
+</div>
+<!-- 6 High Quality Job Cards (Similar to jobportal card style with prominent green salary & tags) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Job Card 1 -->
+<div class="bg-white rounded-2xl p-6 border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex items-center gap-3.5">
+<div class="w-13 h-13 px-3 py-2 rounded-xl bg-surface-container font-bold text-primary text-base flex items-center justify-center border border-surface-container-highest">
+                  VNG
+                </div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 font-bold">Senior Fullstack Engineer</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">VNG Corporation</p>
+</div>
+</div>
+<button aria-label="Lưu công việc" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-secondary-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<!-- Salary and Meta -->
+<div class="flex flex-wrap items-center gap-2 mb-3.5">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+                45 - 65 Triệu VNĐ
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                TP. HCM (Quận 7)
+              </span>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Node.js</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">ReactJS</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Microservices</span>
+</div>
+</div>
+<!-- Footer / Action -->
+<div class="pt-4 flex items-center justify-between border-t border-surface-container-highest">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Hạn nộp: 15/05/2025
+            </span>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-tertiary text-white font-label-md text-label-md font-semibold transition-colors">
+              Ứng tuyển nhanh
+            </button>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="bg-white rounded-2xl p-6 border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex items-center gap-3.5">
+<div class="w-13 h-13 px-3 py-2 rounded-xl bg-surface-container font-bold text-primary text-base flex items-center justify-center border border-surface-container-highest">
+                  FPT
+                </div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 font-bold">AI Solution Architect</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">FPT Software</p>
+</div>
+</div>
+<button aria-label="Lưu công việc" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-secondary-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<!-- Salary and Meta -->
+<div class="flex flex-wrap items-center gap-2 mb-3.5">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+                60 - 90 Triệu VNĐ
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                Hà Nội • Cầu Giấy
+              </span>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Python</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">LLMs / GenAI</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Cloud</span>
+</div>
+</div>
+<!-- Footer / Action -->
+<div class="pt-4 flex items-center justify-between border-t border-surface-container-highest">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Hạn nộp: 20/05/2025
+            </span>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-tertiary text-white font-label-md text-label-md font-semibold transition-colors">
+              Ứng tuyển nhanh
+            </button>
+</div>
+</div>
+<!-- Job Card 3 -->
+<div class="bg-white rounded-2xl p-6 border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex items-center gap-3.5">
+<div class="w-13 h-13 px-3 py-2 rounded-xl bg-surface-container font-bold text-primary text-base flex items-center justify-center border border-surface-container-highest">
+                  TCB
+                </div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 font-bold">Trưởng Nhóm Digital Marketing</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Techcombank</p>
+</div>
+</div>
+<button aria-label="Lưu công việc" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-secondary-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<!-- Salary and Meta -->
+<div class="flex flex-wrap items-center gap-2 mb-3.5">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+                35 - 50 Triệu VNĐ
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                Hà Nội (Hoàn Kiếm)
+              </span>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Growth Strategy</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Omnichannel</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Performance</span>
+</div>
+</div>
+<!-- Footer / Action -->
+<div class="pt-4 flex items-center justify-between border-t border-surface-container-highest">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Hạn nộp: 28/05/2025
+            </span>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-tertiary text-white font-label-md text-label-md font-semibold transition-colors">
+              Ứng tuyển nhanh
+            </button>
+</div>
+</div>
+<!-- Job Card 4 -->
+<div class="bg-white rounded-2xl p-6 border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex items-center gap-3.5">
+<div class="w-13 h-13 px-3 py-2 rounded-xl bg-surface-container font-bold text-primary text-base flex items-center justify-center border border-surface-container-highest">
+                  VTL
+                </div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 font-bold">Senior UI/UX Product Designer</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tập đoàn Viettel (Viettel Digital)</p>
+</div>
+</div>
+<button aria-label="Lưu công việc" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-secondary-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<!-- Salary and Meta -->
+<div class="flex flex-wrap items-center gap-2 mb-3.5">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+                30 - 45 Triệu VNĐ
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                Hà Nội / Remote
+              </span>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Figma</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Design System</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Fintech</span>
+</div>
+</div>
+<!-- Footer / Action -->
+<div class="pt-4 flex items-center justify-between border-t border-surface-container-highest">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Hạn nộp: 10/05/2025
+            </span>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-tertiary text-white font-label-md text-label-md font-semibold transition-colors">
+              Ứng tuyển nhanh
+            </button>
+</div>
+</div>
+<!-- Job Card 5 -->
+<div class="bg-white rounded-2xl p-6 border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex items-center gap-3.5">
+<div class="w-13 h-13 px-3 py-2 rounded-xl bg-surface-container font-bold text-primary text-base flex items-center justify-center border border-surface-container-highest">
+                  SPE
+                </div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 font-bold">Category Operations Manager</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Shopee Vietnam</p>
+</div>
+</div>
+<button aria-label="Lưu công việc" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-secondary-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<!-- Salary and Meta -->
+<div class="flex flex-wrap items-center gap-2 mb-3.5">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+                35 - 55 Triệu VNĐ
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                TP. HCM (Quận 1)
+              </span>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">E-commerce</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Data Analysis</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Operations</span>
+</div>
+</div>
+<!-- Footer / Action -->
+<div class="pt-4 flex items-center justify-between border-t border-surface-container-highest">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Hạn nộp: 18/05/2025
+            </span>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-tertiary text-white font-label-md text-label-md font-semibold transition-colors">
+              Ứng tuyển nhanh
+            </button>
+</div>
+</div>
+<!-- Job Card 6 -->
+<div class="bg-white rounded-2xl p-6 border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex items-center gap-3.5">
+<div class="w-13 h-13 px-3 py-2 rounded-xl bg-surface-container font-bold text-primary text-base flex items-center justify-center border border-surface-container-highest">
+                  VML
+                </div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-1 font-bold">Kế Toán Trưởng (Finance Lead)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Vinamilk Corporation</p>
+</div>
+</div>
+<button aria-label="Lưu công việc" class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-secondary-container text-on-surface-variant hover:text-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+<!-- Salary and Meta -->
+<div class="flex flex-wrap items-center gap-2 mb-3.5">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">payments</span>
+                40 - 60 Triệu VNĐ
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                Đà Nẵng • Hải Châu
+              </span>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">CPA Certified</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">Tax Audit</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-[12px]">ERP SAP</span>
+</div>
+</div>
+<!-- Footer / Action -->
+<div class="pt-4 flex items-center justify-between border-t border-surface-container-highest">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+              Hạn nộp: 30/05/2025
+            </span>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-tertiary text-white font-label-md text-label-md font-semibold transition-colors">
+              Ứng tuyển nhanh
+            </button>
+</div>
+</div>
+</div>
+<!-- Load more button -->
+<div class="mt-12 text-center">
+<a class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-white border border-surface-container-highest text-primary font-label-lg text-label-lg font-semibold shadow-sm hover:shadow-md hover:border-primary/50 transition-all" href="#">
+          Khám phá thêm 24.890+ việc làm hấp dẫn
+        </a>
+</div>
+</div>
+</section>
+<!-- TOP EMPLOYERS CAROUSEL / GRID -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-20">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<div class="inline-flex items-center gap-1.5 text-primary font-label-md text-label-md uppercase tracking-wider mb-2 font-bold">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Đối tác chiến lược</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-bold">Top Nhà Tuyển Dụng Hàng Đầu</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Môi trường làm việc năng động, lộ trình thăng tiến minh bạch và đãi ngộ chuẩn quốc tế</p>
+</div>
+<!-- 6 Major Corporate Cards -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+<!-- VNG -->
+<a class="p-6 rounded-2xl bg-white border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all text-center flex flex-col items-center justify-center group" href="#">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center font-bold text-primary text-xl mb-4 group-hover:scale-105 transition-transform">
+          VNG
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-bold">VNG Corp</h3>
+<span class="mt-1 font-label-sm text-label-sm text-primary font-semibold">142 vị trí</span>
+</a>
+<!-- FPT Software -->
+<a class="p-6 rounded-2xl bg-white border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all text-center flex flex-col items-center justify-center group" href="#">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center font-bold text-primary text-xl mb-4 group-hover:scale-105 transition-transform">
+          FPT
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-bold">FPT Software</h3>
+<span class="mt-1 font-label-sm text-label-sm text-primary font-semibold">315 vị trí</span>
+</a>
+<!-- Viettel -->
+<a class="p-6 rounded-2xl bg-white border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all text-center flex flex-col items-center justify-center group" href="#">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center font-bold text-primary text-xl mb-4 group-hover:scale-105 transition-transform">
+          VTL
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-bold">Viettel</h3>
+<span class="mt-1 font-label-sm text-label-sm text-primary font-semibold">220 vị trí</span>
+</a>
+<!-- Techcombank -->
+<a class="p-6 rounded-2xl bg-white border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all text-center flex flex-col items-center justify-center group" href="#">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center font-bold text-primary text-xl mb-4 group-hover:scale-105 transition-transform">
+          TCB
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-bold">Techcombank</h3>
+<span class="mt-1 font-label-sm text-label-sm text-primary font-semibold">89 vị trí</span>
+</a>
+<!-- Shopee -->
+<a class="p-6 rounded-2xl bg-white border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all text-center flex flex-col items-center justify-center group" href="#">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center font-bold text-primary text-xl mb-4 group-hover:scale-105 transition-transform">
+          SPE
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-bold">Shopee VN</h3>
+<span class="mt-1 font-label-sm text-label-sm text-primary font-semibold">175 vị trí</span>
+</a>
+<!-- Vinamilk -->
+<a class="p-6 rounded-2xl bg-white border border-surface-container-highest shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all text-center flex flex-col items-center justify-center group" href="#">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center font-bold text-primary text-xl mb-4 group-hover:scale-105 transition-transform">
+          VML
+        </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-bold">Vinamilk</h3>
+<span class="mt-1 font-label-sm text-label-sm text-primary font-semibold">64 vị trí</span>
+</a>
+</div>
+</section>
+<!-- CTA BANNER: TẠO CV CHUYÊN NGHIỆP TRONG 5 PHÚT (Emerald / Forest Theme) -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-10">
+<div class="rounded-3xl bg-gradient-to-r from-[#204a37] via-[#2d6a4f] to-[#38764b] p-8 sm:p-12 lg:p-16 text-white shadow-xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-10">
+<!-- Decorative ambient bubbles -->
+<div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+<div class="max-w-xl z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-white font-label-sm text-label-sm mb-4 border border-white/20">
+<span class="material-symbols-outlined text-[16px] text-[#aff2bd]">auto_awesome</span>
+<span>Công cụ độc quyền JobPortal AI</span>
+</div>
+<h2 class="font-headline-xl text-[32px] sm:text-[40px] font-bold tracking-tight mb-4 leading-tight">
+          Tạo CV chuẩn chuyên nghiệp chỉ trong 5 phút
+        </h2>
+<p class="font-body-lg text-body-lg text-white/90 mb-8">
+          Hơn 30+ mẫu CV được tối ưu hóa cho hệ thống sàng lọc tự động ATS từ các nhà tuyển dụng hàng đầu. Gợi ý kỹ năng tự động bằng AI và xuất PDF chuẩn quốc tế.
+        </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="px-8 py-3.5 rounded-xl bg-white text-primary font-label-lg text-label-lg font-bold shadow-md hover:bg-emerald-50 transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_document</span>
+<span>Tạo CV ngay - Miễn phí</span>
+</a>
+<a class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-label-lg text-label-lg transition-all flex items-center gap-1.5 border border-white/20 font-semibold" href="#">
+<span>Xem mẫu CV tiêu chuẩn</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- CV Preview Visual Component -->
+<div class="w-full lg:w-96 z-10 flex-shrink-0">
+<div class="bg-white rounded-2xl shadow-2xl p-5 text-gray-800 transform rotate-1 hover:rotate-0 transition-transform border border-emerald-900/10">
+<div class="flex items-center gap-4 pb-4 border-b border-surface-container-highest">
+<div class="w-14 h-14 rounded-full bg-secondary-container flex items-center justify-center font-bold text-primary font-headline-sm">
+<span class="material-symbols-outlined text-[28px]">account_circle</span>
+</div>
+<div>
+<div class="w-28 h-3.5 bg-primary rounded mb-1.5"></div>
+<div class="w-20 h-2.5 bg-gray-200 rounded"></div>
+</div>
+</div>
+<div class="py-4 space-y-3">
+<div class="flex items-center justify-between">
+<div class="w-24 h-2.5 bg-gray-300 rounded"></div>
+<div class="w-12 h-2.5 bg-primary/70 rounded"></div>
+</div>
+<div class="w-full h-2 bg-gray-100 rounded"></div>
+<div class="w-5/6 h-2 bg-gray-100 rounded"></div>
+<div class="w-4/6 h-2 bg-gray-100 rounded"></div>
+</div>
+<div class="pt-3 border-t border-surface-container-highest flex items-center justify-between">
+<div class="flex gap-1.5">
+<span class="w-10 h-3 bg-secondary-container rounded"></span>
+<span class="w-12 h-3 bg-secondary-container rounded"></span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+              ATS 98/100
+            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CAREER INSIGHTS & ARTICLES SECTION -->
+<section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-16 pb-24">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<div class="flex items-center gap-2 text-primary font-label-md text-label-md uppercase tracking-wider mb-1.5 font-bold">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>Bí quyết phát triển bản thân</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-bold">Cẩm nang &amp; Xu hướng nghề nghiệp</h2>
+</div>
+<a class="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-tertiary transition-colors font-semibold" href="#">
+<span>Xem tất cả bài viết</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- 3 Article Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Article 1 -->
+<article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-surface-container-highest transition-all flex flex-col group">
+<div class="h-48 w-full bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A modern tech workspace in Vietnam with young Vietnamese professionals collaborating over a software roadmap, natural bright morning sunlight and clean minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ_2FqxzT5ca3Os3oJwtm8dktvyNC5wcyIpk0YD1nWCRvYTM4YXAGhr5P3_bd8x3LyQSyF73CPcKHs3MI5aB__M537MPjEF5ejaMub5s0YeFbROzCb58KB11NbiHTeOi0dN1GpxG3DK1nAok5gKVuXotSHAjvP3ETta54_ihISInOxfPDNyza-Ov02Jy7qQncSvK5mUMaBf6_a3NLK3F2XuCnZt6SEqzW89vQKa1TN4VjI8zvg_tyo"/>
+<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-primary font-label-sm text-label-sm font-bold shadow-sm">
+            Kỹ năng phỏng vấn
+          </span>
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+              08 Tháng 05, 2025 • 6 phút đọc
+            </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors mb-2 line-clamp-2 font-bold">
+              7 câu hỏi phỏng vấn hóc búa nhất ngành Công nghệ và cách trả lời tạo ấn tượng mạnh
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Bí quyết phân tích câu hỏi ngầm từ Giám đốc công nghệ, phương pháp STAR nâng cao và cách định vị năng lực chuyên môn hiệu quả.
+            </p>
+</div>
+<a class="mt-4 inline-flex items-center gap-1 font-label-md text-label-md text-primary font-bold group-hover:translate-x-1 transition-all" href="#">
+<span>Đọc tiếp</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article 2 -->
+<article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-surface-container-highest transition-all flex flex-col group">
+<div class="h-48 w-full bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A Vietnamese corporate negotiation setting with professional charts and laptop, warm professional executive office lighting in District 1 Ho Chi Minh City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMxrTYpCg1GL40keejA2LBjhqRaPpMiWsHwNF8UA7EyLbZ9GTyhTIpEHETLe6GZ_cDiEgBFRulzSTLvV_VjKvx7V4LArr_IFzoFcGQA0aD_DPTsVdxywhHMm5-1lXBenBbP7KJ8s60jCL3z5o3BFffblowUj9LVIap_U1ROTVqLsyWM1hJgBW2OFB8bR7aQCeMXwQ1KYl0add5d3XuzThuljQyjgRDJWeteS1Rmhjo6s7G1FKFrnhi"/>
+<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-primary font-label-sm text-label-sm font-bold shadow-sm">
+            Đàm phán đãi ngộ
+          </span>
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+              04 Tháng 05, 2025 • 8 phút đọc
+            </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors mb-2 line-clamp-2 font-bold">
+              Nghệ thuật đàm phán lương bổng khéo léo khi nhận Offer mới dành cho Senior
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Hướng dẫn xác định giá trị thị trường, thời điểm vàng để đề xuất mức lương Gross/Net và các điều khoản cổ phần thưởng kèm theo.
+            </p>
+</div>
+<a class="mt-4 inline-flex items-center gap-1 font-label-md text-label-md text-primary font-bold group-hover:translate-x-1 transition-all" href="#">
+<span>Đọc tiếp</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-surface-container-highest transition-all flex flex-col group">
+<div class="h-48 w-full bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A futuristic modern tech conference in Hanoi with keynote speakers discussing artificial intelligence and labor market transformation in Southeast Asia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP-NnlfXgN7TkXbtzcPXKt3jtpHANZNeWJnhUps4S6XBfgqBQU5K97TBLIa7GyZbfRUTMq29CNoEV8VNw5lff9jWMa4-ymuTypz3wp7iGyE79flmPTsFIjD3seKWa1WJzGCLy2h5_FTd5dQszoc4VBXWbOhiLX4NN3az91u5btG6dI6rkEtY-zvV2acd33UDYKVL05VC9io-m8VQQ6687II1DIYj9eENTw4yfPpuOBeCA09YpygAJH"/>
+<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-primary font-label-sm text-label-sm font-bold shadow-sm">
+            Xu hướng thị trường
+          </span>
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+              01 Tháng 05, 2025 • 5 phút đọc
+            </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors mb-2 line-clamp-2 font-bold">
+              Báo cáo việc làm Việt Nam 2025: Làn sóng GenAI và những kỹ năng đắt giá nhất
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+              Tổng hợp dữ liệu khảo sát 5.000 doanh nghiệp: Các vị trí có mức tăng lương mạnh nhất và lộ trình trang bị kỹ năng thích ứng mới.
+            </p>
+</div>
+<a class="mt-4 inline-flex items-center gap-1 font-label-md text-label-md text-primary font-bold group-hover:translate-x-1 transition-all" href="#">
+<span>Đọc tiếp</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+</div></main><footer class="w-full bg-white border-t border-surface-container-highest shadow-[0_-1px_8px_rgba(0,0,0,0.02)]"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter mb-space-xl"><div class="lg:col-span-2 space-y-space-md pr-space-md"><div class="flex items-center gap-2.5"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white"><span class="material-symbols-outlined text-[24px]">business_center</span></div><div class="flex flex-col"><span class="font-headline-sm text-[20px] font-bold text-primary tracking-tight leading-none">JobPortal</span><span class="text-[10px] tracking-wider text-primary/70 font-semibold uppercase mt-0.5">Tìm việc • Tuyển dụng</span></div></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Hệ sinh thái kết nối nhân tài và doanh nghiệp hàng đầu tại Việt Nam. Tìm kiếm việc làm chuẩn xác, tạo CV chuyên nghiệp và bứt phá sự nghiệp.</p><div class="flex items-center gap-space-md text-on-surface-variant"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">support_agent</span><span class="font-label-md text-label-md">Hotline: (028) 7109 8888</span></div><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary">mail</span><span class="font-label-md text-label-md">lienhe@jobportal.vn</span></div></div></div><div class="space-y-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Dành cho ứng viên</h3><ul class="space-y-space-xs"><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Việc làm mới nhất</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="tao-cv" href="#">Mẫu CV tiếng Việt</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="cam-nang-nghe-nghiep" href="#">Cẩm nang phỏng vấn</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Khảo sát lương 2025</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Nhà tuyển dụng</h3><ul class="space-y-space-xs"><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="dang-tin-tuyen-dung" href="#">Đăng tin tuyển dụng</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="cong-ty" href="#">Tìm hồ sơ ứng viên</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="cong-ty" href="#">Giải pháp nhân sự</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="cong-ty" href="#">Báo cáo thị trường IT</a></li></ul></div><div class="space-y-space-sm"><h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Ngành nghề hot</h3><ul class="space-y-space-xs"><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Công nghệ thông tin</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Tài chính - Ngân hàng</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Marketing - Truyền thông</a></li><li class="py-1"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" data-path="viec-lam" href="#">Bán hàng - Kinh doanh</a></li></ul></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 JobPortal Vietnam Corporation. Tất cả quyền được bảo lưu.</p><div class="flex items-center gap-space-lg"><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" data-path="cam-nang-nghe-nghiep" href="#">Điều khoản sử dụng</a><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" data-path="cam-nang-nghe-nghiep" href="#">Chính sách bảo mật</a><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary" data-path="cam-nang-nghe-nghiep" href="#">Quy chế hoạt động</a></div></div></div></footer></body></html>

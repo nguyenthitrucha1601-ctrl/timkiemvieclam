@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+    <rect width="160" height="160" rx="36" fill="#090D16"/>
+    <g transform="translate(30, 20)">
+      <!-- Cyber Shield -->
+      <path d="M50 14 L82 28 C82 64 68 86 50 96 C32 86 18 64 18 28 Z" fill="none" stroke="#00F0FF" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M50 24 L72 35 C72 60 62 76 50 84 C38 76 28 60 28 35 Z" fill="#003B46" opacity="0.6"/>
+      <!-- AI Node Center -->
+      <circle cx="50" cy="52" r="8" fill="#00F0FF"/>
+      <line x1="50" y1="36" x2="50" y2="44" stroke="#00F0FF" stroke-width="3"/>
+      <line x1="50" y1="60" x2="50" y2="68" stroke="#00F0FF" stroke-width="3"/>
+      <line x1="38" y1="52" x2="42" y2="52" stroke="#00F0FF" stroke-width="3"/>
+      <line x1="58" y1="52" x2="62" y2="52" stroke="#00F0FF" stroke-width="3"/>
+      <text x="50" y="112" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="12" fill="#00F0FF" text-anchor="middle" letter-spacing="2">CYBER &amp; AI</text>
+    </g>
+  </svg>

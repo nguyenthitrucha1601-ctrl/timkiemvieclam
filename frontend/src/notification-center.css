@@ -1,0 +1,583 @@
+/* Layout follows reference 05: green ribbon, four metrics, white feed and right rail. */
+.notification-center {
+  color: #284433;
+}
+.nbox-banner {
+  margin-bottom: 20px;
+}
+.nbox-banner .nbox-avatar {
+  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  background: #ffffff13;
+  border: 3px solid #a8d7ab50;
+}
+.nbox-banner h2 {
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -0.6px;
+  line-height: 1.4;
+}
+.nbox-banner p {
+  max-width: 500px;
+  line-height: 1.8;
+}
+.nbox-banner .nbox-read-all {
+  flex-shrink: 0;
+  background: #d7efcd;
+  color: #244b32;
+  border-color: #d7efcd;
+  font-size: 11px;
+  padding: 12px 15px;
+}
+.nbox-stats {
+  margin-bottom: 24px;
+}
+.nbox-stats .stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 114px;
+}
+.nbox-stats .stat-card small {
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  color: #71846f;
+}
+.nbox-stats .stat-card strong {
+  font-size: 29px;
+  line-height: 1;
+}
+.nbox-grid {
+  align-items: start;
+}
+.nbox-feed {
+  padding: 23px;
+}
+.nbox-feed .forest-panel-heading {
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+.nbox-feed .forest-panel-heading h2 {
+  font-size: 17px;
+}
+.nbox-feed .forest-panel-heading p {
+  font-size: 11px;
+  color: #778771;
+  margin: 7px 0 0;
+}
+.nbox-refresh {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid #dfe8d9;
+  background: #f8fbf4;
+  color: #628365;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.nbox-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid #e9eee2;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+.nbox-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #74846e;
+  font-size: 11px;
+}
+.nbox-tabs button > span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #f0f4eb;
+  font-size: 9px;
+}
+.nbox-tabs button.is-active {
+  color: #35633f;
+  background: #e2efd8;
+  font-weight: 600;
+}
+.nbox-tabs button.is-active > span {
+  background: #c5ddba;
+}
+.nbox-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #e1e9da;
+  border-radius: 8px;
+  background: #fafcf8;
+  color: #83937d;
+  margin-bottom: 10px;
+}
+.nbox-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  padding: 11px 0;
+  width: 100%;
+  min-width: 0;
+  color: #385640;
+}
+.nbox-search:focus-within {
+  border-color: #74966c;
+  box-shadow: 0 0 0 2px #9bb89025;
+}
+.nbox-search button {
+  display: grid;
+  place-items: center;
+  border: none;
+  color: #728a69;
+  background: none;
+  padding: 4px;
+}
+.nbox-options {
+  display: flex;
+  gap: 9px;
+}
+.nbox-options select {
+  min-width: 0;
+  flex: 1;
+  font-size: 11px;
+  border: 1px solid #e1e9da;
+  border-radius: 7px;
+  background: #fff;
+  color: #70856b;
+  padding: 9px;
+}
+.nbox-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 35px;
+  gap: 8px;
+  font-size: 10px;
+  color: #84937d;
+  margin-top: 6px;
+}
+.nbox-results .text-button {
+  font-size: 10px;
+}
+.nbox-day {
+  color: #819277;
+  font-size: 10px;
+  font-weight: 500;
+  margin: 14px 0 10px;
+  letter-spacing: 0.3px;
+}
+.nbox-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px 15px;
+  border: 1px solid #e6edde;
+  border-radius: 9px;
+  margin-bottom: 10px;
+  background: #fbfcf9;
+  position: relative;
+}
+.nbox-card.is-unread {
+  background: #f2f7eb;
+  border-color: #d8e5cd;
+}
+.nbox-card.is-unread::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 16px;
+  bottom: 16px;
+  width: 3px;
+  background: #78a171;
+  border-radius: 0 3px 3px 0;
+}
+.nbox-item-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 39px;
+  border-radius: 8px;
+  background: #e9f0e1;
+  color: #6a8c60;
+  flex-shrink: 0;
+}
+.nbox-type-phongvan {
+  color: #58758f;
+  background: #eaf0f7;
+}
+.nbox-type-hethong,
+.nbox-type-taikhoan,
+.nbox-type-other {
+  background: #edf0e8;
+  color: #7d8c70;
+}
+.nbox-item-content {
+  flex: 1;
+  min-width: 0;
+}
+.nbox-item-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nbox-item-heading h3 {
+  font-size: 12px;
+  font-weight: 650;
+  color: #36503b;
+  margin: 2px 0 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.15px;
+}
+.nbox-read-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: #91a184;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+.nbox-read-state.unread {
+  color: #558447;
+}
+.nbox-read-state > span {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.nbox-body {
+  font-size: 12px;
+  color: #697d63;
+  line-height: 1.9;
+  margin: 9px 0 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nbox-time {
+  color: #87987d;
+  font-size: 10px;
+}
+.nbox-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.nbox-item-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #658956;
+}
+.nbox-mark-read {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #dce7d1;
+  border-radius: 5px;
+  padding: 6px 8px;
+  background: #fff;
+  color: #6d8c60;
+  font-size: 10px;
+  margin-left: auto;
+}
+.nbox-sidebar {
+  display: grid;
+  gap: 18px;
+}
+.nbox-sidebar .forest-panel-heading h2 {
+  font-size: 15px;
+}
+.nbox-sidebar .forest-panel-heading > svg {
+  color: #79a16a;
+}
+.nbox-read-ratio {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.nbox-read-ratio strong {
+  font-size: 28px;
+  font-weight: 650;
+  color: #315b39;
+}
+.nbox-read-ratio span {
+  font-size: 10px;
+  color: #79916d;
+}
+.nbox-progress {
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e5eddd;
+}
+.nbox-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #729b65;
+}
+.nbox-summary > p {
+  margin: 14px 0 0;
+  font-size: 11px;
+  line-height: 1.9;
+  color: #75866d;
+}
+.nbox-quick-links a {
+  font-size: 11px;
+  padding: 13px 12px;
+}
+.nbox-quick-links a:last-child {
+  margin-bottom: 0;
+}
+.nbox-sidebar .nbox-guide {
+  margin: 0;
+  padding: 24px;
+}
+.nbox-guide h3 {
+  font-size: 19px;
+  line-height: 1.55;
+  letter-spacing: -0.5px;
+}
+.nbox-guide .eyebrow {
+  font-size: 8px;
+}
+.nbox-guide p {
+  font-size: 11px;
+  color: #d3e5ca;
+  line-height: 1.9;
+}
+.nbox-guide .button {
+  padding: 10px 12px;
+  font-size: 10px;
+}
+.nbox-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 24px;
+  color: #819377;
+  font-size: 11px;
+}
+.nbox-pagination button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #dfe8d7;
+  background: #fafcf7;
+  color: #6c8b61;
+}
+.nbox-empty,
+.nbox-loading,
+.nbox-load-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  min-height: 280px;
+  padding: 30px 15px;
+  text-align: center;
+  color: #7c9570;
+}
+.nbox-empty > span {
+  display: grid;
+  place-items: center;
+  background: #eef5e6;
+  width: 67px;
+  height: 67px;
+  border-radius: 15px;
+}
+.nbox-empty h3,
+.nbox-load-error h3 {
+  font-size: 16px;
+  color: #476d42;
+  margin: 0;
+}
+.nbox-empty p,
+.nbox-load-error p {
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 320px;
+  margin: 0;
+  color: #7e9275;
+}
+.nbox-empty .button,
+.nbox-load-error .button {
+  font-size: 11px;
+}
+.nbox-loading {
+  font-size: 12px;
+}
+.nbox-action-error {
+  background: #fbf2e8;
+  color: #946b50;
+  border: 1px solid #eddac7;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 15px;
+}
+.notification-center button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.notification-center button:focus-visible,
+.notification-center a:focus-visible,
+.notification-center select:focus-visible {
+  outline: 2px solid #6e9d5c;
+  outline-offset: 3px;
+}
+@media (max-width: 1200px) {
+  .nbox-banner {
+    flex-wrap: wrap;
+  }
+  .nbox-read-all {
+    margin-left: 86px;
+  }
+  .nbox-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nbox-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
+    gap: 18px;
+  }
+  .nbox-feed {
+    padding: 19px;
+  }
+  .nbox-item-heading {
+    flex-wrap: wrap;
+    gap: 3px 10px;
+  }
+}
+@media (max-width: 1050px) {
+  .nbox-grid {
+    grid-template-columns: 1fr;
+  }
+  .nbox-grid > .nbox-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nbox-sidebar .nbox-guide {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .nbox-banner {
+    padding: 22px;
+    gap: 18px;
+  }
+  .nbox-banner .forest-dashboard-person {
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .nbox-banner .nbox-avatar {
+    width: 48px;
+    height: 48px;
+    border-width: 2px;
+  }
+  .nbox-banner h2 {
+    font-size: 22px;
+    margin: 8px 0 9px;
+  }
+  .nbox-banner p {
+    font-size: 11px;
+  }
+  .nbox-read-all {
+    margin-left: 0;
+  }
+  .nbox-stats {
+    gap: 10px;
+  }
+  .nbox-stats .stat-card {
+    min-height: 105px;
+    padding: 17px 14px;
+  }
+  .nbox-stats .stat-card > svg {
+    right: 10px;
+    top: 14px;
+    width: 27px;
+    height: 27px;
+  }
+  .nbox-stats .stat-card small {
+    font-size: 8px;
+    max-width: 115px;
+    line-height: 1.7;
+  }
+  .nbox-feed {
+    padding: 18px 15px;
+  }
+  .nbox-options {
+    flex-wrap: wrap;
+  }
+  .nbox-options select {
+    flex-basis: calc(50% - 5px);
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+  .nbox-card {
+    padding: 15px 11px;
+    gap: 10px;
+  }
+  .nbox-item-icon {
+    width: 30px;
+    height: 33px;
+  }
+  .nbox-item-heading h3 {
+    font-size: 11px;
+  }
+  .nbox-item-heading {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nbox-body {
+    font-size: 11px;
+  }
+  .nbox-item-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  .nbox-mark-read {
+    margin-left: 0;
+  }
+  .nbox-grid > .nbox-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .nbox-sidebar .forest-panel {
+    padding: 22px;
+  }
+  .nbox-guide .button {
+    font-size: 11px;
+  }
+}

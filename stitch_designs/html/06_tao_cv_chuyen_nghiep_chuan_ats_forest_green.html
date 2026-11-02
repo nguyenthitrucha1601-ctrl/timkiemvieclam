@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container-highest":"#d9e3f6","on-primary-fixed-variant":"#0e522b","on-secondary":"#ffffff","surface-variant":"#d9e3f6","tertiary-container":"#227754","inverse-on-surface":"#eaf1ff","on-secondary-fixed-variant":"#284f2f","surface-bright":"#f8f9ff","outline-variant":"#c0c9be","background":"#f8f9ff","on-background":"#121c2a","on-primary-container":"#b7fac5","on-primary-fixed":"#00210d","on-secondary-container":"#456d4b","inverse-primary":"#94d5a2","primary-fixed":"#aff2bd","on-tertiary-fixed-variant":"#005236","on-error-container":"#93000a","error-container":"#ffdad6","secondary-fixed":"#c1eec2","tertiary-fixed":"#a1f4c8","error":"#ba1a1a","inverse-surface":"#27313f","surface-dim":"#d0dbed","primary":"#1d5d35","secondary-container":"#c1eec2","on-tertiary":"#ffffff","primary-fixed-dim":"#94d5a2","surface":"#f8f9ff","surface-container-high":"#dee9fc","on-surface-variant":"#404941","on-secondary-fixed":"#002109","surface-container-low":"#eff4ff","outline":"#707970","tertiary-fixed-dim":"#86d7ad","surface-container":"#e6eeff","on-tertiary-container":"#a9fcd0","on-tertiary-fixed":"#002113","secondary-fixed-dim":"#a5d1a8","tertiary":"#005d3e","surface-tint":"#2c6a40","on-surface":"#121c2a","surface-container-lowest":"#ffffff","on-error":"#ffffff","primary-container":"#38764b","on-primary":"#ffffff","secondary":"#406745"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"2rem","space-xs":"0.25rem","space-md":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","margin-mobile":"1rem","gutter-sm":"1rem","gutter":"1.5rem","space-xl":"2rem"},"fontFamily":{"headline-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"]},"fontSize":{"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-md":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm text-primary transition-opacity hover:opacity-90" data-path="trang-chu" href="#"><span class="material-symbols-outlined text-[28px]">work</span><span class="font-headline-md text-headline-md tracking-tight font-bold text-on-surface">Job<span class="text-primary">Portal</span></span></a><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-secondary-container text-on-secondary-container rounded-lg font-bold"><a class="px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="viec-lam" href="#">Việc làm</a><a class="px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="cong-ty" href="#">Công ty</a><a class="px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="cam-nang-nghe-nghiep" href="#">Cẩm nang nghề nghiệp</a><a aria-current="page" class="px-3 py-2 transition-colors bg-secondary-container text-on-secondary-container rounded-lg font-bold" data-path="tao-cv" href="#">Tạo CV</a><a class="px-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dich-vu-tuyen-dung" href="#">Dịch vụ tuyển dụng</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex items-center gap-space-xs bg-primary-container hover:bg-primary text-on-primary px-space-md py-2 rounded-lg font-label-lg text-label-lg shadow-sm transition-all" data-path="dang-tin-tuyen-dung" href="#"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Đăng tin tuyển dụng</span></a><a class="transition-transform hover:scale-105" data-path="ho-so-ca-nhan" href="#"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></a></div></div></header><main class="w-full pt-16 min-h-screen bg-surface"><div class="flex flex-col w-full">
+<!-- Top Command Ribbon -->
+<section class="w-full bg-surface-container-low shadow-sm sticky top-16 z-40">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 py-3 flex flex-wrap items-center justify-between gap-space-md">
+<!-- Template Selector Pills -->
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">dashboard</span>
+          Mẫu CV:
+        </span>
+<div class="inline-flex p-1 rounded-xl bg-surface-container gap-1" id="templateTabs">
+<button class="template-btn active-tab px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-primary font-bold shadow-sm transition-all flex items-center gap-1" onclick="selectTemplate('modern', this)" type="button">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+            Hiện Đại (Modern)
+          </button>
+<button class="template-btn px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1" onclick="selectTemplate('classic', this)" type="button">
+            Cổ Điển (Classic)
+          </button>
+<button class="template-btn px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1" onclick="selectTemplate('minimal', this)" type="button">
+            Tối Giản (Minimal)
+          </button>
+</div>
+</div>
+<!-- Center: ATS AI Health Meter -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest px-4 py-2 rounded-xl shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="relative w-9 h-9 flex items-center justify-center">
+<svg class="w-9 h-9 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="92, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-label-sm font-bold text-primary">92</span>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<span class="font-label-md text-label-md font-bold text-on-surface">Độ tương thích ATS</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-secondary-container text-on-secondary-container font-semibold">Tối ưu AI</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px] leading-tight">Chuẩn phân tích parser Workday &amp; Greenhouse</p>
+</div>
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary transition-colors" onclick="toggleAtsInsight()" title="Xem chi tiết phân tích ATS" type="button">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">bookmark_border</span>
+<span>Lưu nháp</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm transition-all" onclick="downloadPdfSim()" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Tải PDF Chuẩn ATS</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ATS Analysis Quick Floating Drawer (Collapsible) -->
+<div class="w-full bg-surface-container-lowest border-b-0 shadow-sm hidden transition-all duration-300" id="atsDrawer">
+<div class="max-w-7xl mx-auto px-6 lg:px-12 py-3 grid grid-cols-1 md:grid-cols-4 gap-space-md text-body-sm text-body-sm">
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<div>
+<span class="font-bold text-on-surface block text-[12px]">Phông chữ hệ thống</span>
+<span class="text-on-surface-variant text-[11px]">Plus Jakarta Sans (Sans-serif)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<div>
+<span class="font-bold text-on-surface block text-[12px]">Không bảng lồng phức tạp</span>
+<span class="text-on-surface-variant text-[11px]">Single-stream flow thân thiện parser</span>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+<div>
+<span class="font-bold text-on-surface block text-[12px]">Số liệu định lượng STAR</span>
+<span class="text-on-surface-variant text-[11px]">8/10 bullet points đạt chuẩn số liệu</span>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2 rounded-lg bg-secondary-container/40">
+<span class="material-symbols-outlined text-primary text-[20px]">lightbulb</span>
+<div>
+<span class="font-bold text-on-secondary-container block text-[12px]">Gợi ý bổ sung</span>
+<span class="text-on-surface-variant text-[11px]">Thêm từ khóa: CI/CD, Agile, KPI</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Split Canvas: 2 Balanced Columns -->
+<div class="max-w-7xl mx-auto px-6 lg:px-12 py-space-lg w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Input Control Panel (5.5 Columns) -->
+<div class="lg:col-span-6 flex flex-col gap-space-md">
+<!-- Guide Banner -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">verified_user</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Đang bật chế độ ATS-First (Applicant Tracking System)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Mọi nội dung bạn nhập sẽ được tự động chuẩn hóa định dạng văn bản thô theo thuật toán quét CV của các tập đoàn đa quốc gia.</p>
+</div>
+</div>
+<!-- Section 1: Personal Contact Info -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">1</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Thông tin cá nhân &amp; Liên hệ</h3>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Bắt buộc</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-1">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1 block">Họ và tên</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" id="inputName" oninput="updateCvPreview()" type="text" value="NGUYỄN MINH HOÀNG"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1 block">Vị trí ứng tuyển mục tiêu</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" id="inputRole" oninput="updateCvPreview()" type="text" value="Senior Product Designer / UX Lead"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1 block">Email liên hệ</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" id="inputEmail" oninput="updateCvPreview()" type="email" value="hoang.nguyen.ux@jobportal.vn"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1 block">Số điện thoại</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" id="inputPhone" oninput="updateCvPreview()" type="tel" value="(+84) 988 123 456"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1 block">Địa điểm sinh sống</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" id="inputLocation" oninput="updateCvPreview()" type="text" value="TP. Hồ Chí Minh, Việt Nam"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1 block">Liên kết LinkedIn / Portfolio</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" id="inputLinkedin" oninput="updateCvPreview()" type="text" value="linkedin.com/in/hoang-ux-lead"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Executive Summary -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">2</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tóm tắt chuyên môn (Executive Summary)</h3>
+</div>
+<button class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-primary-container font-semibold transition-colors" onclick="enhanceSummaryWithAi()" type="button">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+              Gợi ý từ khóa AI
+            </button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Trình bày từ 3-4 câu ngắn gọn tóm tắt kinh nghiệm, thế mạnh cốt lõi và giá trị mang lại.</p>
+<textarea class="w-full bg-surface-container-low focus:bg-surface-container-lowest p-3 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all leading-relaxed" id="inputSummary" oninput="updateCvPreview()" rows="4">Chuyên gia thiết kế sản phẩm số với hơn 6 năm kinh nghiệm dẫn dắt các dự án Fintech và SaaS B2B quy mô lớn. Am hiểu sâu sắc quy trình nghiên cứu hành vi người dùng (User Research), hệ sinh thái Design System và chuyển đổi số. Đã từng tối ưu hóa tỷ lệ chuyển đổi onboarding thêm +38% cho hơn 1.2 triệu người dùng năng động hàng tháng.</textarea>
+</div>
+<!-- Section 3: Work Experience with STAR Framework Suggestion -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">3</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Kinh nghiệm làm việc &amp; Dự án</h3>
+</div>
+<button class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-bold" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+              Thêm vị trí
+            </button>
+</div>
+<!-- STAR Helper Box -->
+<div class="bg-primary/5 p-3 rounded-lg flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">tips_and_updates</span>
+<div class="text-[12px] text-on-surface-variant leading-relaxed">
+<span class="font-bold text-primary">Công thức STAR thành công:</span> [Động từ hành động mạnh] + [Nhiệm vụ cụ thể] + [Số liệu đo lường cụ thể % / $ / thời gian]. Ví dụ: "Tái cấu trúc luồng thanh toán giúp tăng 24% doanh thu quý".
+            </div>
+</div>
+<!-- Experience Item 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Chức danh</label>
+<input class="w-full bg-surface-container-lowest px-3 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary" id="exp1Role" oninput="updateCvPreview()" type="text" value="Lead UX/UI Designer"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Công ty / Tổ chức</label>
+<input class="w-full bg-surface-container-lowest px-3 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary" id="exp1Company" oninput="updateCvPreview()" type="text" value="NextPay Financial Group"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Thời gian</label>
+<input class="w-full bg-surface-container-lowest px-3 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary" id="exp1Time" oninput="updateCvPreview()" type="text" value="03/2022 - Hiện tại"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Địa điểm</label>
+<input class="w-full bg-surface-container-lowest px-3 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary" id="exp1Place" oninput="updateCvPreview()" type="text" value="TP. Hồ Chí Minh"/>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Thành tựu chính (Mỗi dòng 1 gạch đầu dòng định lượng)</label>
+<textarea class="w-full bg-surface-container-lowest p-2.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary leading-relaxed" id="exp1Bullets" oninput="updateCvPreview()" rows="3">• Xây dựng Design System quy mô hơn 400 components, rút ngắn 35% thời gian bàn giao giao diện giữa Product và Engineering.
+• Dẫn dắt nhóm 5 UI/UX designers tái cấu trúc ứng dụng Ví điện tử, nâng chỉ số NPS người dùng từ 48 lên 72 trong vòng 6 tháng.
+• Ứng dụng A/B testing định kỳ cho luồng Checkout, trực tiếp tăng 14.5% tỷ lệ hoàn tất giao dịch hàng ngày.</textarea>
+</div>
+</div>
+<!-- Experience Item 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col gap-3">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Chức danh</label>
+<input class="w-full bg-surface-container-lowest px-3 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary" id="exp2Role" oninput="updateCvPreview()" type="text" value="Senior Product Designer"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Công ty / Tổ chức</label>
+<input class="w-full bg-surface-container-lowest px-3 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary" id="exp2Company" oninput="updateCvPreview()" type="text" value="SaaS Solutions Asia"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Thời gian</label>
+<input class="w-full bg-surface-container-lowest px-3 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary" id="exp2Time" oninput="updateCvPreview()" type="text" value="08/2019 - 02/2022"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Địa điểm</label>
+<input class="w-full bg-surface-container-lowest px-3 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary" id="exp2Place" oninput="updateCvPreview()" type="text" value="Hà Nội, Việt Nam"/>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Thành tựu chính</label>
+<textarea class="w-full bg-surface-container-lowest p-2.5 rounded-lg font-body-sm text-body-sm text-on-surface outline-none focus:ring-1 focus:ring-primary leading-relaxed" id="exp2Bullets" oninput="updateCvPreview()" rows="3">• Triển khai giải pháp CRM trên Web và Tablet cho hơn 350 khách hàng doanh nghiệp vừa và nhỏ (SME).
+• Phỏng vấn sâu 80+ khách hàng mục tiêu để phát hiện các rào cản thao tác, giảm 50% số lượng ticket yêu cầu hỗ trợ kỹ thuật.</textarea>
+</div>
+</div>
+</div>
+<!-- Section 4: Skills & Tech Competencies -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">4</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Kỹ năng công nghệ &amp; Năng lực mềm</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Phân loại ATS</span>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Kỹ năng chuyên môn &amp; Công nghệ (Hard Skills)</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" id="inputHardSkills" oninput="updateCvPreview()" type="text" value="Figma, Design Systems, UX Research, Wireframing, Rapid Prototyping, A/B Testing, User Journey Mapping, Agile/Scrum"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Kỹ năng mềm &amp; Quản trị (Soft / Leadership Skills)</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" id="inputSoftSkills" oninput="updateCvPreview()" type="text" value="Team Mentorship, Cross-functional Collaboration, Tư duy phản biện, Đàm phán yêu cầu sản phẩm, Thuyết trình dự án"/>
+</div>
+</div>
+<!-- Section 5: Education & Certifications -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">5</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Học vấn &amp; Chứng chỉ quốc tế</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Trường đại học</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary" id="inputSchool" oninput="updateCvPreview()" type="text" value="Đại học Bách Khoa TP. Hồ Chí Minh"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Chuyên ngành &amp; Bằng cấp</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary" id="inputDegree" oninput="updateCvPreview()" type="text" value="Cử nhân Khoa học Máy tính (GPA: 3.6/4.0)"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Thời gian tốt nghiệp</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary" id="inputGradYear" oninput="updateCvPreview()" type="text" value="2014 - 2018"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Chứng chỉ tiêu biểu</label>
+<input class="w-full bg-surface-container-low px-3 py-2 rounded-lg font-body-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary" id="inputCerts" oninput="updateCvPreview()" type="text" value="Google UX Design Professional Certificate, NN/g UX Certified"/>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Realtime Standard ATS A4 Preview (6 Columns Sticky) -->
+<div class="lg:col-span-6 sticky top-28">
+<!-- Preview Control Header -->
+<div class="flex items-center justify-between px-2 pb-2">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">BẢN XEM TRƯỚC A4 THỰC TẾ (ATS OPTIMIZED)</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">aspect_ratio</span>
+<span>Tỷ lệ chuẩn 210 x 297 mm</span>
+</div>
+</div>
+<!-- The Paper Document Container (Paper Canvas) -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-xl p-8 lg:p-10 transition-all text-on-surface min-h-[760px] flex flex-col justify-between" id="cvPaperDocument">
+<div class="space-y-5">
+<!-- CV Header (ATS clean hierarchy) -->
+<div class="pb-3 bg-surface-container-low/40 p-4 rounded-lg" id="cvHeaderWrapper">
+<h1 class="font-headline-xl text-headline-xl text-primary font-bold uppercase tracking-tight" id="previewName">NGUYỄN MINH HOÀNG</h1>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5" id="previewRole">Senior Product Designer / UX Lead</div>
+<!-- Contact Bar: Simple separated string for flawless OCR -->
+<div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface-variant text-[12px]">
+<span class="flex items-center gap-1" id="previewEmail">
+<span class="material-symbols-outlined text-[14px] text-primary">mail</span>
+                  hoang.nguyen.ux@jobportal.vn
+                </span>
+<span>•</span>
+<span class="flex items-center gap-1" id="previewPhone">
+<span class="material-symbols-outlined text-[14px] text-primary">call</span>
+                  (+84) 988 123 456
+                </span>
+<span>•</span>
+<span class="flex items-center gap-1" id="previewLocation">
+<span class="material-symbols-outlined text-[14px] text-primary">location_on</span>
+                  TP. Hồ Chí Minh, Việt Nam
+                </span>
+<span>•</span>
+<span class="flex items-center gap-1" id="previewLinkedin">
+<span class="material-symbols-outlined text-[14px] text-primary">link</span>
+                  linkedin.com/in/hoang-ux-lead
+                </span>
+</div>
+</div>
+<!-- CV Section: Summary -->
+<div class="space-y-1.5">
+<div class="cv-section-title flex items-center gap-2 pb-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="font-label-lg text-label-lg font-bold uppercase tracking-wider text-primary">Tóm tắt chuyên môn</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed text-[13px] px-1" id="previewSummary">
+                Chuyên gia thiết kế sản phẩm số với hơn 6 năm kinh nghiệm dẫn dắt các dự án Fintech và SaaS B2B quy mô lớn. Am hiểu sâu sắc quy trình nghiên cứu hành vi người dùng (User Research), hệ sinh thái Design System và chuyển đổi số. Đã từng tối ưu hóa tỷ lệ chuyển đổi onboarding thêm +38% cho hơn 1.2 triệu người dùng năng động hàng tháng.
+              </p>
+</div>
+<!-- CV Section: Experience -->
+<div class="space-y-3">
+<div class="cv-section-title flex items-center gap-2 pb-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="font-label-lg text-label-lg font-bold uppercase tracking-wider text-primary">Kinh nghiệm làm việc</span>
+</div>
+<!-- Exp Item 1 -->
+<div class="space-y-1 px-1">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface text-[15px]" id="previewExp1Role">Lead UX/UI Designer</span>
+<span class="text-on-surface-variant text-[13px]">|</span>
+<span class="font-body-md text-body-md font-semibold text-primary" id="previewExp1Company">NextPay Financial Group</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium" id="previewExp1Time">03/2022 - Hiện tại</span>
+</div>
+<div class="text-[12px] text-on-surface-variant italic" id="previewExp1Place">TP. Hồ Chí Minh</div>
+<div class="font-body-sm text-body-sm text-on-surface leading-relaxed text-[12.5px] whitespace-pre-line pl-1" id="previewExp1Bullets">
+                  • Xây dựng Design System quy mô hơn 400 components, rút ngắn 35% thời gian bàn giao giao diện giữa Product và Engineering.
+                  • Dẫn dắt nhóm 5 UI/UX designers tái cấu trúc ứng dụng Ví điện tử, nâng chỉ số NPS người dùng từ 48 lên 72 trong vòng 6 tháng.
+                  • Ứng dụng A/B testing định kỳ cho luồng Checkout, trực tiếp tăng 14.5% tỷ lệ hoàn tất giao dịch hàng ngày.
+                </div>
+</div>
+<!-- Exp Item 2 -->
+<div class="space-y-1 px-1 pt-1">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface text-[15px]" id="previewExp2Role">Senior Product Designer</span>
+<span class="text-on-surface-variant text-[13px]">|</span>
+<span class="font-body-md text-body-md font-semibold text-primary" id="previewExp2Company">SaaS Solutions Asia</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium" id="previewExp2Time">08/2019 - 02/2022</span>
+</div>
+<div class="text-[12px] text-on-surface-variant italic" id="previewExp2Place">Hà Nội, Việt Nam</div>
+<div class="font-body-sm text-body-sm text-on-surface leading-relaxed text-[12.5px] whitespace-pre-line pl-1" id="previewExp2Bullets">
+                  • Triển khai giải pháp CRM trên Web và Tablet cho hơn 350 khách hàng doanh nghiệp vừa và nhỏ (SME).
+                  • Phỏng vấn sâu 80+ khách hàng mục tiêu để phát hiện các rào cản thao tác, giảm 50% số lượng ticket yêu cầu hỗ trợ kỹ thuật.
+                </div>
+</div>
+</div>
+<!-- CV Section: Skills -->
+<div class="space-y-2">
+<div class="cv-section-title flex items-center gap-2 pb-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="font-label-lg text-label-lg font-bold uppercase tracking-wider text-primary">Kỹ năng chuyên môn</span>
+</div>
+<div class="px-1 text-[12.5px] space-y-1 leading-relaxed">
+<div>
+<strong class="text-on-surface font-semibold">Kỹ năng kỹ thuật:</strong>
+<span class="text-on-surface-variant" id="previewHardSkills">Figma, Design Systems, UX Research, Wireframing, Rapid Prototyping, A/B Testing, User Journey Mapping, Agile/Scrum</span>
+</div>
+<div>
+<strong class="text-on-surface font-semibold">Kỹ năng lãnh đạo &amp; mềm:</strong>
+<span class="text-on-surface-variant" id="previewSoftSkills">Team Mentorship, Cross-functional Collaboration, Tư duy phản biện, Đàm phán yêu cầu sản phẩm, Thuyết trình dự án</span>
+</div>
+</div>
+</div>
+<!-- CV Section: Education -->
+<div class="space-y-2">
+<div class="cv-section-title flex items-center gap-2 pb-1 bg-surface-container-low px-2 py-1 rounded">
+<span class="font-label-lg text-label-lg font-bold uppercase tracking-wider text-primary">Học vấn &amp; Chứng chỉ</span>
+</div>
+<div class="px-1 space-y-1">
+<div class="flex items-baseline justify-between text-[13px]">
+<span class="font-bold text-on-surface" id="previewSchool">Đại học Bách Khoa TP. Hồ Chí Minh</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm" id="previewGradYear">2014 - 2018</span>
+</div>
+<div class="text-[12px] text-on-surface-variant" id="previewDegree">Cử nhân Khoa học Máy tính (GPA: 3.6/4.0)</div>
+<div class="text-[12px] pt-0.5">
+<span class="font-semibold text-on-surface">Chứng chỉ:</span>
+<span class="text-on-surface-variant" id="previewCerts">Google UX Design Professional Certificate, NN/g UX Certified</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Micro Stamp (Proves ATS friendliness) -->
+<div class="pt-6 mt-6 flex items-center justify-between text-[11px] text-on-surface-variant/70">
+<span class="flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">check_circle</span>
+              ATS Clean Readability: 100% Text Parseable
+            </span>
+<span>JobPortal ATS Builder • Mã hồ sơ: JP-ATS-2025</span>
+</div>
+</div>
+<!-- Success Toast Notification (Hidden by default) -->
+<div class="fixed bottom-6 right-6 bg-surface-container-lowest text-on-surface px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50" id="saveToast">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</div>
+<div>
+<div class="font-label-md text-label-md font-bold">Tải PDF thành công!</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">Hồ sơ đã được đóng gói chuẩn ATS với metadata chuẩn.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Real-time synchronization from Inputs to Document Preview
+  function updateCvPreview() {
+    const bindMap = {
+      'inputName': 'previewName',
+      'inputRole': 'previewRole',
+      'inputEmail': 'previewEmail',
+      'inputPhone': 'previewPhone',
+      'inputLocation': 'previewLocation',
+      'inputLinkedin': 'previewLinkedin',
+      'inputSummary': 'previewSummary',
+      'exp1Role': 'previewExp1Role',
+      'exp1Company': 'previewExp1Company',
+      'exp1Time': 'previewExp1Time',
+      'exp1Place': 'previewExp1Place',
+      'exp1Bullets': 'previewExp1Bullets',
+      'exp2Role': 'previewExp2Role',
+      'exp2Company': 'previewExp2Company',
+      'exp2Time': 'previewExp2Time',
+      'exp2Place': 'previewExp2Place',
+      'exp2Bullets': 'previewExp2Bullets',
+      'inputHardSkills': 'previewHardSkills',
+      'inputSoftSkills': 'previewSoftSkills',
+      'inputSchool': 'previewSchool',
+      'inputDegree': 'previewDegree',
+      'inputGradYear': 'previewGradYear',
+      'inputCerts': 'previewCerts'
+    };
+
+    for (const [inputId, previewId] of Object.entries(bindMap)) {
+      const inputEl = document.getElementById(inputId);
+      const previewEl = document.getElementById(previewId);
+      if (inputEl && previewEl) {
+        if (inputId === 'inputEmail') {
+          previewEl.innerHTML = `<span class="material-symbols-outlined text-[14px] text-primary">mail</span> ${inputEl.value}`;
+        } else if (inputId === 'inputPhone') {
+          previewEl.innerHTML = `<span class="material-symbols-outlined text-[14px] text-primary">call</span> ${inputEl.value}`;
+        } else if (inputId === 'inputLocation') {
+          previewEl.innerHTML = `<span class="material-symbols-outlined text-[14px] text-primary">location_on</span> ${inputEl.value}`;
+        } else if (inputId === 'inputLinkedin') {
+          previewEl.innerHTML = `<span class="material-symbols-outlined text-[14px] text-primary">link</span> ${inputEl.value}`;
+        } else {
+          previewEl.innerText = inputEl.value;
+        }
+      }
+    }
+  }
+
+  // Template Switcher (Modern / Classic / Minimal)
+  function selectTemplate(templateType, btnElement) {
+    const tabs = document.querySelectorAll('.template-btn');
+    tabs.forEach(tab => {
+      tab.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-sm');
+      tab.classList.add('text-on-surface-variant');
+    });
+
+    btnElement.classList.remove('text-on-surface-variant');
+    btnElement.classList.add('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-sm');
+
+    const paper = document.getElementById('cvPaperDocument');
+    const headerWrapper = document.getElementById('cvHeaderWrapper');
+    const sectionTitles = document.querySelectorAll('.cv-section-title');
+
+    if (templateType === 'classic') {
+      headerWrapper.className = 'text-center pb-3';
+      sectionTitles.forEach(t => {
+        t.className = 'cv-section-title flex items-center justify-center pb-1 bg-surface-container-low px-2 py-1 rounded';
+      });
+    } else if (templateType === 'minimal') {
+      headerWrapper.className = 'pb-2';
+      sectionTitles.forEach(t => {
+        t.className = 'cv-section-title flex items-center gap-2 pb-1';
+      });
+    } else {
+      // Modern Default
+      headerWrapper.className = 'pb-3 bg-surface-container-low/40 p-4 rounded-lg';
+      sectionTitles.forEach(t => {
+        t.className = 'cv-section-title flex items-center gap-2 pb-1 bg-surface-container-low px-2 py-1 rounded';
+      });
+    }
+  }
+
+  // Toggle ATS drawer details
+  function toggleAtsInsight() {
+    const drawer = document.getElementById('atsDrawer');
+    drawer.classList.toggle('hidden');
+  }
+
+  // Mock AI keyword boost
+  function enhanceSummaryWithAi() {
+    const summaryInput = document.getElementById('inputSummary');
+    summaryInput.value = "Chuyên gia thiết kế sản phẩm số (UX Lead) hơn 6 năm kinh nghiệm dẫn dắt các dự án Fintech và SaaS B2B quy mô lớn. Làm chủ quy trình User Research, Design System, CI/CD Design handoff. Đạt thành tích tăng 38% tỷ lệ chuyển đổi Onboarding cho 1.2M+ người dùng hoạt động hàng tháng.";
+    updateCvPreview();
+  }
+
+  // Mock PDF Export Trigger
+  function downloadPdfSim() {
+    const toast = document.getElementById('saveToast');
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 3500);
+  }
+</script></main><footer class="w-full bg-surface-container-low text-on-surface mt-space-xl"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-space-xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-lg"><div class="lg:col-span-2 space-y-space-sm"><div class="flex items-center gap-space-sm text-primary"><span class="material-symbols-outlined text-[28px]">work</span><span class="font-headline-md text-headline-md font-bold text-on-surface">Job<span class="text-primary">Portal</span></span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">Nền tảng kết nối nhân tài và nhà tuyển dụng hàng đầu. Kiến tạo sự nghiệp bền vững với cơ hội việc làm đa dạng từ các doanh nghiệp uy tín.</p></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg text-on-surface">Dành cho ứng viên</h3><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Tìm kiếm việc làm</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Mẫu CV chuẩn chuyên nghiệp</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Cẩm nang phỏng vấn</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Khảo sát mức lương</li></ul></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg text-on-surface">Dành cho doanh nghiệp</h3><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Đăng tin tuyển dụng</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Tìm kiếm hồ sơ ứng viên</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Giải pháp thương hiệu tuyển dụng</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Bảng giá dịch vụ</li></ul></div><div class="space-y-space-sm"><h3 class="font-label-lg text-label-lg text-on-surface">Hỗ trợ &amp; Liên hệ</h3><ul class="space-y-space-xs font-body-sm text-body-sm"><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Trung tâm trợ giúp</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Chính sách bảo mật</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Điều khoản sử dụng</li><li class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Hotline: 1900 6868</li></ul></div></div><div class="mt-space-xl pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 JobPortal Ecosystem. Toàn bộ quyền được bảo lưu.</p><div class="flex items-center gap-space-md font-body-sm text-body-sm text-on-surface-variant"><span>Bảo mật thông tin</span><span>Điều khoản dịch vụ</span><span>Quy chế hoạt động</span></div></div></div></footer></body></html>

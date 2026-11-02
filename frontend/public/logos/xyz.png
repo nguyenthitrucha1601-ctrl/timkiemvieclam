@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+    <defs>
+      <linearGradient id="xyz-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7C3AED"/>
+        <stop offset="100%" stop-color="#4F46E5"/>
+      </linearGradient>
+    </defs>
+    <rect width="160" height="160" rx="36" fill="url(#xyz-bg)"/>
+    <g transform="translate(25, 24)">
+      <!-- Graduation Hat -->
+      <polygon points="55,16 88,32 55,48 22,32" fill="#F59E0B"/>
+      <polygon points="34,44 34,64 55,74 76,64 76,44 55,54" fill="#FFFFFF"/>
+      <circle cx="88" cy="46" r="3" fill="#F59E0B"/>
+      <line x1="88" y1="32" x2="88" y2="46" stroke="#F59E0B" stroke-width="2"/>
+      <text x="55" y="104" font-family="'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="16" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">XYZ EDU</text>
+    </g>
+  </svg>

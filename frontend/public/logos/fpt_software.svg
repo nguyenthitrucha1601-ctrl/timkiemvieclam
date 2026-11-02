@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+    <rect width="160" height="160" rx="36" fill="#FFFFFF"/>
+    <rect width="156" height="156" x="2" y="2" rx="34" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+    <g transform="translate(18, 22)">
+      <!-- 3 FPT slanted ribbons -->
+      <path d="M12 50 C24 22 42 16 54 16 C50 30 36 46 22 56 Z" fill="#005F9E"/>
+      <path d="M38 52 C52 24 70 16 82 16 C76 32 60 48 46 58 Z" fill="#F37021"/>
+      <path d="M64 54 C78 26 96 18 108 18 C102 34 86 50 72 60 Z" fill="#009639"/>
+      <text x="62" y="88" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="27" fill="#005F9E" text-anchor="middle" letter-spacing="2">FPT</text>
+      <text x="62" y="106" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="12" fill="#F37021" text-anchor="middle" letter-spacing="1.5">SOFTWARE</text>
+    </g>
+  </svg>

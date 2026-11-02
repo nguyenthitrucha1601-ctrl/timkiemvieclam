@@ -1,0 +1,58 @@
+.section.company-directory-page {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.company-directory-page .center-heading {
+  margin-bottom: 20px;
+}
+
+.company-directory-page .center-heading .eyebrow {
+  font-size: 10px;
+}
+
+.company-directory-page .center-heading h1 {
+  margin: 7px 0 9px;
+  font-size: clamp(32px, 3.3vw, 43px);
+  line-height: 1.17;
+}
+
+.company-directory-page .center-heading p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #76877c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.company-directory-page .company-search {
+  max-width: 710px;
+  min-height: 60px;
+  margin: 0 auto 24px;
+  padding: 7px 7px 7px 17px;
+  border: 1px solid #e1e9e0;
+  box-shadow: 0 12px 30px #284a3310;
+}
+
+.company-directory-page .company-search .button {
+  min-height: 45px;
+}
+
+.company-directory-page .results-heading {
+  margin-bottom: 16px;
+}
+
+.company-directory-page .results-heading h2 {
+  margin: 0;
+  font-size: clamp(23px, 2.2vw, 29px);
+}
+
+@media (max-width: 600px) {
+  .section.company-directory-page { padding-top: 24px; padding-bottom: 38px; }
+  .company-directory-page .center-heading { margin-bottom: 17px; }
+  .company-directory-page .center-heading h1 { font-size: 31px; margin: 6px 0 9px; }
+  .company-directory-page .center-heading p { font-size: 12px; }
+  .company-directory-page .company-search { margin-bottom: 24px; padding: 12px; gap: 10px; }
+  .company-directory-page .company-search .button { min-height: 42px; }
+  .company-directory-page .results-heading h2 { font-size: 23px; }
+}

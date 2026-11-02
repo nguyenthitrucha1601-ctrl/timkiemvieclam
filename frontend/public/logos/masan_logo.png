@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+    <rect width="160" height="160" rx="36" fill="#B91C1C"/>
+    <g transform="translate(24, 26)">
+      <!-- Crown petal -->
+      <path d="M56 16 C46 32 30 46 20 54 C38 56 48 48 56 36 C64 48 74 56 92 54 C82 46 66 32 56 16 Z" fill="#FBBF24"/>
+      <circle cx="56" cy="22" r="5" fill="#FFFFFF"/>
+      <text x="56" y="86" font-family="'Arial Black', Gadget, sans-serif" font-weight="900" font-size="20" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">MASAN</text>
+      <text x="56" y="102" font-family="'Segoe UI', sans-serif" font-weight="700" font-size="10" fill="#FDE68A" text-anchor="middle" letter-spacing="1.5">WINCOMMERCE</text>
+    </g>
+  </svg>

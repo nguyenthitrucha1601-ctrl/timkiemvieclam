@@ -1,0 +1,896 @@
+.company-profile {
+  background: #f7f8ff;
+  color: #18231d;
+}
+.company-profile .container {
+  width: min(1240px, calc(100% - 64px));
+}
+body:has(.company-profile) .site-header .nav-links a.active {
+  background: #c4edc4;
+  border-radius: 8px;
+  padding: 8px 13px;
+  color: #204a2f;
+}
+.company-profile-cover {
+  height: 330px;
+  position: relative;
+  background: url("/images/company-cover.jpg") center 48% / cover no-repeat;
+}
+.company-profile-cover-brand {
+  background-color: #dcece4;
+  background-position: center 49%;
+  background-size: min(38vw, 220px) auto;
+  background-repeat: no-repeat;
+}
+.company-profile-cover-brand .company-profile-breadcrumb {
+  color: #204a2f;
+  text-shadow: none;
+}
+.company-profile-cover-brand::after {
+  background: linear-gradient(90deg, #dcece4, transparent 40%, #dcece4);
+}
+.company-profile-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1028191f, #11271908 45%, #10281922);
+  pointer-events: none;
+}
+.company-cover-credit {
+  position: absolute;
+  right: max(20px, calc((100vw - 1180px) / 2));
+  bottom: 88px;
+  z-index: 2;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #102819b8;
+  color: #fff;
+  font-size: 11px;
+  text-decoration: none;
+}
+.company-cover-credit:hover { text-decoration: underline; }
+.company-sample-note {
+  display: inline-block;
+  margin: 3px 0 8px;
+  color: #825800;
+  font-size: 12px;
+  font-weight: 700;
+}
+.company-address-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 2px 0 14px 38px;
+  font-size: 12px;
+  color: #266b43;
+}
+.company-address-source:hover { text-decoration: underline; }
+.company-cover-content {
+  position: relative;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 23px;
+  gap: 18px;
+}
+.company-profile-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #fff;
+  text-shadow: 0 1px 4px #0006;
+}
+.company-profile-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.company-cover-tags {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.company-cover-tags > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fffffff0;
+  border-radius: 100px;
+  padding: 7px 13px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #245035;
+  box-shadow: 0 1px 6px #142a2114;
+}
+.company-cover-tags > span:last-child {
+  color: #fff;
+  background: #287142;
+}
+.company-profile-top {
+  background: linear-gradient(110deg, #e9effb, #f3f5ff);
+  padding-bottom: 38px;
+}
+.company-profile-identity {
+  position: relative;
+  margin-top: -78px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  gap: 26px;
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px #1e2d4420;
+  z-index: 2;
+}
+.company-profile-logo {
+  width: 110px;
+  height: 110px;
+  border: 1px solid #e8ebea;
+  padding: 9px;
+  border-radius: 13px;
+  background: linear-gradient(140deg, #fff, #f0f5ef);
+  box-shadow: 0 3px 5px #00000008;
+}
+.company-profile-logo > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #a9c9af;
+  border-radius: 50%;
+  height: 100%;
+  color: #2d6940;
+}
+.company-profile-logo strong {
+  font:
+    800 21px/1 "Plus Jakarta Sans",
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.company-profile-logo small {
+  font-size: 4px;
+  color: #7b9680;
+  letter-spacing: 0.09em;
+}
+.company-profile-title h1 {
+  font-size: 29px;
+  font-weight: 700;
+  color: #101b16;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+.company-industry-pill {
+  display: inline-block;
+  background: #c8ecc7;
+  color: #47764d;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+}
+.company-profile-title > p {
+  font-size: 13px;
+  color: #778377;
+  line-height: 1.7;
+  margin: 11px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.company-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.company-profile-links a,
+.company-profile-links > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5d7861;
+  font-size: 10px;
+}
+.company-profile-links a:hover {
+  color: #215b34;
+}
+.company-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: end;
+  margin-bottom: 5px;
+}
+.company-profile-actions .button {
+  font-size: 12px;
+  min-height: 46px;
+  padding: 0 16px;
+  background: #1c6533;
+}
+.company-profile-actions .button-outline {
+  background: #edf6e9;
+  color: #32683b;
+}
+.company-share-button,
+.company-bookmark-button {
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #e3eafb;
+  color: #273b3d;
+  min-height: 46px;
+  cursor: pointer;
+}
+.company-share-button {
+  gap: 8px;
+  padding: 0 13px;
+  font-size: 11px;
+}
+.company-bookmark-button {
+  width: 40px;
+}
+.company-share-button:hover,
+.company-bookmark-button:hover {
+  background: #d3e0f3;
+}
+.company-profile-notice {
+  font-size: 12px;
+  padding: 11px 15px;
+  margin: 15px 0 -5px;
+  border: 1px solid #c9dfc7;
+  border-radius: 9px;
+  background: #eff7e9;
+  color: #477348;
+}
+.company-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+.company-profile-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e9edf5;
+  padding: 22px 18px;
+  border-radius: 11px;
+}
+.company-profile-stats > div > span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  background: #edf3eb;
+  color: #285f35;
+  flex-shrink: 0;
+}
+.company-profile-stats strong {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.company-profile-stats small {
+  display: block;
+  font-size: 9px;
+  color: #8b9589;
+  margin-top: 3px;
+  line-height: 1.6;
+}
+.company-profile-tabs {
+  position: sticky;
+  top: 80px;
+  z-index: 20;
+  background: #fff;
+  border-block: 1px solid #edf0f8;
+}
+.company-profile-tabs > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  overflow-x: auto;
+}
+.company-profile-tabs button {
+  border: 0;
+  color: #5b685e;
+  background: transparent;
+  padding: 11px 17px;
+  border-radius: 8px;
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 12px;
+  white-space: nowrap;
+  min-height: 40px;
+}
+.company-profile-tabs button.active {
+  background: #c6ecc1;
+  color: #35683a;
+}
+.company-profile-tabs button:hover {
+  background: #eef6e9;
+}
+.company-profile-tabs button > span {
+  background: #1d6531;
+  color: white;
+  padding: 3px 6px;
+  border-radius: 7px;
+  font-size: 9px;
+}
+.company-profile-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(300px, 1fr);
+  gap: 28px;
+  padding: 44px 0 72px;
+  align-items: start;
+}
+.company-profile-main,
+.company-profile-aside {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.company-profile-panel {
+  padding: 28px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid #edf0f7;
+  min-width: 0;
+}
+.company-panel-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #275a32;
+  letter-spacing: 0.025em;
+  line-height: 1.6;
+}
+.company-panel-eyebrow::before {
+  content: "";
+  width: 23px;
+  height: 1px;
+  background: #385d40;
+  flex-shrink: 0;
+}
+.company-profile-panel h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #17221c;
+  margin: 18px 0 19px;
+}
+.company-about-panel h2 {
+  font-size: 24px;
+  letter-spacing: -0.025em;
+}
+.company-profile-prose {
+  font-size: 13px;
+  line-height: 1.95;
+  color: #7b867a;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.company-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+.company-values-grid article {
+  padding: 21px;
+  background: #eff3ff;
+  border-radius: 9px;
+}
+.company-values-grid article > span {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 6px;
+  color: #fff;
+  background: #288047;
+  margin-bottom: 15px;
+}
+.company-values-grid h3 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+  color: #26342a;
+}
+.company-values-grid p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #829080;
+  margin: 0;
+}
+.company-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.company-panel-heading h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+.company-panel-heading p {
+  font-size: 11px;
+  color: #8a9787;
+  margin: 5px 0 0;
+}
+.company-panel-heading > svg {
+  color: #2a6534;
+  flex-shrink: 0;
+}
+.company-location-panel {
+  padding: 23px;
+}
+.company-location-map {
+  position: relative;
+  height: 204px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #e6efe1;
+  margin-bottom: 18px;
+}
+.company-location-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.company-location-map > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 9px;
+  background: #fffffff5;
+  border-radius: 6px;
+  box-shadow: 0 1px 6px #163a2022;
+  font-size: 9px;
+  color: #4b6650;
+}
+.company-address-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 15px;
+  background: #eff3ff;
+  border-radius: 9px;
+  margin-top: 12px;
+  color: #2a6134;
+}
+.company-address-item > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.company-address-item > div {
+  min-width: 0;
+}
+.company-address-item strong {
+  display: block;
+  font-size: 12px;
+  color: #26372c;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.company-address-item p {
+  font-size: 10px;
+  color: #85927f;
+  margin: 4px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.company-sector-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.company-sector-tags a,
+.company-sector-tags > span {
+  display: inline-block;
+  background: #e8eefe;
+  color: #55635c;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+}
+.company-sector-tags a:hover {
+  background: #dce8d7;
+}
+.company-profile-opportunity {
+  padding: 28px;
+  color: #fff;
+  background: linear-gradient(125deg, #235c36, #397948);
+  border-radius: 13px;
+}
+.company-profile-opportunity h2 {
+  font-size: 23px;
+  color: white;
+  margin: 16px 0;
+  line-height: 1.5;
+}
+.company-profile-opportunity p {
+  color: #d5e6d0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.company-profile-opportunity .button {
+  min-height: 40px;
+  font-size: 11px;
+}
+.company-salary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 11px;
+  margin: 20px 0;
+  padding: 16px 0;
+  border-bottom: 1px solid #eff3ee;
+}
+.company-salary-row a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #426747;
+}
+.company-salary-row strong {
+  font-size: 12px;
+  color: #2b703a;
+}
+.company-salary-band {
+  display: block;
+  height: 15px;
+  grid-column: 1/-1;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #e0eddb, #8ab58d);
+  margin: 7px 0;
+}
+.company-salary-panel .text-button {
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.company-working-types {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 27px;
+}
+.company-working-types article {
+  background: #edf5e9;
+  border-radius: 11px;
+  padding: 24px;
+  color: #39814a;
+}
+.company-working-types h3 {
+  font-size: 16px;
+  color: #335f3c;
+  margin: 14px 0 0;
+}
+.company-benefit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  border-top: 1px solid #ebf1e7;
+  padding: 25px 0;
+}
+.company-benefit-row > span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: #347948;
+  background: #edf5e8;
+  flex-shrink: 0;
+}
+.company-benefit-row h3 {
+  font-size: 15px;
+  color: #345c3d;
+  margin-bottom: 12px;
+}
+.company-benefit-row p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #84917e;
+  white-space: pre-line;
+}
+.company-profile-main .job-card {
+  padding: 19px;
+}
+.company-profile-main .job-row h3 {
+  font-size: 14px;
+}
+.company-profile-main .job-row-salary {
+  font-size: 14px;
+}
+.company-profile-main .job-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.company-profile-empty {
+  text-align: center;
+  padding: 36px 18px;
+  color: #8c9d85;
+}
+.company-profile-empty > svg {
+  color: #639660;
+}
+.company-profile-empty h3 {
+  font-size: 17px;
+  color: #52784e;
+  margin: 17px 0 12px;
+}
+.company-profile-empty p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (max-width: 1150px) {
+  .company-profile-identity {
+    grid-template-columns: 95px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .company-profile-logo {
+    width: 95px;
+    height: 95px;
+  }
+  .company-profile-actions {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0;
+  }
+  .company-profile-title h1 {
+    font-size: 25px;
+  }
+  .company-profile-stats {
+    gap: 11px;
+  }
+  .company-profile-stats > div {
+    padding: 16px 13px;
+    gap: 9px;
+  }
+  .company-profile-stats strong {
+    font-size: 12px;
+  }
+  .company-profile-stats > div > span {
+    width: 31px;
+    height: 34px;
+  }
+  .company-profile-body {
+    grid-template-columns: minmax(0, 1.4fr) minmax(290px, 1fr);
+    gap: 23px;
+  }
+  .company-profile-panel {
+    padding: 24px;
+  }
+  .company-values-grid {
+    gap: 14px;
+  }
+  .company-values-grid article {
+    padding: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .company-profile .container {
+    width: calc(100% - 40px);
+  }
+  .company-profile-tabs {
+    top: 68px;
+  }
+  .company-profile-tabs > div {
+    gap: 7px;
+  }
+  .company-profile-tabs button {
+    font-size: 11px;
+    padding: 10px 13px;
+  }
+  .company-profile-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .company-profile-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .company-profile-aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .company-profile-opportunity {
+    grid-column: 2;
+  }
+}
+@media (max-width: 600px) {
+  .company-profile .container {
+    width: calc(100% - 32px);
+  }
+  .company-profile-cover {
+    height: 245px;
+    background-size: auto 430px;
+    background-position: center 47%;
+  }
+  .company-cover-content {
+    padding-top: 17px;
+  }
+  .company-profile-breadcrumb {
+    font-size: 10px;
+  }
+  .company-cover-tags {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+  }
+  .company-cover-tags > span {
+    font-size: 8px;
+    padding: 6px 9px;
+  }
+  .company-profile-top {
+    padding-bottom: 23px;
+  }
+  .company-profile-identity {
+    margin-top: -55px;
+    padding: 22px;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .company-profile-logo {
+    width: 62px;
+    height: 65px;
+    padding: 5px;
+    border-radius: 10px;
+  }
+  .company-profile-logo > span {
+    gap: 3px;
+  }
+  .company-profile-logo svg {
+    width: 17px;
+    height: 17px;
+  }
+  .company-profile-logo strong {
+    font-size: 13px;
+  }
+  .company-profile-logo small {
+    display: none;
+  }
+  .company-profile-title h1 {
+    font-size: 21px;
+    line-height: 1.5;
+    margin-bottom: 9px;
+  }
+  .company-industry-pill {
+    font-size: 9px;
+    padding: 5px 7px;
+  }
+  .company-profile-title > p {
+    font-size: 11px;
+    -webkit-line-clamp: 4;
+  }
+  .company-profile-links {
+    gap: 9px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .company-profile-links a,
+  .company-profile-links > span {
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+  .company-profile-actions {
+    grid-column: 1/-1;
+    width: 100%;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .company-profile-actions .button {
+    flex: 1;
+    font-size: 11px;
+    padding: 0 10px;
+    min-height: 42px;
+  }
+  .company-share-button,
+  .company-bookmark-button {
+    min-height: 42px;
+  }
+  .company-share-button {
+    padding: 0 10px;
+    font-size: 10px;
+  }
+  .company-profile-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 18px;
+    gap: 11px;
+  }
+  .company-profile-stats > div {
+    padding: 15px 12px;
+    gap: 8px;
+  }
+  .company-profile-stats > div:last-child {
+    grid-column: 1/-1;
+  }
+  .company-profile-stats strong {
+    font-size: 11px;
+  }
+  .company-profile-stats small {
+    font-size: 8px;
+  }
+  .company-profile-stats > div > span {
+    width: 29px;
+    height: 32px;
+  }
+  .company-profile-stats svg {
+    width: 18px;
+  }
+  .company-profile-tabs > div {
+    gap: 6px;
+    padding: 11px 0;
+  }
+  .company-profile-tabs button {
+    font-size: 10px;
+    padding: 9px 12px;
+    gap: 7px;
+  }
+  .company-profile-tabs svg {
+    width: 14px;
+  }
+  .company-profile-body {
+    padding-top: 25px;
+    padding-bottom: 45px;
+    gap: 22px;
+  }
+  .company-profile-panel {
+    padding: 23px;
+  }
+  .company-about-panel h2 {
+    font-size: 21px;
+  }
+  .company-profile-prose {
+    font-size: 12px;
+  }
+  .company-values-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    margin-top: 26px;
+  }
+  .company-profile-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .company-profile-opportunity {
+    grid-column: auto;
+  }
+  .company-location-map {
+    height: 210px;
+  }
+  .company-profile-main .job-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .company-profile-main .job-row-side {
+    margin-left: 0;
+  }
+  .company-salary-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .company-salary-row strong {
+    font-size: 12px;
+  }
+  .company-working-types {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

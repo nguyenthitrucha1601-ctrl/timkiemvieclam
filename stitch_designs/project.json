@@ -1,0 +1,340 @@
+{
+  "name": "projects/8615409192536394513",
+  "title": "Job Search Portal",
+  "visibility": "PRIVATE",
+  "createTime": "2026-10-12T16:29:04.506536Z",
+  "updateTime": "2026-10-13T07:29:55.336374Z",
+  "projectType": "TEXT_TO_UI_PRO",
+  "thumbnailScreenshot": {
+    "name": "projects/8615409192536394513/screens/ec98b1cfbff8497a9f8a12f2fb75f078/fileEntries/screenshot",
+    "downloadUrl": "https://lh3.googleusercontent.com/aida/AEtjO1VHZYORHDhpMcAMTNCce4TiHexfctEONPHm5VeAmIleO7j77fiEt7D41xFqXxuA0FRu3ep31QN25wcO9eoUvCde8ZLND1DxXWcRxdPUNjQsKrJSNslXnBNoTSAH8S1tpmlJyGvsnmVkHEX53CMvT00T3Ed1xXUhrOM-wD8Xb-W6hwVfdE6UZ5NqCrMAjPOYWE7dPInFTuZC-Pdg7vkolAFsPPeER4pcAChb8P19ZZDWlhdmylCQDEIhZ_I"
+  },
+  "origin": "STITCH",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "font": "PLUS_JAKARTA_SANS",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#1e40af",
+    "headlineFont": "PLUS_JAKARTA_SANS",
+    "bodyFont": "INTER",
+    "labelFont": "INTER",
+    "namedColors": {
+      "on_error": "#ffffff",
+      "background": "#faf8ff",
+      "secondary_container": "#86f2e4",
+      "tertiary_fixed": "#6ffbbe",
+      "on_secondary_fixed": "#00201d",
+      "surface_container_lowest": "#ffffff",
+      "outline_variant": "#c4c5d5",
+      "surface_dim": "#d2d9f4",
+      "on_secondary_fixed_variant": "#005049",
+      "surface_container_highest": "#dae2fd",
+      "on_tertiary_fixed_variant": "#005236",
+      "surface_bright": "#faf8ff",
+      "secondary": "#006a61",
+      "on_tertiary_fixed": "#002113",
+      "surface_container_high": "#e2e7ff",
+      "surface_container_low": "#f2f3ff",
+      "inverse_on_surface": "#eef0ff",
+      "primary_container": "#1e40af",
+      "secondary_fixed_dim": "#6bd8cb",
+      "on_surface_variant": "#444653",
+      "on_secondary": "#ffffff",
+      "surface": "#faf8ff",
+      "on_primary_fixed_variant": "#173bab",
+      "secondary_fixed": "#89f5e7",
+      "tertiary_container": "#00563a",
+      "surface_tint": "#3755c3",
+      "inverse_primary": "#b8c4ff",
+      "on_tertiary": "#ffffff",
+      "on_secondary_container": "#006f66",
+      "outline": "#757684",
+      "on_tertiary_container": "#3fd298",
+      "on_primary_fixed": "#001453",
+      "primary_fixed": "#dde1ff",
+      "surface_variant": "#dae2fd",
+      "on_error_container": "#93000a",
+      "inverse_surface": "#283044",
+      "tertiary_fixed_dim": "#4edea3",
+      "on_background": "#131b2e",
+      "tertiary": "#003d27",
+      "primary": "#00288e",
+      "on_primary_container": "#a8b8ff",
+      "error": "#ba1a1a",
+      "primary_fixed_dim": "#b8c4ff",
+      "on_surface": "#131b2e",
+      "on_primary": "#ffffff",
+      "surface_container": "#eaedff",
+      "error_container": "#ffdad6"
+    },
+    "designMd": "---\nname: Career Anchor\ncolors:\n  surface: '#faf8ff'\n  surface-dim: '#d2d9f4'\n  surface-bright: '#faf8ff'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#f2f3ff'\n  surface-container: '#eaedff'\n  surface-container-high: '#e2e7ff'\n  surface-container-highest: '#dae2fd'\n  on-surface: '#131b2e'\n  on-surface-variant: '#444653'\n  inverse-surface: '#283044'\n  inverse-on-surface: '#eef0ff'\n  outline: '#757684'\n  outline-variant: '#c4c5d5'\n  surface-tint: '#3755c3'\n  primary: '#00288e'\n  on-primary: '#ffffff'\n  primary-container: '#1e40af'\n  on-primary-container: '#a8b8ff'\n  inverse-primary: '#b8c4ff'\n  secondary: '#006a61'\n  on-secondary: '#ffffff'\n  secondary-container: '#86f2e4'\n  on-secondary-container: '#006f66'\n  tertiary: '#003d27'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#00563a'\n  on-tertiary-container: '#3fd298'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#dde1ff'\n  primary-fixed-dim: '#b8c4ff'\n  on-primary-fixed: '#001453'\n  on-primary-fixed-variant: '#173bab'\n  secondary-fixed: '#89f5e7'\n  secondary-fixed-dim: '#6bd8cb'\n  on-secondary-fixed: '#00201d'\n  on-secondary-fixed-variant: '#005049'\n  tertiary-fixed: '#6ffbbe'\n  tertiary-fixed-dim: '#4edea3'\n  on-tertiary-fixed: '#002113'\n  on-tertiary-fixed-variant: '#005236'\n  background: '#faf8ff'\n  on-background: '#131b2e'\n  surface-variant: '#dae2fd'\ntypography:\n  display-hero:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 60px\n    letterSpacing: -0.02em\n  display-hero-mobile:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 32px\n    fontWeight: '700'\n    lineHeight: 40px\n    letterSpacing: -0.01em\n  headline-xl:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 36px\n    fontWeight: '700'\n    lineHeight: 44px\n    letterSpacing: -0.02em\n  headline-xl-mobile:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 26px\n    fontWeight: '700'\n    lineHeight: 34px\n    letterSpacing: -0.01em\n  headline-lg:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 28px\n    fontWeight: '600'\n    lineHeight: 36px\n    letterSpacing: -0.01em\n  headline-md:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 22px\n    fontWeight: '600'\n    lineHeight: 30px\n    letterSpacing: -0.01em\n  headline-sm:\n    fontFamily: Plus Jakarta Sans\n    fontSize: 18px\n    fontWeight: '600'\n    lineHeight: 26px\n  body-lg:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 26px\n  body-md:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 22px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-lg:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '600'\n    lineHeight: 20px\n  label-md:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '600'\n    lineHeight: 16px\n    letterSpacing: 0.01em\n  label-sm:\n    fontFamily: Inter\n    fontSize: 11px\n    fontWeight: '600'\n    lineHeight: 14px\n    letterSpacing: 0.02em\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  gutter: 1.5rem\n  gutter-mobile: 1rem\n  margin: 2rem\n  margin-mobile: 1rem\n  space-xs: 0.25rem\n  space-sm: 0.5rem\n  space-md: 1rem\n  space-lg: 1.5rem\n  space-xl: 2.5rem\n---\n\n## Brand & Style\n\nThe design system projects authority, mobility, and career progression within the contemporary Vietnamese tech and corporate recruitment landscape. It balances institutional reliability with digital optimism, appealing equally to ambitious professionals seeking advancement and talent acquisition teams demanding structured efficiency.\n\nThe visual style is **Corporate Modern with Functional Elegance**:\n- **Clarity over ornament:** High utility interfaces, transparent data displays, zero visual fluff.\n- **Micro-accents for momentum:** Tactical bursts of energetic teal to spotlight verified opportunities, matching salaries, and active candidate statuses.\n- **Vietnamese diacritical accommodation:** Spatial hierarchy built intentionally around Vietnamese tone marks, ensuring accent marks never collide with container boundaries or interline spacing.\n\n## Colors\n\nThe palette establishes an immediate foundation of trust, verification, and precision:\n\n- **Primary Deep Tech Blue (`#1E40AF`)**: Anchors primary navigation, active filters, prime calls to action, and formal career verification marks. An interactive hover state transitions to `#2563EB`.\n- **Secondary Teal (`#0D9488`)**: Denotes positive match scores, verified employers, active application tracks, and competitive perks.\n- **Tertiary Emerald (`#10B981`)**: Dedicated to immediate success signals, status pills (\"Đang tuyển\", \"Phản hồi nhanh\"), and accepted milestones.\n- **Neutral Dark Navy (`#0F172A`)**: The core typographic ink color, replacing harsh pure black to reduce eye fatigue across high-density job specs.\n- **Foundation Canvas & Borders**: Main application surface sits on `#F8FAFC` (Slate 50), modular cards and floating search consoles on `#FFFFFF`, and structural boundaries defined by `#E2E8F0` (Slate 200).\n\n## Typography\n\nThe typography pairs **Plus Jakarta Sans** for headlines with **Inter** for core reading and data interaction.\n\n- **Diacritic Clearance**: Inter and Plus Jakarta Sans are engineered with generous vertical metric bounding boxes. Leading is calculated at minimum 1.5x on running body text (`body-lg`, `body-md`) to ensure stacked diacritics in Vietnamese (e.g., `ổ`, `ẵ`, `ệ`, `ự`) maintain full vertical clearance without touching descenders of previous rows.\n- **Numbers & Metrics**: Salary bands, experience counts, and candidate analytics require tabular figures (`tnum`) when presented within data grids and comparison chips.\n\n## Layout & Spacing\n\nThe layout model implements a structured 12-column responsive grid on desktop and tablet, collapsing to a single-column stacked format on mobile devices:\n\n- **Desktop (1280px+)**: 12-column grid, max-width 1280px centered container, 24px (`1.5rem`) gutters, 32px (`2rem`) margins. Filters utilize a sticky 3-column left sidebar (`span 3`) while job feeds dominate the 9-column main pane (`span 9`).\n- **Tablet (768px - 1023px)**: 8-column grid with horizontal drawer filters and full-width card reflow.\n- **Mobile (< 768px)**: 4-column structure with 16px (`1rem`) gutters and canvas padding. Search consoles convert into docked trigger bars with full-screen filter bottom-sheets.\n\n## Elevation & Depth\n\nVisual hierarchy leverages a hybrid approach: crisp, low-contrast slate borders (`#E2E8F0`) reinforced with soft, ambient navy-tinted shadows to emphasize tactile separation without visual noise.\n\n- **Level 0 (Flat Canvas)**: Surface tint `#F8FAFC`, no shadow, zero elevation.\n- **Level 1 (Card & Content Surface)**: Surface `#FFFFFF`, border `1px solid #E2E8F0`, shadow `0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.05)`.\n- **Level 2 (Active Search Consoles & Hovered Cards)**: Surface `#FFFFFF`, border `1px solid #CBD5E1`, shadow `0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05)`.\n- **Level 3 (Dropdown Menus & Popovers)**: Surface `#FFFFFF`, border `1px solid #E2E8F0`, shadow `0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04)`.\n- **Level 4 (Modals & Bottom-Sheets)**: Backing scrim `rgba(15, 23, 42, 0.5)` backdrop blur 4px, surface `#FFFFFF`, shadow `0 20px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.06)`.\n\n## Shapes\n\nThe geometric identity relies on a disciplined **Level 2 Roundedness** standard (8px baseline):\n\n- **Inputs, Buttons & Cards**: Fixed at `0.5rem` (8px) for buttons and inputs; `0.75rem` (12px) for structural cards, job listings, and search consoles.\n- **Status Pills & Micro-Chips**: Fully rounded (`9999px` / pill-shaped) to distinguish transient states, salary markers, and technology tags from functional containers and click targets.\n\n## Components\n\n### Buttons\n- **Primary**: Solid `#1E40AF` fill with white label, 8px radius, height 44px (desktop) / 48px (mobile). Hover transforms to `#2563EB`. Active state shifts to `#1D4ED8`. Focus provides an outline ring of 2px `#93C5FD` offset by 2px.\n- **Secondary / Ghost**: White surface, 1px border `#E2E8F0`, text `#0F172A`. Hover transitions background to `#F1F5F9`.\n- **Destructive**: Low-saturation red tint `#FEF2F2`, border `#FCA5A5`, text `#B91C1C`.\n\n### Badges & Status Chips\n- **Success / Hot Badge**: Surface `#ECFDF5`, text `#065F46`, border `1px solid #A7F3D0`, pill-radius, text `label-sm`.\n- **Salary Badge**: Surface `#F0FDFA`, text `#0F766E`, border `1px solid #CCFBF1`, pill-radius, text `label-sm`.\n- **Filter Tags**: Surface `#F8FAFC`, text `#334155`, border `1px solid #E2E8F0`, 6px radius, integrated close cross icon on right.\n\n### Search Consoles & Form Inputs\n- **Unified Search Bar**: A modular surface container (12px radius, Level 2 elevation) combining three discrete input segments (Keyword, Location/Khu vực, Industry/Ngành nghề) divided by vertical 1px `#E2E8F0` separators.\n- **Input Fields**: 44px height, background `#FFFFFF`, border `1px solid #CBD5E1`, text `#0F172A`, placeholder `#94A3B8`. Focus state introduces a crisp border in `#1E40AF` and an ambient outer ring of 3px `#DBEAFE`.\n\n### Job Cards\n- **Base State**: Surface `#FFFFFF`, 12px radius, 1px solid border `#E2E8F0`, Level 1 elevation, internal padding 20px.\n- **Hover State**: Border shifts to `#93C5FD`, elevation transitions smoothly to Level 2 (`translateY(-2px)`).\n- **Layout Distribution**: Left-aligned 48px square company logo slot (rounded 8px, 1px border `#F1F5F9`), central metadata column (Job Title `headline-sm`, Company `body-sm`, Location & Salary row), and right-aligned quick-apply/bookmark trigger.\n\n### Checkboxes & Radio Buttons\n- 18px square (checkbox) or circle (radio), 1.5px border `#CBD5E1`.\n- Checked state fills with `#1E40AF` and renders a centered white glyph. Transitions occur over 150ms cubic-bezier.",
+    "colorVariant": "FIDELITY",
+    "overridePrimaryColor": "#1e40af",
+    "overrideSecondaryColor": "#0d9488",
+    "overrideTertiaryColor": "#10b981",
+    "overrideNeutralColor": "#0f172a",
+    "spacingScale": 2,
+    "typography": {
+      "display-hero": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "48px",
+        "fontWeight": "700",
+        "lineHeight": "60px",
+        "letterSpacing": "-0.02em"
+      },
+      "headline-xl-mobile": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "26px",
+        "fontWeight": "700",
+        "lineHeight": "34px",
+        "letterSpacing": "-0.01em"
+      },
+      "label-md": {
+        "fontFamily": "Inter",
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "lineHeight": "16px",
+        "letterSpacing": "0.01em"
+      },
+      "display-hero-mobile": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "32px",
+        "fontWeight": "700",
+        "lineHeight": "40px",
+        "letterSpacing": "-0.01em"
+      },
+      "body-sm": {
+        "fontFamily": "Inter",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "body-lg": {
+        "fontFamily": "Inter",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "26px"
+      },
+      "headline-lg": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "28px",
+        "fontWeight": "600",
+        "lineHeight": "36px",
+        "letterSpacing": "-0.01em"
+      },
+      "headline-xl": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "36px",
+        "fontWeight": "700",
+        "lineHeight": "44px",
+        "letterSpacing": "-0.02em"
+      },
+      "headline-sm": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "18px",
+        "fontWeight": "600",
+        "lineHeight": "26px"
+      },
+      "label-sm": {
+        "fontFamily": "Inter",
+        "fontSize": "11px",
+        "fontWeight": "600",
+        "lineHeight": "14px",
+        "letterSpacing": "0.02em"
+      },
+      "headline-md": {
+        "fontFamily": "Plus Jakarta Sans",
+        "fontSize": "22px",
+        "fontWeight": "600",
+        "lineHeight": "30px",
+        "letterSpacing": "-0.01em"
+      },
+      "label-lg": {
+        "fontFamily": "Inter",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px"
+      },
+      "body-md": {
+        "fontFamily": "Inter",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "22px"
+      }
+    },
+    "spacing": {
+      "margin-mobile": "1rem",
+      "space-lg": "1.5rem",
+      "space-md": "1rem",
+      "gutter": "1.5rem",
+      "gutter-mobile": "1rem",
+      "space-xs": "0.25rem",
+      "space-xl": "2.5rem",
+      "margin": "2rem",
+      "space-sm": "0.5rem"
+    },
+    "headlineFontFamily": "Plus Jakarta Sans",
+    "bodyFontFamily": "Inter",
+    "labelFontFamily": "Inter"
+  },
+  "screenInstances": [
+    {
+      "id": "18a457bd7db640bcaa671a3ab4d1bdb3",
+      "sourceScreen": "projects/8615409192536394513/screens/18a457bd7db640bcaa671a3ab4d1bdb3",
+      "x": 4288,
+      "y": 4628,
+      "width": 1280,
+      "height": 3398,
+      "label": "Generating Screen..."
+    },
+    {
+      "id": "3fcda83500f745658d188351de1da4aa",
+      "sourceScreen": "projects/8615409192536394513/screens/3fcda83500f745658d188351de1da4aa",
+      "x": 8320,
+      "y": 4628,
+      "width": 1280,
+      "height": 1024,
+      "label": "JobPortal Recruitment and Candidate Dashboard Flow",
+      "hidden": true
+    },
+    {
+      "id": "4c2736e1711c4a89914a874dc1e82b06",
+      "sourceScreen": "projects/8615409192536394513/screens/4c2736e1711c4a89914a874dc1e82b06",
+      "x": 1600,
+      "y": 4628,
+      "width": 1280,
+      "height": 4392,
+      "label": "Generating Screen..."
+    },
+    {
+      "id": "5c9feadcd74146cd80e1e0371e1aa10d",
+      "sourceScreen": "projects/8615409192536394513/screens/5c9feadcd74146cd80e1e0371e1aa10d",
+      "x": 3712,
+      "width": 1280,
+      "height": 4372,
+      "label": "Generating Screen...",
+      "hidden": true
+    },
+    {
+      "id": "6487a6bf-2bac-479b-9168-eced5e7b23ad",
+      "sourceScreen": "projects/8615409192536394513/screens/13024512964515105205",
+      "y": 4628,
+      "width": 512,
+      "height": 306,
+      "label": "Screenshot 2026-10-12 233018.png",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "78e7931cee2042689a9c5b05596daeae",
+      "sourceScreen": "projects/8615409192536394513/screens/78e7931cee2042689a9c5b05596daeae",
+      "x": 1344,
+      "y": 9276,
+      "width": 1280,
+      "height": 1442,
+      "label": "Generating Screen..."
+    },
+    {
+      "id": "8bd52a888dc34e068f6cd2700b9ebde8",
+      "sourceScreen": "projects/8615409192536394513/screens/8bd52a888dc34e068f6cd2700b9ebde8",
+      "x": 5632,
+      "y": 4628,
+      "width": 1280,
+      "height": 1903,
+      "label": "Generating Screen..."
+    },
+    {
+      "id": "9c420e58ba3f4cdcbda340e422a4438a",
+      "sourceScreen": "projects/8615409192536394513/screens/9c420e58ba3f4cdcbda340e422a4438a",
+      "x": 6976,
+      "y": 4628,
+      "width": 1280,
+      "height": 1024,
+      "label": "JobPortal Recruitment and Career Platform",
+      "hidden": true
+    },
+    {
+      "id": "a71ae046804d40b6b0e607d2e9de68ae",
+      "sourceScreen": "projects/8615409192536394513/screens/a71ae046804d40b6b0e607d2e9de68ae",
+      "x": 4032,
+      "y": 9276,
+      "width": 1280,
+      "height": 2226,
+      "label": "Generating Screen..."
+    },
+    {
+      "id": "af6aacb432b841c8b59537456debe2c0",
+      "sourceScreen": "projects/8615409192536394513/screens/af6aacb432b841c8b59537456debe2c0",
+      "x": 2944,
+      "y": 4628,
+      "width": 1280,
+      "height": 2051,
+      "label": "Generating Screen..."
+    },
+    {
+      "id": "assets_bb0933150de24170b8edc017f90090a0",
+      "x": 576,
+      "y": 4628,
+      "width": 960,
+      "height": 540,
+      "hidden": true,
+      "sourceAsset": "assets/bb0933150de24170b8edc017f90090a0",
+      "type": "DESIGN_SYSTEM_INSTANCE"
+    },
+    {
+      "id": "assets_dbe39630b6424618800e43cbbd4d11dc",
+      "width": 960,
+      "height": 540,
+      "hidden": true,
+      "sourceAsset": "assets/dbe39630b6424618800e43cbbd4d11dc",
+      "type": "DESIGN_SYSTEM_INSTANCE"
+    },
+    {
+      "id": "d750e14eddf14244a7e77b16547b9aea",
+      "sourceScreen": "projects/8615409192536394513/screens/d750e14eddf14244a7e77b16547b9aea",
+      "x": 2368,
+      "width": 1280,
+      "height": 3534,
+      "label": "Generating Screen...",
+      "hidden": true
+    },
+    {
+      "id": "e53769bcd1754ed98ece759272fe881d",
+      "sourceScreen": "projects/8615409192536394513/screens/e53769bcd1754ed98ece759272fe881d",
+      "x": 1024,
+      "width": 1280,
+      "height": 2196,
+      "label": "Generating Screen...",
+      "hidden": true
+    },
+    {
+      "id": "e788785e8bee435a97b3d6bdcf0765aa",
+      "sourceScreen": "projects/8615409192536394513/screens/e788785e8bee435a97b3d6bdcf0765aa",
+      "x": 2688,
+      "y": 9276,
+      "width": 1280,
+      "height": 1379,
+      "label": "Generating Screen..."
+    },
+    {
+      "id": "ec98b1cfbff8497a9f8a12f2fb75f078",
+      "sourceScreen": "projects/8615409192536394513/screens/ec98b1cfbff8497a9f8a12f2fb75f078",
+      "x": 5056,
+      "width": 1280,
+      "height": 1991,
+      "label": "Generating Screen...",
+      "hidden": true
+    },
+    {
+      "id": "f32c244a1b784f3aa1217de3875db0ff",
+      "sourceScreen": "projects/8615409192536394513/screens/f32c244a1b784f3aa1217de3875db0ff",
+      "y": 9276,
+      "width": 1280,
+      "height": 2144,
+      "label": "Generating Screen..."
+    }
+  ],
+  "metadata": {
+    "userRole": "OWNER"
+  }
+}

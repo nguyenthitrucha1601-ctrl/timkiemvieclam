@@ -1,0 +1,35 @@
+// Nguồn công khai của doanh nghiệp, kiểm tra ngày 01/11/2026.
+export const companySources = {
+  34: {
+    address: 'https://vng.com.vn/contactus.html',
+    cover: '/company-media/vng-cover.jpg',
+    coverSource: 'https://vng.com.vn/news/enterprise/vng-campus-3906.html',
+    coverLabel: 'VNG Campus',
+  },
+  35: {
+    address: 'https://fptsoftware.com/cookie-statement',
+    cover: '/company-media/fpt-cover.png',
+    coverSource: 'https://fptsoftware.com/',
+    coverLabel: 'FPT Software',
+  },
+  36: { address: 'https://www.momo.vn/an-toan-an-tam', cover: '/company-media/momo-logo.png', coverKind: 'brand', coverSource: 'https://www.momo.vn/', coverLabel: 'MoMo' },
+  37: { address: 'https://help.shopee.vn/portal/4/article/77244', cover: '/company-media/shopee-logo.png', coverKind: 'brand', coverSource: 'https://shopee.vn/', coverLabel: 'Shopee' },
+  38: { address: 'https://techcombank.com/ve-chung-toi/ve-techcombank', cover: '/company-media/techcombank-cover.jpg', coverSource: 'https://techcombank.com/thong-tin/thong-bao/toa-nha-tru-so-techcombank-duoc-trao-chung-nhan-quoc-te-cao-nhat-ve-cong-trinh-xanh', coverLabel: 'Trụ sở Techcombank' },
+  39: { address: 'https://solutions.viettel.vn/vi/doanh-nghiep-so', cover: '/company-media/viettel-solutions-logo.jpg', coverKind: 'brand', coverSource: 'https://nhansu.vn/nha-tuyen-dung/tong-cong-ty-giai-phap-doanh-nghiep-viettel-chi-nhanh-tap-doan-cong-nghiep-vien-thong-quan-doi.html', coverLabel: 'Viettel Solutions' },
+  40: { address: 'https://dauthau.vinamilk.com.vn/contact', cover: '/company-media/vinamilk-cover.png', coverSource: 'https://www.vinamilk.com.vn/', coverLabel: 'Nhận diện Vinamilk' },
+  41: { address: 'https://hocvien.tiki.vn/faq/how-to-contact-tiki/', cover: '/company-media/tiki-logo.png', coverKind: 'brand', coverSource: 'https://tiki.vn/', coverLabel: 'Tiki' },
+  42: { address: 'https://kms-technology.com/contact/', cover: '/company-media/kms-cover.jpg', coverSource: 'https://www.topcv.vn/cong-ty/kms-technology/300.html', coverLabel: 'Văn phòng KMS Technology' },
+  43: {
+    address: 'https://enouvo.com/',
+    cover: '/company-media/enouvo-cover.jpg',
+    coverSource: 'https://enouvo.com/about-us',
+    coverLabel: 'Văn phòng Enouvo Đà Nẵng',
+  },
+  44: { address: 'https://www.mbbank.com.vn/ho-tro', cover: '/company-media/mb-cover.jpg', coverSource: 'https://vir.com.vn/mbbank-app-makes-it-into-the-top-apps-of-2021-by-apple-store-89862.html', coverLabel: 'Trụ sở MB Bank' },
+  45: { address: 'https://amis.misa.vn/lien-he/', cover: '/company-media/misa-cover.webp', coverSource: 'https://www.misa.vn/', coverLabel: 'Giới thiệu MISA' },
+  46: { address: 'https://www.masangroup.com/vi/contact-us/', cover: '/company-media/masan-cover.jpg', coverSource: 'https://cafef.vn/masan-dat-muc-tieu-loi-nhuan-toi-da-7900-ty-dong-trong-nam-2026-188260405144227449.chn', coverLabel: 'Tòa nhà Masan' },
+  47: { address: 'https://viettelcybersecurity.com/wp-content/uploads/2024/07/VCS-Profile-VI.pdf', cover: '/company-media/vcs-cover.png', coverSource: 'https://prtimes.jp/main/html/rd/p/000000021.000142445.html', coverLabel: 'Trung tâm an ninh mạng Viettel' },
+  48: { address: 'https://www.cmc.com.vn/contact-en', cover: '/company-media/cmc-cover.jpg', coverSource: 'https://www.cmc.com.vn/', coverLabel: 'Hình ảnh từ CMC' },
+  49: { address: 'https://fpt.vn/', cover: '/company-media/fpt-telecom-logo.svg', coverKind: 'brand', coverSource: 'https://fpt.vn/', coverLabel: 'FPT Telecom' },
+  50: { address: 'https://vnpay.vn/lien-he', cover: '/company-media/vnpay-cover.jpg', coverSource: 'https://vnpay.vn/', coverLabel: 'Giới thiệu VNPAY' },
+};
