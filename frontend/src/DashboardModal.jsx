@@ -22,6 +22,8 @@ export function DashboardModal({
       )?.focus(),
     );
     function keyboard(event) {
+      const dialogs = document.querySelectorAll('.modal-backdrop .modal[role="dialog"]');
+      if (dialogs[dialogs.length - 1] !== panel.current) return;
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();

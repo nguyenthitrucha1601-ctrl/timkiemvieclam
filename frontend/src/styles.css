@@ -1,7 +1,7 @@
 :root {
   font-family: "Be Vietnam Pro", system-ui, sans-serif;
-  color: #183153;
-  background: #f8fafc;
+  color: #30251d;
+  background: #f5ebdd;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -49,6 +49,17 @@ h2 {
 p {
   line-height: 1.7;
 }
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
 svg {
   flex-shrink: 0;
 }
@@ -85,7 +96,7 @@ svg {
   gap: 9px;
   border: 1px solid transparent;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14.5px;
   white-space: nowrap;
   transition:
     transform 0.2s,
@@ -127,13 +138,13 @@ svg {
 }
 .button-muted {
   background: #e8eef8;
-  color: #64748b;
+  color: #7a6657;
   cursor: default;
 }
 .button-small {
   min-height: 37px;
   padding: 0 14px;
-  font-size: 12px;
+  font-size: 13px;
 }
 .full {
   width: 100%;
@@ -142,7 +153,7 @@ svg {
   border: 0;
   background: none;
   color: #2864d9;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   padding: 5px;
 }
@@ -151,7 +162,7 @@ svg {
   text-decoration: underline;
 }
 .text-button.danger {
-  color: #dc4e59;
+  color: #a77b4f;
 }
 .icon-button {
   border: 0;
@@ -353,7 +364,7 @@ svg {
   outline: 0;
   width: 100%;
   min-width: 0;
-  color: #183153;
+  color: #30251d;
   font-size: 13px;
 }
 .search-bar .button {
@@ -373,7 +384,7 @@ svg {
   align-items: center;
 }
 .hero-footnote svg {
-  color: #24a77c;
+  color: var(--brand-primary);
 }
 .hero-visual {
   position: relative;
@@ -461,12 +472,12 @@ svg {
   font-size: 8px;
 }
 .visual-avatars b:nth-child(2) {
-  background: #e9defe;
-  color: #7051b9;
+  background: #dfcebb;
+  color: #a77b4f;
 }
 .visual-avatars b:nth-child(3) {
-  background: #d8f5e8;
-  color: #298663;
+  background: var(--brand-surface);
+  color: var(--brand-strong);
 }
 .visual-avatars span {
   font-size: 9px;
@@ -493,7 +504,7 @@ svg {
   transform: rotate(5deg);
 }
 .visual-float-one svg {
-  color: #2aae8d;
+  color: var(--brand-primary);
 }
 .visual-float-two {
   bottom: 90px;
@@ -674,7 +685,7 @@ svg {
   gap: 7px;
 }
 .salary {
-  color: #2c9879;
+  color: var(--brand-muted);
   font-weight: 800;
   font-size: 12px;
 }
@@ -772,7 +783,7 @@ svg {
   flex-direction: column;
   gap: 8px;
   color: #3f5674;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 .stack-form input,
@@ -785,7 +796,7 @@ svg {
   outline: 0;
   background: #fff;
   color: #203750;
-  font-size: 12px;
+  font-size: 14.5px;
   font-weight: 500;
   transition:
     border-color 0.2s,
@@ -866,8 +877,8 @@ svg {
 }
 .inline-error,
 .form-error {
-  background: #fff0f1;
-  color: #b52e45;
+  background: #f5ebdd;
+  color: #30251d;
   border-radius: 10px;
   padding: 11px 13px;
   font-size: 12px;
@@ -1067,48 +1078,56 @@ svg {
 }
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 870px;
-  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1140px;
+  gap: 24px;
   margin: auto;
+  align-items: stretch;
 }
 .pricing-card {
-  padding: 31px;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px;
 }
 .pricing-card.featured {
   border-color: #9dc2ff;
   background: #f6faff;
 }
 .pricing-card h2 {
-  font-size: 23px;
+  font-size: 24px;
   margin: 9px 0;
 }
 .pricing-card p {
-  font-size: 12px;
+  font-size: 15px;
   color: #70839c;
-  min-height: 45px;
+  min-height: 52px;
+  line-height: 1.55;
 }
 .pricing-card > strong {
   display: block;
-  font-size: 25px;
+  font-size: 27px;
   margin: 20px 0;
 }
 .pricing-card ul {
   list-style: none;
   padding: 0;
   margin: 0 0 25px;
+  flex: 1;
 }
 .pricing-card li {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 12px;
+  font-size: 15px;
   color: #5b728c;
   margin-bottom: 14px;
 }
 .pricing-card li svg {
   width: 17px;
-  color: #26ac81;
+  color: var(--career-green, #a77b4f);
+}
+.pricing-card .button {
+  margin-top: auto;
 }
 .pricing-note {
   text-align: center;
@@ -1117,9 +1136,15 @@ svg {
   margin-top: 22px;
 }
 .payment-methods-summary {
-  max-width: 980px;
+  max-width: 1140px;
   margin: 50px auto 0;
   text-align: center;
+}
+@media (max-width: 900px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
 }
 .payment-methods-summary h2 { font-size: 25px; }
 .payment-methods-grid {
@@ -1136,12 +1161,12 @@ svg {
   min-height: 145px;
   padding: 20px;
   background: #fff;
-  border: 1px solid #dce9dc;
+  border: 1px solid var(--brand-border);
   border-radius: 18px;
 }
-.payment-methods-grid svg { color: #3e7152; }
-.payment-methods-grid span, .payment-methods-summary p { color: #697d70; font-size: 14px; }
-.payment-methods-grid .unavailable { background: #f6f8f5; }
+.payment-methods-grid svg { color: var(--brand-primary); }
+.payment-methods-grid span, .payment-methods-summary p { color: var(--brand-muted); font-size: 14px; }
+.payment-methods-grid .unavailable { background: var(--brand-surface); }
 @media (max-width: 740px) {
   .payment-methods-grid { grid-template-columns: 1fr; }
 }
@@ -1444,14 +1469,14 @@ svg {
 .status-active,
 .status-approved,
 .status-hired {
-  background: #e4f9ef;
-  color: #16865e;
+  background: #f5ebdd;
+  color: #30251d;
 }
 .status-closed,
 .status-locked,
 .status-rejected {
-  background: #fff0f0;
-  color: #c6535d;
+  background: #f5ebdd;
+  color: #a77b4f;
 }
 .status-new,
 .status-pending,

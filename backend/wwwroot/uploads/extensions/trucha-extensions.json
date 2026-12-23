@@ -1,0 +1,2467 @@
+{
+  "applicationHistory" : [ {
+    "id" : 1205,
+    "application_id" : 57,
+    "from_status" : "INTERVIEW",
+    "to_status" : "HIRED",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Trúng tuyển",
+    "created_at" : "2026-12-22T21:40:24.798862500"
+  }, {
+    "id" : 1203,
+    "application_id" : 57,
+    "from_status" : "VIEWED",
+    "to_status" : "INTERVIEW",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Phỏng vấn",
+    "created_at" : "2026-12-22T21:39:34.134626200"
+  }, {
+    "id" : 1202,
+    "application_id" : 57,
+    "from_status" : "NEW",
+    "to_status" : "VIEWED",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Đã sàng lọc",
+    "created_at" : "2026-12-22T21:39:13.931873100"
+  }, {
+    "id" : 1200,
+    "application_id" : 57,
+    "from_status" : "",
+    "to_status" : "NEW",
+    "actor_name" : "Nguyễn Hà",
+    "actor_role" : "CANDIDATE",
+    "note" : "Ứng viên nộp hồ sơ ứng tuyển.",
+    "created_at" : "2026-12-22T21:38:25.358467100"
+  }, {
+    "id" : 1189,
+    "application_id" : 56,
+    "from_status" : "INTERVIEW",
+    "to_status" : "HIRED",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Trúng tuyển",
+    "created_at" : "2026-12-22T20:39:05.167946100"
+  }, {
+    "id" : 1187,
+    "application_id" : 54,
+    "from_status" : "VIEWED",
+    "to_status" : "INTERVIEW",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Phỏng vấn",
+    "created_at" : "2026-12-22T20:38:34.652656700"
+  }, {
+    "id" : 1182,
+    "application_id" : 56,
+    "from_status" : "VIEWED",
+    "to_status" : "INTERVIEW",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "hshsnd",
+    "created_at" : "2026-12-22T20:32:02.932067600"
+  }, {
+    "id" : 1177,
+    "application_id" : 56,
+    "from_status" : "",
+    "to_status" : "NEW",
+    "actor_name" : "Nguyễn Hà",
+    "actor_role" : "CANDIDATE",
+    "note" : "Ứng viên nộp hồ sơ ứng tuyển.",
+    "created_at" : "2026-12-22T20:20:26.583158100"
+  }, {
+    "id" : 1118,
+    "application_id" : 55,
+    "from_status" : "INTERVIEW",
+    "to_status" : "HIRED",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Trúng tuyển",
+    "created_at" : "2026-12-21T17:16:22.423703"
+  }, {
+    "id" : 1116,
+    "application_id" : 55,
+    "from_status" : "VIEWED",
+    "to_status" : "INTERVIEW",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "http://localhost:5179/dashboard?tab=resumes",
+    "created_at" : "2026-12-21T17:15:23.157570700"
+  }, {
+    "id" : 1115,
+    "application_id" : 55,
+    "from_status" : "NEW",
+    "to_status" : "VIEWED",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Đã sàng lọc",
+    "created_at" : "2026-12-21T17:14:41.044749"
+  }, {
+    "id" : 1114,
+    "application_id" : 55,
+    "from_status" : "",
+    "to_status" : "NEW",
+    "actor_name" : "Nguyễn Văn An",
+    "actor_role" : "CANDIDATE",
+    "note" : "Ứng viên nộp hồ sơ ứng tuyển.",
+    "created_at" : "2026-12-21T17:14:26.511904300"
+  }, {
+    "id" : 1099,
+    "application_id" : 54,
+    "from_status" : "",
+    "to_status" : "NEW",
+    "actor_name" : "Nguyễn Văn An",
+    "actor_role" : "CANDIDATE",
+    "note" : "Ứng viên nộp hồ sơ ứng tuyển.",
+    "created_at" : "2026-12-21T16:59:50.188275700"
+  }, {
+    "id" : 1092,
+    "application_id" : 53,
+    "from_status" : "",
+    "to_status" : "NEW",
+    "actor_name" : "Nguyễn Văn An",
+    "actor_role" : "CANDIDATE",
+    "note" : "Ứng viên nộp hồ sơ ứng tuyển.",
+    "created_at" : "2026-12-21T16:51:32.287640600"
+  }, {
+    "id" : 1054,
+    "application_id" : 40,
+    "from_status" : "NEW",
+    "to_status" : "VIEWED",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Đã sàng lọc",
+    "created_at" : "2026-12-20T22:20:05.336555500"
+  }, {
+    "id" : 1053,
+    "application_id" : 52,
+    "from_status" : "INTERVIEW",
+    "to_status" : "HIRED",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Trúng tuyển",
+    "created_at" : "2026-12-20T22:18:31.143889200"
+  }, {
+    "id" : 1048,
+    "application_id" : 52,
+    "from_status" : "VIEWED",
+    "to_status" : "INTERVIEW",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Phỏng vấn",
+    "created_at" : "2026-12-20T22:11:20.417811100"
+  }, {
+    "id" : 1047,
+    "application_id" : 52,
+    "from_status" : "NEW",
+    "to_status" : "VIEWED",
+    "actor_name" : "Nguyễn Na My",
+    "actor_role" : "EMPLOYER",
+    "note" : "Chuyển sang vòng Đã sàng lọc",
+    "created_at" : "2026-12-20T22:10:48.761570700"
+  }, {
+    "id" : 1045,
+    "application_id" : 52,
+    "from_status" : "",
+    "to_status" : "NEW",
+    "actor_name" : "Hà Trúc",
+    "actor_role" : "CANDIDATE",
+    "note" : "Ứng viên nộp hồ sơ ứng tuyển.",
+    "created_at" : "2026-12-20T22:10:24.754692200"
+  } ],
+  "applicationMeta" : {
+    "43" : {
+      "stage" : "INTERVIEW"
+    },
+    "52" : {
+      "stage" : "HIRED",
+      "updated_at" : "2026-12-20T22:18:31.143889200"
+    },
+    "40" : {
+      "stage" : "VIEWED",
+      "updated_at" : "2026-12-20T22:20:05.336555500"
+    },
+    "37" : {
+      "stage" : "INTERVIEW"
+    },
+    "31" : {
+      "stage" : "INTERVIEW"
+    },
+    "4" : {
+      "stage" : "INTERVIEW"
+    },
+    "1" : {
+      "stage" : "INTERVIEW"
+    },
+    "55" : {
+      "stage" : "HIRED",
+      "updated_at" : "2026-12-21T17:16:22.423703"
+    },
+    "56" : {
+      "stage" : "HIRED",
+      "updated_at" : "2026-12-22T20:39:05.167946100"
+    },
+    "54" : {
+      "stage" : "INTERVIEW",
+      "updated_at" : "2026-12-22T20:38:34.652656700"
+    },
+    "57" : {
+      "stage" : "HIRED",
+      "updated_at" : "2026-12-22T21:40:24.798862500"
+    }
+  },
+  "articles" : [ {
+    "id" : 1,
+    "title" : "Bí quyết viết CV chuẩn ATS chinh phục nhà tuyển dụng công nghệ",
+    "category" : "CV & Hồ sơ",
+    "image" : "/images/article-cv.jpg",
+    "excerpt" : "Cách trình bày CV khoa học, tối ưu từ khóa và những lưu ý quan trọng để vượt qua hệ thống sàng lọc tự động.",
+    "body" : "Trong kỷ nguyên tuyển dụng số, hệ thống ATS ngày càng được doanh nghiệp sử dụng rộng rãi. Để CV của bạn nổi bật:\n\n1. Sử dụng từ khóa chuyên môn khớp với mô tả công việc (JD).\n2. Định lượng thành tích bằng con số cụ thể (ví dụ: giảm 30% thời gian tải trang, tăng 20% tỷ lệ chuyển đổi).\n3. Giữ bố cục mạch lạc, tránh chia cột quá phức tạp hoặc nhồi nhét đồ họa khiến hệ thống đọc sai thứ tự.\n4. Kiểm tra kỹ lỗi chính tả, định dạng ngày tháng và xuất file PDF sắc nét trước khi nộp.",
+    "status" : "PUBLISHED",
+    "views" : 1518,
+    "author" : "Ban biên tập TRUCHA",
+    "created_at" : "2026-10-28T09:00:00",
+    "updated_at" : "2026-10-28T09:00:00"
+  }, {
+    "id" : 2,
+    "title" : "10 câu hỏi phỏng vấn phổ biến và cách trả lời theo mô hình STAR",
+    "category" : "Phỏng vấn",
+    "image" : "/images/article-interview.jpg",
+    "excerpt" : "Tổng hợp những câu hỏi thường gặp nhất và phương pháp trả lời ngắn gọn, tự tin, thuyết phục.",
+    "body" : "Hiểu rõ mục đích phía sau mỗi câu hỏi phỏng vấn sẽ giúp bạn làm chủ buổi trao đổi. Mô hình STAR (Situation - Task - Action - Result) giúp câu trả lời của bạn có trọng tâm:\n\n- Situation: Bối cảnh dự án hoặc vấn đề bạn gặp phải.\n- Task: Vai trò và trách nhiệm cụ thể của bạn.\n- Action: Các bước bạn đã thực hiện để giải quyết.\n- Result: Kết quả đo lường được và bài học rút ra.",
+    "status" : "PUBLISHED",
+    "views" : 1820,
+    "author" : "Ban biên tập TRUCHA",
+    "created_at" : "2026-10-28T09:00:00",
+    "updated_at" : "2026-10-28T09:00:00"
+  }, {
+    "id" : 3,
+    "title" : "Xu hướng tuyển dụng ngành Công nghệ Thông tin và chuyển đổi số",
+    "category" : "Công nghệ",
+    "image" : "/images/article-tech.jpg",
+    "excerpt" : "Những vị trí đang được săn đón, bộ kỹ năng cốt lõi và mặt bằng thu nhập tham khảo hiện nay.",
+    "body" : "Thị trường công nghệ đang dịch chuyển mạnh mẽ sang các kỹ năng ứng dụng AI, dữ liệu, bảo mật và tối ưu hệ thống. Ứng viên có nền tảng kỹ thuật vững chắc kết hợp tư duy sản phẩm và khả năng giao tiếp rõ ràng luôn nhận được mức đãi ngộ cạnh tranh.",
+    "status" : "PUBLISHED",
+    "views" : 2134,
+    "author" : "Ban biên tập TRUCHA",
+    "created_at" : "2026-10-28T09:00:00",
+    "updated_at" : "2026-10-28T09:00:00"
+  }, {
+    "id" : 4,
+    "title" : "Kỹ năng làm việc nhóm và giải quyết xung đột trong môi trường Agile",
+    "category" : "Kỹ năng làm việc",
+    "image" : "/company-media/kms-cover.jpg",
+    "excerpt" : "Bí quyết giao tiếp hiệu quả, phân bổ trách nhiệm minh bạch và giữ năng lượng tích cực cho đội ngũ.",
+    "body" : "Trong đội ngũ phát triển sản phẩm, xung đột quan điểm là điều không thể tránh khỏi. Hãy tập trung vào mục tiêu người dùng, lắng nghe chủ động, phản biện dựa trên dữ liệu và luôn thống nhất bước hành động cụ thể sau mỗi cuộc họp.",
+    "status" : "PUBLISHED",
+    "views" : 2440,
+    "author" : "Ban biên tập TRUCHA",
+    "created_at" : "2026-10-28T09:00:00",
+    "updated_at" : "2026-10-28T09:00:00"
+  } ],
+  "auditLogs" : [ {
+    "id" : 1220,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-23T07:39:17.735727"
+  }, {
+    "id" : 1219,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-23T07:38:52.374456900"
+  }, {
+    "id" : 1218,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-23T07:38:01.111786300"
+  }, {
+    "id" : 1217,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-23T07:34:28.395623800"
+  }, {
+    "id" : 1216,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-23T07:14:05.592060400"
+  }, {
+    "id" : 1215,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-23T07:07:54.826448800"
+  }, {
+    "id" : 1214,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-23T07:07:38.534790"
+  }, {
+    "id" : 1213,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T22:39:54.090255500"
+  }, {
+    "id" : 1212,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T22:32:07.331837800"
+  }, {
+    "id" : 1211,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T22:22:58.183429400"
+  }, {
+    "id" : 1210,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T22:03:27.039503500"
+  }, {
+    "id" : 1209,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:46:30.059163100"
+  }, {
+    "id" : 1208,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:41:32.896030900"
+  }, {
+    "id" : 1207,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:41:26.052304600"
+  }, {
+    "id" : 1206,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:41:23.980429800"
+  }, {
+    "id" : 1201,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:39:01.660780200"
+  }, {
+    "id" : 1199,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:37:01.957354400"
+  }, {
+    "id" : 1198,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:36:47.441095200"
+  }, {
+    "id" : 1197,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "APPROVE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "92",
+    "detail" : "Duyệt tin tuyển dụng: demo12",
+    "created_at" : "2026-12-22T21:36:42.844916600"
+  }, {
+    "id" : 1196,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:36:25.789064700"
+  }, {
+    "id" : 1195,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:20:50.328634500"
+  }, {
+    "id" : 1194,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:09:42.153029200"
+  }, {
+    "id" : 1193,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:07:32.836865100"
+  }, {
+    "id" : 1192,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "CREATE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "92",
+    "detail" : "Đăng tin tuyển dụng mới (Chờ duyệt): demo12",
+    "created_at" : "2026-12-22T21:06:54.670967900"
+  }, {
+    "id" : 1191,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T21:04:00.437950600"
+  }, {
+    "id" : 1190,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:39:42.894482300"
+  }, {
+    "id" : 1186,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:38:32.405482600"
+  }, {
+    "id" : 1185,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:37:39.308783700"
+  }, {
+    "id" : 1184,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:37:32.572215400"
+  }, {
+    "id" : 1181,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:27:58.399614600"
+  }, {
+    "id" : 1180,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:23:37.292079400"
+  }, {
+    "id" : 1179,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:22:03.356729300"
+  }, {
+    "id" : 1178,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:20:39.557346700"
+  }, {
+    "id" : 1176,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:18:38.008421900"
+  }, {
+    "id" : 1175,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "APPROVE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "91",
+    "detail" : "Duyệt tin tuyển dụng: klfgfd",
+    "created_at" : "2026-12-22T20:18:08.717785900"
+  }, {
+    "id" : 1174,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "CREATE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "91",
+    "detail" : "Đăng tin tuyển dụng mới (Chờ duyệt): klfgfd",
+    "created_at" : "2026-12-22T20:17:07.797713800"
+  }, {
+    "id" : 1173,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T20:14:54.284890400"
+  }, {
+    "id" : 1172,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T19:53:34.812046400"
+  }, {
+    "id" : 1171,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T19:46:57.388662600"
+  }, {
+    "id" : 1170,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T19:46:37.194895100"
+  }, {
+    "id" : 1169,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T19:46:27.874691800"
+  }, {
+    "id" : 1168,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T14:37:08.477348800"
+  }, {
+    "id" : 1167,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T14:36:10.126017500"
+  }, {
+    "id" : 1166,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-22T14:35:24.308950500"
+  }, {
+    "id" : 1165,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:47:14.314194300"
+  }, {
+    "id" : 1164,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:46:59.266388300"
+  }, {
+    "id" : 1163,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:35:57.210806300"
+  }, {
+    "id" : 1162,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:35:47.168703900"
+  }, {
+    "id" : 1161,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:35:43.532894"
+  }, {
+    "id" : 1160,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:35:13.022391100"
+  }, {
+    "id" : 1159,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:35:07.945604600"
+  }, {
+    "id" : 1158,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:32:58.132830800"
+  }, {
+    "id" : 1157,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:32:39.989443800"
+  }, {
+    "id" : 1156,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:31:59.104744400"
+  }, {
+    "id" : 1155,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:31:38.685859800"
+  }, {
+    "id" : 1154,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:27:47.559804600"
+  }, {
+    "id" : 1153,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:27:04.076138200"
+  }, {
+    "id" : 1152,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:18:06.682674500"
+  }, {
+    "id" : 1151,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "DELETE_ARTICLE",
+    "target_type" : "ARTICLE",
+    "target_id" : "1020",
+    "detail" : "Xóa bài viết #1020",
+    "created_at" : "2026-12-21T22:15:05.660860900"
+  }, {
+    "id" : 1150,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T22:15:05.635113500"
+  }, {
+    "id" : 1149,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:59:07.898928500"
+  }, {
+    "id" : 1148,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:58:09.248515600"
+  }, {
+    "id" : 1147,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "REJECT_COMPANY",
+    "target_type" : "COMPANY",
+    "target_id" : "51",
+    "detail" : "Từ chối xác minh DN: hb",
+    "created_at" : "2026-12-21T21:57:37.945476600"
+  }, {
+    "id" : 1146,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "VERIFY_COMPANY",
+    "target_type" : "COMPANY",
+    "target_id" : "1",
+    "detail" : "Xác minh doanh nghiệp: Công ty TNHH Giải pháp Số An Hòa",
+    "created_at" : "2026-12-21T21:57:15.476523400"
+  }, {
+    "id" : 1145,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:56:54.982602200"
+  }, {
+    "id" : 1144,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "SUBMIT_COMPANY_VERIFICATION",
+    "target_type" : "COMPANY",
+    "target_id" : "1",
+    "detail" : "Gửi hồ sơ xác minh doanh nghiệp.",
+    "created_at" : "2026-12-21T21:56:50.958031600"
+  }, {
+    "id" : 1143,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:56:15.417268500"
+  }, {
+    "id" : 1142,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:56:10.974669100"
+  }, {
+    "id" : 1141,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:55:58.383484400"
+  }, {
+    "id" : 1140,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "VERIFY_COMPANY",
+    "target_type" : "COMPANY",
+    "target_id" : "49",
+    "detail" : "Xác minh doanh nghiệp: Công ty Cổ phần Viễn thông FPT (FPT Telecom)",
+    "created_at" : "2026-12-21T21:50:33.625291500"
+  }, {
+    "id" : 1139,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "VERIFY_COMPANY",
+    "target_type" : "COMPANY",
+    "target_id" : "50",
+    "detail" : "Xác minh doanh nghiệp: Công ty Cổ phần Giải pháp Thanh toán Việt Nam (VNPAY)",
+    "created_at" : "2026-12-21T21:50:31.159612400"
+  }, {
+    "id" : 1138,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:44:00.475997"
+  }, {
+    "id" : 1137,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:42:09.075410100"
+  }, {
+    "id" : 1136,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:34:46.107118200"
+  }, {
+    "id" : 1135,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:11:19.023218200"
+  }, {
+    "id" : 1134,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T21:10:53.955137700"
+  }, {
+    "id" : 1133,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T20:56:15.012036900"
+  }, {
+    "id" : 1132,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T20:53:18.397063600"
+  }, {
+    "id" : 1131,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T20:29:49.535226"
+  }, {
+    "id" : 1130,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T20:27:59.372032"
+  }, {
+    "id" : 1129,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T19:30:52.324925700"
+  }, {
+    "id" : 1128,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T19:30:44.123466500"
+  }, {
+    "id" : 1127,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:44:58.469171700"
+  }, {
+    "id" : 1126,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:44:31.559826400"
+  }, {
+    "id" : 1125,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:43:38.304661100"
+  }, {
+    "id" : 1124,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:41:36.773555200"
+  }, {
+    "id" : 1123,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:39:32.346560300"
+  }, {
+    "id" : 1122,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:39:30.088004900"
+  }, {
+    "id" : 1121,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:29:55.000169300"
+  }, {
+    "id" : 1120,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:29:51.784487100"
+  }, {
+    "id" : 1119,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Hà",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:29:49.712866100"
+  }, {
+    "id" : 1113,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:13:39.568226600"
+  }, {
+    "id" : 1110,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:13:10.318743900"
+  }, {
+    "id" : 1109,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "APPROVE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "90",
+    "detail" : "Duyệt tin tuyển dụng: demo0001",
+    "created_at" : "2026-12-21T17:12:01.663616700"
+  }, {
+    "id" : 1108,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "CREATE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "90",
+    "detail" : "Đăng tin tuyển dụng mới (Chờ duyệt): demo0001",
+    "created_at" : "2026-12-21T17:11:26.885591500"
+  }, {
+    "id" : 1107,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:09:35.202487100"
+  }, {
+    "id" : 1106,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:08:05.943148700"
+  }, {
+    "id" : 1105,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:06:13.368526300"
+  }, {
+    "id" : 1104,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:05:46.992534300"
+  }, {
+    "id" : 1103,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:05:35.153096800"
+  }, {
+    "id" : 1102,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:04:29.103585500"
+  }, {
+    "id" : 1101,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:00:12.149178700"
+  }, {
+    "id" : 1100,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T17:00:00.893670"
+  }, {
+    "id" : 1098,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:59:31.717435"
+  }, {
+    "id" : 1097,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "APPROVE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "89",
+    "detail" : "Duyệt tin tuyển dụng: Kỹ sư Fullstack Java React 360",
+    "created_at" : "2026-12-21T16:59:06.452741500"
+  }, {
+    "id" : 1096,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:58:53.943246700"
+  }, {
+    "id" : 1095,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "CREATE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "89",
+    "detail" : "Đăng tin tuyển dụng mới (Chờ duyệt): Kỹ sư Fullstack Java React 360",
+    "created_at" : "2026-12-21T16:58:39.597523400"
+  }, {
+    "id" : 1094,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:58:01.505595500"
+  }, {
+    "id" : 1093,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:51:40.691934300"
+  }, {
+    "id" : 1091,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:51:18.746375"
+  }, {
+    "id" : 1090,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "APPROVE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "88",
+    "detail" : "Duyệt tin tuyển dụng: Kỹ sư Fullstack Java React 109",
+    "created_at" : "2026-12-21T16:50:59.650539700"
+  }, {
+    "id" : 1089,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:50:49.796773100"
+  }, {
+    "id" : 1088,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "CREATE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "88",
+    "detail" : "Đăng tin tuyển dụng mới (Chờ duyệt): Kỹ sư Fullstack Java React 109",
+    "created_at" : "2026-12-21T16:50:38.389334600"
+  }, {
+    "id" : 1087,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:50:09.871662500"
+  }, {
+    "id" : 1086,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:49:11.432930900"
+  }, {
+    "id" : 1085,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:47:39.758252800"
+  }, {
+    "id" : 1084,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:47:01.930141700"
+  }, {
+    "id" : 1083,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:44:44.374062900"
+  }, {
+    "id" : 1082,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:44:03.647829100"
+  }, {
+    "id" : 1081,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:44:02.521718300"
+  }, {
+    "id" : 1080,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:38:00.466987500"
+  }, {
+    "id" : 1079,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:37:36.363725900"
+  }, {
+    "id" : 1078,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:37:02.232564"
+  }, {
+    "id" : 1077,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:30:23.582982100"
+  }, {
+    "id" : 1076,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:28:40.765234600"
+  }, {
+    "id" : 1075,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:27:18.522871800"
+  }, {
+    "id" : 1074,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:27:15.777469900"
+  }, {
+    "id" : 1073,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:26:40.238463700"
+  }, {
+    "id" : 1072,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:26:38.056896800"
+  }, {
+    "id" : 1071,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:26:35.898266700"
+  }, {
+    "id" : 1070,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "EXPORT_EXCEL",
+    "target_type" : "EXPORT",
+    "target_id" : "users",
+    "detail" : "Xuất báo cáo Excel users (36 dòng).",
+    "created_at" : "2026-12-21T16:19:16.179664500"
+  }, {
+    "id" : 1069,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:19:08.878530500"
+  }, {
+    "id" : 1067,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:17:44.395266200"
+  }, {
+    "id" : 1065,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:14:07.954882"
+  }, {
+    "id" : 1064,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "EXPORT_EXCEL",
+    "target_type" : "EXPORT",
+    "target_id" : "users",
+    "detail" : "Xuất báo cáo Excel users (36 dòng).",
+    "created_at" : "2026-12-21T16:11:47.964448200"
+  }, {
+    "id" : 1063,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "APPROVE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "86",
+    "detail" : "Duyệt tin tuyển dụng: kh",
+    "created_at" : "2026-12-21T16:11:41.165992200"
+  }, {
+    "id" : 1062,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:11:36.742440800"
+  }, {
+    "id" : 1060,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T16:09:52.648829400"
+  }, {
+    "id" : 1059,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "EXPORT_EXCEL",
+    "target_type" : "EXPORT",
+    "target_id" : "users",
+    "detail" : "Xuất báo cáo Excel users (36 dòng).",
+    "created_at" : "2026-12-21T15:51:52.125816800"
+  }, {
+    "id" : 1058,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "APPROVE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "87",
+    "detail" : "Duyệt tin tuyển dụng: haha",
+    "created_at" : "2026-12-21T15:51:46.790084"
+  }, {
+    "id" : 1057,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T15:51:43.399766300"
+  }, {
+    "id" : 1055,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-21T15:49:41.661718800"
+  }, {
+    "id" : 1052,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:18:07.634481800"
+  }, {
+    "id" : 1050,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:14:05.977596100"
+  }, {
+    "id" : 1049,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:11:25.585051800"
+  }, {
+    "id" : 1046,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:10:35.374668600"
+  }, {
+    "id" : 1044,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:10:12.386927500"
+  }, {
+    "id" : 1043,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:09:40.476610300"
+  }, {
+    "id" : 1042,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:08:22.975401500"
+  }, {
+    "id" : 1041,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:07:50.122751500"
+  }, {
+    "id" : 1040,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "CREATE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "87",
+    "detail" : "Đăng tin tuyển dụng mới (Chờ duyệt): haha",
+    "created_at" : "2026-12-20T22:07:12.229599900"
+  }, {
+    "id" : 1039,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "UPDATE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "86",
+    "detail" : "Chỉnh sửa tin tuyển dụng: kh",
+    "created_at" : "2026-12-20T22:06:09.268166300"
+  }, {
+    "id" : 1038,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:05:29.604211300"
+  }, {
+    "id" : 1037,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:04:52.395858100"
+  }, {
+    "id" : 1036,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:03:27.087913300"
+  }, {
+    "id" : 1035,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:02:47.673042200"
+  }, {
+    "id" : 1034,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "CREATE_JOB",
+    "target_type" : "JOB",
+    "target_id" : "86",
+    "detail" : "Đăng tin tuyển dụng mới (Chờ duyệt): mn",
+    "created_at" : "2026-12-20T22:02:25.132591100"
+  }, {
+    "id" : 1033,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:01:10.936360300"
+  }, {
+    "id" : 1032,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:00:36.075359600"
+  }, {
+    "id" : 1031,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T22:00:16.548216400"
+  }, {
+    "id" : 1030,
+    "user_id" : 90,
+    "user_name" : "Hà Trúc",
+    "role" : "CANDIDATE",
+    "action" : "RESET_PASSWORD",
+    "target_type" : "USER",
+    "target_id" : "90",
+    "detail" : "Đặt lại mật khẩu tài khoản.",
+    "created_at" : "2026-12-20T22:00:16.394719"
+  }, {
+    "id" : 1024,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T21:43:10.268165300"
+  }, {
+    "id" : 1023,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T21:40:55.863276600"
+  }, {
+    "id" : 1022,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "EXPORT_EXCEL",
+    "target_type" : "EXPORT",
+    "target_id" : "users",
+    "detail" : "Xuất báo cáo Excel users (36 dòng).",
+    "created_at" : "2026-12-20T21:10:05.925289900"
+  }, {
+    "id" : 1021,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "CREATE_ARTICLE",
+    "target_type" : "ARTICLE",
+    "target_id" : "1020",
+    "detail" : "Thêm bài viết: Kinh nghiệm phỏng vấn IT thực chiến 2962",
+    "created_at" : "2026-12-20T21:09:58.523554600"
+  }, {
+    "id" : 1019,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "VERIFY_COMPANY",
+    "target_type" : "COMPANY",
+    "target_id" : "51",
+    "detail" : "Xác minh doanh nghiệp: quocviet",
+    "created_at" : "2026-12-20T21:09:28.175999200"
+  }, {
+    "id" : 1018,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T21:09:20.019492500"
+  }, {
+    "id" : 1016,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T21:07:32.009145100"
+  }, {
+    "id" : 1014,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "CREATE_ONLINE_CV",
+    "target_type" : "RESUME",
+    "target_id" : "52",
+    "detail" : "Tạo CV trực tuyến: CV Fullstack Demo 2962",
+    "created_at" : "2026-12-20T21:06:29.565946200"
+  }, {
+    "id" : 1013,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T21:05:55.833645"
+  }, {
+    "id" : 1011,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-20T20:38:29.247053800"
+  }, {
+    "id" : 1010,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:57:10.371732700"
+  }, {
+    "id" : 1009,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:56:52.777650200"
+  }, {
+    "id" : 1008,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:56:33.890694400"
+  }, {
+    "id" : 1007,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:33:52.915684200"
+  }, {
+    "id" : 1006,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:32:04.913565800"
+  }, {
+    "id" : 1005,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:30:28.788580900"
+  }, {
+    "id" : 1004,
+    "user_id" : 5,
+    "user_name" : "Quản trị viên",
+    "role" : "ADMIN",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "5",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:18:11.758325"
+  }, {
+    "id" : 1003,
+    "user_id" : 3,
+    "user_name" : "Nguyễn Na My",
+    "role" : "EMPLOYER",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "3",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:16:52.187115300"
+  }, {
+    "id" : 1002,
+    "user_id" : 1,
+    "user_name" : "Nguyễn Văn An",
+    "role" : "CANDIDATE",
+    "action" : "LOGIN",
+    "target_type" : "USER",
+    "target_id" : "1",
+    "detail" : "Đăng nhập hệ thống.",
+    "created_at" : "2026-12-19T09:15:16.061195100"
+  }, {
+    "id" : 1001,
+    "user_id" : null,
+    "user_name" : "Hệ thống",
+    "role" : "SYSTEM",
+    "action" : "AUTO_EXPIRE_JOBS",
+    "target_type" : "JOB",
+    "target_id" : "",
+    "detail" : "Tự động chuyển 11 tin quá hạn sang Hết hạn.",
+    "created_at" : "2026-12-19T09:13:25.122007"
+  } ],
+  "authTokens" : [ ],
+  "candidateProfiles" : {
+    "1" : {
+      "bio" : "",
+      "education" : "",
+      "experience" : "",
+      "skills" : ""
+    }
+  },
+  "companyVerifications" : {
+    "51" : {
+      "company_id" : 51,
+      "company_name" : "quocviet",
+      "status" : "REJECTED",
+      "rejection_reason" : "hb",
+      "reviewed_by" : "Quản trị viên",
+      "updated_at" : "2026-12-21T21:57:37.934462100"
+    },
+    "50" : {
+      "company_id" : 50,
+      "company_name" : "Công ty Cổ phần Giải pháp Thanh toán Việt Nam (VNPAY)",
+      "status" : "VERIFIED",
+      "rejection_reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "updated_at" : "2026-12-21T21:50:31.133753400"
+    },
+    "49" : {
+      "company_id" : 49,
+      "company_name" : "Công ty Cổ phần Viễn thông FPT (FPT Telecom)",
+      "status" : "VERIFIED",
+      "rejection_reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "updated_at" : "2026-12-21T21:50:33.618529200"
+    },
+    "1" : {
+      "company_id" : 1,
+      "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+      "employer_id" : 3,
+      "employer_name" : "Nguyễn Na My",
+      "tax_code" : "8273193",
+      "document_url" : "/api/files/verifications/bbfc5d0d-f777-43a0-ba9c-bff40b13502c.jpg",
+      "note" : "cấp giúp tui",
+      "status" : "VERIFIED",
+      "rejection_reason" : "",
+      "submitted_at" : "2026-12-21T21:56:50.939024400",
+      "updated_at" : "2026-12-21T21:57:15.462248200",
+      "reviewed_by" : "Quản trị viên"
+    }
+  },
+  "emailVerified" : { },
+  "evaluations" : { },
+  "interviews" : [ {
+    "id" : 1204,
+    "application_id" : 57,
+    "job_id" : 92,
+    "job_title" : "demo12",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Hà",
+    "candidate_email" : "1250080251@sv.hcmunre.edu.vn",
+    "scheduled_at" : "09:00 ngày 23/12/2026",
+    "mode" : "ONLINE",
+    "location" : "Phỏng vấn trực tuyến (Google Meet)",
+    "notes" : "",
+    "status" : "CONFIRMED",
+    "candidate_note" : "",
+    "created_at" : "2026-12-22T21:39:34.134626200",
+    "updated_at" : "2026-12-22T21:40:08.491904"
+  }, {
+    "id" : 1188,
+    "application_id" : 54,
+    "job_id" : 89,
+    "job_title" : "Kỹ sư Fullstack Java React 360",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Hà",
+    "candidate_email" : "1250080251@sv.hcmunre.edu.vn",
+    "scheduled_at" : "09:00 ngày 23/12/2026",
+    "mode" : "ONLINE",
+    "location" : "Phỏng vấn trực tuyến (Google Meet)",
+    "notes" : "",
+    "status" : "CONFIRMED",
+    "candidate_note" : "",
+    "created_at" : "2026-12-22T20:38:34.653657200",
+    "updated_at" : "2026-12-22T20:39:51.192122300"
+  }, {
+    "id" : 1183,
+    "application_id" : 56,
+    "job_id" : 91,
+    "job_title" : "klfgfd",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Hà",
+    "candidate_email" : "1250080251@sv.hcmunre.edu.vn",
+    "scheduled_at" : "09:00 ngày 23/12/2026",
+    "mode" : "ONLINE",
+    "location" : "Phỏng vấn trực tuyến (Google Meet)",
+    "notes" : "hshsnd",
+    "status" : "CONFIRMED",
+    "candidate_note" : "",
+    "created_at" : "2026-12-22T20:32:02.943655300",
+    "updated_at" : "2026-12-22T20:33:10.385620700"
+  }, {
+    "id" : 1117,
+    "application_id" : 55,
+    "job_id" : 90,
+    "job_title" : "demo0001",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Văn An",
+    "candidate_email" : "1250080251@sv.hcmunre.edu.vn",
+    "scheduled_at" : "09:00 ngày 22/12/2026",
+    "mode" : "ONLINE",
+    "location" : "Phỏng vấn trực tuyến (Google Meet)",
+    "notes" : "http://localhost:5179/dashboard?tab=resumes",
+    "status" : "CONFIRMED",
+    "candidate_note" : "",
+    "created_at" : "2026-12-21T17:15:23.157570700",
+    "updated_at" : "2026-12-21T22:22:51.700794600"
+  }, {
+    "id" : 1112,
+    "application_id" : 15,
+    "job_id" : 49,
+    "job_title" : "Senior Fullstack Engineer (.NET Core & Vue.js)",
+    "company_name" : "KMS Technology Vietnam",
+    "employer_id" : 68,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Văn An",
+    "candidate_email" : "1250080251@sv.hcmunre.edu.vn",
+    "scheduled_at" : "Theo lịch nhà tuyển dụng",
+    "mode" : "OFFLINE",
+    "location" : "Xem ghi chú chi tiết",
+    "notes" : "",
+    "status" : "PENDING",
+    "candidate_note" : "",
+    "created_at" : "2026-12-21T17:13:21.991270200",
+    "updated_at" : "2026-12-21T17:13:21.991270200"
+  }, {
+    "id" : 1111,
+    "application_id" : 45,
+    "job_id" : 80,
+    "job_title" : "a",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Văn An",
+    "candidate_email" : "1250080251@sv.hcmunre.edu.vn",
+    "scheduled_at" : "Theo lịch nhà tuyển dụng",
+    "mode" : "OFFLINE",
+    "location" : "Xem ghi chú chi tiết",
+    "notes" : "",
+    "status" : "CANCELLED",
+    "candidate_note" : "",
+    "created_at" : "2026-12-21T17:13:21.991270200",
+    "updated_at" : "2026-12-23T07:15:29.257181800"
+  }, {
+    "id" : 1068,
+    "application_id" : 1,
+    "job_id" : 1,
+    "job_title" : "Thực tập sinh IT",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Văn An",
+    "candidate_email" : "an@gmail.com",
+    "scheduled_at" : "2026-12-26T09:00",
+    "mode" : "ONLINE",
+    "location" : "https://meet.google.com/trucha-pv",
+    "notes" : "Chuẩn bị giới thiệu dự án nổi bật.",
+    "status" : "PENDING",
+    "candidate_note" : "",
+    "created_at" : "2026-12-21T16:18:07.010499",
+    "updated_at" : "2026-12-21T16:18:07.010499"
+  }, {
+    "id" : 1066,
+    "application_id" : 4,
+    "job_id" : 5,
+    "job_title" : "Nhân viên phát triển phần mềm",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Văn An",
+    "candidate_email" : "an@gmail.com",
+    "scheduled_at" : "2026-12-26T09:00",
+    "mode" : "ONLINE",
+    "location" : "https://meet.google.com/trucha-pv",
+    "notes" : "Chuẩn bị giới thiệu dự án nổi bật.",
+    "status" : "PENDING",
+    "candidate_note" : "",
+    "created_at" : "2026-12-21T16:14:30.883515300",
+    "updated_at" : "2026-12-21T16:14:30.883515300"
+  }, {
+    "id" : 1061,
+    "application_id" : 31,
+    "job_id" : 6,
+    "job_title" : "Demo UAT - Kiểm thử quy trình tuyển dụng",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 86,
+    "candidate_name" : "Võ Quốc Thành",
+    "candidate_email" : "thanh.vo@gmail.com",
+    "scheduled_at" : "2026-12-26T09:00",
+    "mode" : "ONLINE",
+    "location" : "https://meet.google.com/trucha-interview",
+    "notes" : "Chuẩn bị giới thiệu dự án nổi bật của bạn.",
+    "status" : "PENDING",
+    "candidate_note" : "",
+    "created_at" : "2026-12-21T16:10:27.112405300",
+    "updated_at" : "2026-12-21T16:10:27.112405300"
+  }, {
+    "id" : 1056,
+    "application_id" : 37,
+    "job_id" : 2,
+    "job_title" : "Chuyên viên kiểm thử phần mềm",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 82,
+    "candidate_name" : "Trần Bích Phương",
+    "candidate_email" : "phuong.tran@gmail.com",
+    "scheduled_at" : "2026-12-26T09:00",
+    "mode" : "ONLINE",
+    "location" : "https://meet.google.com/trucha-interview",
+    "notes" : "Chuẩn bị giới thiệu dự án nổi bật của bạn.",
+    "status" : "PENDING",
+    "candidate_note" : "",
+    "created_at" : "2026-12-21T15:50:04.828675700",
+    "updated_at" : "2026-12-21T15:50:04.828675700"
+  }, {
+    "id" : 1051,
+    "application_id" : 52,
+    "job_id" : 87,
+    "job_title" : "haha",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 90,
+    "candidate_name" : "Hà Trúc",
+    "candidate_email" : "nguyenthitrucha16012005@gmail.com",
+    "scheduled_at" : "09:00 ngày 21/12/2026",
+    "mode" : "ONLINE",
+    "location" : "Phỏng vấn trực tuyến (Google Meet)",
+    "notes" : "",
+    "status" : "PENDING",
+    "candidate_note" : "",
+    "created_at" : "2026-12-20T22:14:07.840712600",
+    "updated_at" : "2026-12-20T22:14:07.840712600"
+  }, {
+    "id" : 1017,
+    "application_id" : 43,
+    "job_id" : 79,
+    "job_title" : "hihi",
+    "company_name" : "Công ty TNHH Giải pháp Số An Hòa",
+    "employer_id" : 3,
+    "candidate_id" : 1,
+    "candidate_name" : "Nguyễn Văn An",
+    "candidate_email" : "an@gmail.com",
+    "scheduled_at" : "2026-12-25T09:30",
+    "mode" : "ONLINE",
+    "location" : "https://meet.google.com/trucha-demo",
+    "notes" : "Chuẩn bị giới thiệu dự án tâm đắc nhất.",
+    "status" : "PENDING",
+    "candidate_note" : "",
+    "created_at" : "2026-12-20T21:08:27.200343600",
+    "updated_at" : "2026-12-20T21:08:27.200343600"
+  } ],
+  "jobAlerts" : [ {
+    "id" : 1015,
+    "user_id" : 1,
+    "keyword" : "Fullstack",
+    "category_id" : null,
+    "location_id" : null,
+    "salary_min" : 18000000,
+    "work_type" : "",
+    "active" : false,
+    "created_at" : "2026-12-20T21:06:50.281129",
+    "updated_at" : "2026-12-20T21:06:52.055426400"
+  } ],
+  "jobModeration" : {
+    "86" : {
+      "status" : "APPROVED",
+      "reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "reviewed_at" : "2026-12-21T16:11:41.133814900"
+    },
+    "87" : {
+      "status" : "APPROVED",
+      "reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "reviewed_at" : "2026-12-21T15:51:46.778020900"
+    },
+    "88" : {
+      "status" : "APPROVED",
+      "reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "reviewed_at" : "2026-12-21T16:50:59.615536600"
+    },
+    "89" : {
+      "status" : "APPROVED",
+      "reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "reviewed_at" : "2026-12-21T16:59:06.430736500"
+    },
+    "90" : {
+      "status" : "APPROVED",
+      "reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "reviewed_at" : "2026-12-21T17:12:01.654340500"
+    },
+    "91" : {
+      "status" : "APPROVED",
+      "reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "reviewed_at" : "2026-12-22T20:18:08.702091600"
+    },
+    "92" : {
+      "status" : "APPROVED",
+      "reason" : "",
+      "reviewed_by" : "Quản trị viên",
+      "reviewed_at" : "2026-12-22T21:36:42.829037600"
+    }
+  },
+  "jobViews" : {
+    "78" : {
+      "total" : 8,
+      "daily" : {
+        "2026-12-19" : 8
+      }
+    },
+    "87" : {
+      "total" : 26,
+      "daily" : {
+        "2026-12-20" : 2,
+        "2026-12-21" : 24
+      }
+    },
+    "88" : {
+      "total" : 4,
+      "daily" : {
+        "2026-12-21" : 4
+      }
+    },
+    "89" : {
+      "total" : 4,
+      "daily" : {
+        "2026-12-21" : 4
+      }
+    },
+    "90" : {
+      "total" : 15,
+      "daily" : {
+        "2026-12-21" : 11,
+        "2026-12-22" : 4
+      }
+    },
+    "91" : {
+      "total" : 7,
+      "daily" : {
+        "2026-12-22" : 7
+      }
+    },
+    "92" : {
+      "total" : 14,
+      "daily" : {
+        "2026-12-22" : 14
+      }
+    }
+  },
+  "nextId" : 1220,
+  "onlineCvs" : {
+    "52" : {
+      "resume_id" : 52,
+      "user_id" : 1,
+      "template" : "modern",
+      "cv_data" : {
+        "fullName" : "Nguyễn Văn An",
+        "jobTitle" : "Fullstack Software Engineer",
+        "email" : "an@gmail.com",
+        "phone" : "0901000001",
+        "address" : "Số 124 Đường 3 Tháng 2, Phường Hưng Lợi, Quận Ninh Kiều, TP. Cần Thơ",
+        "summary" : "",
+        "education" : "",
+        "experience" : "",
+        "skills" : "React, Java Spring Boot, SQL Server, REST API",
+        "projects" : ""
+      },
+      "updated_at" : "2026-12-20T21:06:29.550944900"
+    }
+  },
+  "reports" : [ ]
+}

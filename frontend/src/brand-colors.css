@@ -1,0 +1,44 @@
+/* TRUCHA Design System — Cool Wood Brown & Cream Beige */
+:root {
+  /* Core Brand Palette */
+  --wood-dark: #49301f;
+  --wood-deep: #30251d;
+  --wood-medium: #65452f;
+  --wood-caramel: #a77b4f;
+  --wood-caramel-light: #c8a27a;
+  --wood-cream: #f5ebdd;
+  --wood-ivory: #fff9f2;
+  --wood-border: #dfcebb;
+  --wood-border-strong: #c9b299;
+  --wood-muted: #7a6657;
+  --wood-success: #2e7d32;
+  --wood-success-bg: #eef7ef;
+  --wood-danger: #9e2a2b;
+  --wood-danger-bg: #fdf1f1;
+
+  /* Semantic Brand Aliases */
+  --brand-primary: #65452f;
+  --brand-primary-hover: #49301f;
+  --brand-accent: #a77b4f;
+  --brand-strong: #30251d;
+  --brand-ink: #30251d;
+  --brand-muted: #7a6657;
+  --brand-on-dark: #f5ebdd;
+  --brand-page: #f5ebdd;
+  --brand-surface: #fff9f2;
+  --brand-surface-hover: #f9f1e6;
+  --brand-border: #dfcebb;
+  --brand-border-strong: #a77b4f;
+
+  /* Elevation & Radius */
+  --lux-radius-sm: 6px;
+  --lux-radius-md: 10px;
+  --lux-radius-lg: 14px;
+  --lux-shadow-sm: 0 2px 8px rgba(48, 37, 29, 0.05);
+  --lux-shadow-md: 0 8px 24px rgba(48, 37, 29, 0.08);
+  --lux-shadow-lg: 0 16px 40px rgba(48, 37, 29, 0.14);
+
+  /* Typography */
+  --font-sans: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+}

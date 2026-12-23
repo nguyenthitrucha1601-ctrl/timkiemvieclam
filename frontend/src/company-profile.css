@@ -1,39 +1,39 @@
 .company-profile {
-  background: #f7f8ff;
-  color: #18231d;
+  background: var(--brand-page);
+  color: var(--brand-ink);
 }
 .company-profile .container {
   width: min(1240px, calc(100% - 64px));
 }
 body:has(.company-profile) .site-header .nav-links a.active {
-  background: #c4edc4;
+  background: var(--brand-surface-hover);
   border-radius: 8px;
   padding: 8px 13px;
-  color: #204a2f;
+  color: var(--brand-strong);
 }
 .company-profile-cover {
-  height: 330px;
+  height: 205px;
   position: relative;
   background: url("/images/company-cover.jpg") center 48% / cover no-repeat;
 }
 .company-profile-cover-brand {
-  background-color: #dcece4;
+  background-color: var(--brand-surface);
   background-position: center 49%;
   background-size: min(38vw, 220px) auto;
   background-repeat: no-repeat;
 }
 .company-profile-cover-brand .company-profile-breadcrumb {
-  color: #204a2f;
+  color: var(--brand-strong);
   text-shadow: none;
 }
 .company-profile-cover-brand::after {
-  background: linear-gradient(90deg, #dcece4, transparent 40%, #dcece4);
+  background: linear-gradient(90deg, var(--brand-surface), transparent 40%, var(--brand-surface));
 }
 .company-profile-cover::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #1028191f, #11271908 45%, #10281922);
+  background: linear-gradient(180deg, rgba(73, 48, 31, 0.122), rgba(73, 48, 31, 0.031) 45%, rgba(73, 48, 31, 0.133));
   pointer-events: none;
 }
 .company-cover-credit {
@@ -43,7 +43,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   z-index: 2;
   padding: 5px 9px;
   border-radius: 6px;
-  background: #102819b8;
+  background: rgba(73, 48, 31, 0.722);
   color: #fff;
   font-size: 11px;
   text-decoration: none;
@@ -62,7 +62,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   gap: 3px;
   margin: 2px 0 14px 38px;
   font-size: 12px;
-  color: #266b43;
+  color: var(--brand-strong);
 }
 .company-address-source:hover { text-decoration: underline; }
 .company-cover-content {
@@ -100,15 +100,15 @@ body:has(.company-profile) .site-header .nav-links a.active {
   padding: 7px 13px;
   font-size: 10px;
   font-weight: 600;
-  color: #245035;
-  box-shadow: 0 1px 6px #142a2114;
+  color: var(--brand-strong);
+  box-shadow: 0 1px 6px rgba(73, 48, 31, 0.078);
 }
 .company-cover-tags > span:last-child {
   color: #fff;
-  background: #287142;
+  background: var(--brand-primary);
 }
 .company-profile-top {
-  background: linear-gradient(110deg, #e9effb, #f3f5ff);
+  background: linear-gradient(110deg, var(--brand-surface), var(--brand-page));
   padding-bottom: 38px;
 }
 .company-profile-identity {
@@ -121,16 +121,16 @@ body:has(.company-profile) .site-header .nav-links a.active {
   align-items: center;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 6px 20px #1e2d4420;
+  box-shadow: 0 6px 20px rgba(73, 48, 31, 0.125);
   z-index: 2;
 }
 .company-profile-logo {
   width: 110px;
   height: 110px;
-  border: 1px solid #e8ebea;
+  border: 1px solid var(--brand-border);
   padding: 9px;
   border-radius: 13px;
-  background: linear-gradient(140deg, #fff, #f0f5ef);
+  background: linear-gradient(140deg, #fff, var(--brand-surface));
   box-shadow: 0 3px 5px #00000008;
 }
 .company-profile-logo > span {
@@ -139,10 +139,10 @@ body:has(.company-profile) .site-header .nav-links a.active {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  border: 1px solid #a9c9af;
+  border: 1px solid var(--brand-border-strong);
   border-radius: 50%;
   height: 100%;
-  color: #2d6940;
+  color: var(--brand-strong);
 }
 .company-profile-logo strong {
   font:
@@ -152,27 +152,27 @@ body:has(.company-profile) .site-header .nav-links a.active {
 }
 .company-profile-logo small {
   font-size: 4px;
-  color: #7b9680;
+  color: var(--brand-muted);
   letter-spacing: 0.09em;
 }
 .company-profile-title h1 {
   font-size: 29px;
   font-weight: 700;
-  color: #101b16;
+  color: var(--brand-strong);
   line-height: 1.4;
   margin: 0 0 10px;
 }
 .company-industry-pill {
   display: inline-block;
-  background: #c8ecc7;
-  color: #47764d;
+  background: var(--brand-surface);
+  color: var(--brand-strong);
   padding: 5px 9px;
   border-radius: 5px;
   font-size: 10px;
 }
 .company-profile-title > p {
   font-size: 13px;
-  color: #778377;
+  color: var(--brand-muted);
   line-height: 1.7;
   margin: 11px 0;
   display: -webkit-box;
@@ -191,11 +191,11 @@ body:has(.company-profile) .site-header .nav-links a.active {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #5d7861;
+  color: var(--brand-strong);
   font-size: 10px;
 }
 .company-profile-links a:hover {
-  color: #215b34;
+  color: var(--brand-primary-hover);
 }
 .company-profile-actions {
   display: flex;
@@ -208,11 +208,18 @@ body:has(.company-profile) .site-header .nav-links a.active {
   font-size: 12px;
   min-height: 46px;
   padding: 0 16px;
-  background: #1c6533;
+  background: var(--career-green);
+}
+.company-profile-actions .button:hover {
+  background: var(--career-green-dark);
 }
 .company-profile-actions .button-outline {
-  background: #edf6e9;
-  color: #32683b;
+  background: #f5ebdd;
+  color: var(--career-green-dark);
+  border-color: #e6d2b5;
+}
+.company-profile-actions .button-outline:hover {
+  background: #f5ebdd;
 }
 .company-share-button,
 .company-bookmark-button {
@@ -221,8 +228,8 @@ body:has(.company-profile) .site-header .nav-links a.active {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #e3eafb;
-  color: #273b3d;
+  background: var(--brand-surface);
+  color: var(--brand-strong);
   min-height: 46px;
   cursor: pointer;
 }
@@ -236,16 +243,16 @@ body:has(.company-profile) .site-header .nav-links a.active {
 }
 .company-share-button:hover,
 .company-bookmark-button:hover {
-  background: #d3e0f3;
+  background: var(--brand-surface-hover);
 }
 .company-profile-notice {
   font-size: 12px;
   padding: 11px 15px;
   margin: 15px 0 -5px;
-  border: 1px solid #c9dfc7;
+  border: 1px solid var(--brand-border);
   border-radius: 9px;
-  background: #eff7e9;
-  color: #477348;
+  background: var(--brand-surface);
+  color: var(--brand-strong);
 }
 .company-profile-stats {
   display: grid;
@@ -259,7 +266,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   gap: 12px;
   min-width: 0;
   background: #fff;
-  border: 1px solid #e9edf5;
+  border: 1px solid var(--brand-border);
   padding: 22px 18px;
   border-radius: 11px;
 }
@@ -269,8 +276,8 @@ body:has(.company-profile) .site-header .nav-links a.active {
   width: 38px;
   height: 38px;
   border-radius: 7px;
-  background: #edf3eb;
-  color: #285f35;
+  background: var(--brand-surface);
+  color: var(--brand-strong);
   flex-shrink: 0;
 }
 .company-profile-stats strong {
@@ -283,7 +290,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
 .company-profile-stats small {
   display: block;
   font-size: 9px;
-  color: #8b9589;
+  color: var(--brand-muted);
   margin-top: 3px;
   line-height: 1.6;
 }
@@ -292,7 +299,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   top: 80px;
   z-index: 20;
   background: #fff;
-  border-block: 1px solid #edf0f8;
+  border-block: 1px solid var(--brand-border);
 }
 .company-profile-tabs > div {
   display: flex;
@@ -303,7 +310,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
 }
 .company-profile-tabs button {
   border: 0;
-  color: #5b685e;
+  color: var(--brand-muted);
   background: transparent;
   padding: 11px 17px;
   border-radius: 8px;
@@ -315,14 +322,14 @@ body:has(.company-profile) .site-header .nav-links a.active {
   min-height: 40px;
 }
 .company-profile-tabs button.active {
-  background: #c6ecc1;
-  color: #35683a;
+  background: var(--brand-surface-hover);
+  color: var(--brand-strong);
 }
 .company-profile-tabs button:hover {
-  background: #eef6e9;
+  background: var(--brand-surface-hover);
 }
 .company-profile-tabs button > span {
-  background: #1d6531;
+  background: var(--brand-strong);
   color: white;
   padding: 3px 6px;
   border-radius: 7px;
@@ -345,7 +352,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   padding: 28px;
   border-radius: 13px;
   background: #fff;
-  border: 1px solid #edf0f7;
+  border: 1px solid var(--brand-border);
   min-width: 0;
 }
 .company-panel-eyebrow {
@@ -354,7 +361,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   gap: 9px;
   font-size: 10px;
   font-weight: 600;
-  color: #275a32;
+  color: var(--brand-strong);
   letter-spacing: 0.025em;
   line-height: 1.6;
 }
@@ -362,14 +369,14 @@ body:has(.company-profile) .site-header .nav-links a.active {
   content: "";
   width: 23px;
   height: 1px;
-  background: #385d40;
+  background: var(--brand-strong);
   flex-shrink: 0;
 }
 .company-profile-panel h2 {
   font-size: 19px;
   font-weight: 700;
   line-height: 1.5;
-  color: #17221c;
+  color: var(--brand-strong);
   margin: 18px 0 19px;
 }
 .company-about-panel h2 {
@@ -379,7 +386,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
 .company-profile-prose {
   font-size: 13px;
   line-height: 1.95;
-  color: #7b867a;
+  color: var(--brand-muted);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -391,7 +398,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
 }
 .company-values-grid article {
   padding: 21px;
-  background: #eff3ff;
+  background: var(--brand-surface);
   border-radius: 9px;
 }
 .company-values-grid article > span {
@@ -401,7 +408,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   height: 33px;
   border-radius: 6px;
   color: #fff;
-  background: #288047;
+  background: var(--brand-primary);
   margin-bottom: 15px;
 }
 .company-values-grid h3 {
@@ -409,12 +416,12 @@ body:has(.company-profile) .site-header .nav-links a.active {
   font-weight: 600;
   letter-spacing: -0.015em;
   margin-bottom: 10px;
-  color: #26342a;
+  color: var(--brand-strong);
 }
 .company-values-grid p {
   font-size: 12px;
   line-height: 1.8;
-  color: #829080;
+  color: var(--brand-muted);
   margin: 0;
 }
 .company-panel-heading {
@@ -431,11 +438,11 @@ body:has(.company-profile) .site-header .nav-links a.active {
 }
 .company-panel-heading p {
   font-size: 11px;
-  color: #8a9787;
+  color: var(--brand-muted);
   margin: 5px 0 0;
 }
 .company-panel-heading > svg {
-  color: #2a6534;
+  color: var(--brand-primary);
   flex-shrink: 0;
 }
 .company-location-panel {
@@ -446,7 +453,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   height: 204px;
   border-radius: 9px;
   overflow: hidden;
-  background: #e6efe1;
+  background: var(--brand-surface);
   margin-bottom: 18px;
 }
 .company-location-map iframe {
@@ -466,19 +473,19 @@ body:has(.company-profile) .site-header .nav-links a.active {
   padding: 9px;
   background: #fffffff5;
   border-radius: 6px;
-  box-shadow: 0 1px 6px #163a2022;
+  box-shadow: 0 1px 6px rgba(73, 48, 31, 0.133);
   font-size: 9px;
-  color: #4b6650;
+  color: var(--brand-strong);
 }
 .company-address-item {
   display: flex;
   gap: 12px;
   align-items: flex-start;
   padding: 15px;
-  background: #eff3ff;
+  background: var(--brand-surface);
   border-radius: 9px;
   margin-top: 12px;
-  color: #2a6134;
+  color: var(--brand-strong);
 }
 .company-address-item > svg {
   flex-shrink: 0;
@@ -490,13 +497,13 @@ body:has(.company-profile) .site-header .nav-links a.active {
 .company-address-item strong {
   display: block;
   font-size: 12px;
-  color: #26372c;
+  color: var(--brand-strong);
   line-height: 1.6;
   font-weight: 600;
 }
 .company-address-item p {
   font-size: 10px;
-  color: #85927f;
+  color: var(--brand-muted);
   margin: 4px 0 0;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -509,19 +516,19 @@ body:has(.company-profile) .site-header .nav-links a.active {
 .company-sector-tags a,
 .company-sector-tags > span {
   display: inline-block;
-  background: #e8eefe;
-  color: #55635c;
+  background: var(--brand-surface);
+  color: var(--brand-strong);
   padding: 6px 10px;
   border-radius: 5px;
   font-size: 10px;
 }
 .company-sector-tags a:hover {
-  background: #dce8d7;
+  background: var(--brand-surface-hover);
 }
 .company-profile-opportunity {
   padding: 28px;
   color: #fff;
-  background: linear-gradient(125deg, #235c36, #397948);
+  background: linear-gradient(125deg, var(--brand-strong), var(--brand-primary));
   border-radius: 13px;
 }
 .company-profile-opportunity h2 {
@@ -531,7 +538,7 @@ body:has(.company-profile) .site-header .nav-links a.active {
   line-height: 1.5;
 }
 .company-profile-opportunity p {
-  color: #d5e6d0;
+  color: var(--brand-on-dark);
   font-size: 12px;
   line-height: 1.8;
 }
@@ -545,23 +552,23 @@ body:has(.company-profile) .site-header .nav-links a.active {
   gap: 11px;
   margin: 20px 0;
   padding: 16px 0;
-  border-bottom: 1px solid #eff3ee;
+  border-bottom: 1px solid var(--brand-border);
 }
 .company-salary-row a {
   font-size: 13px;
   font-weight: 600;
-  color: #426747;
+  color: var(--brand-strong);
 }
 .company-salary-row strong {
   font-size: 12px;
-  color: #2b703a;
+  color: var(--brand-strong);
 }
 .company-salary-band {
   display: block;
   height: 15px;
   grid-column: 1/-1;
   border-radius: 5px;
-  background: linear-gradient(90deg, #e0eddb, #8ab58d);
+  background: linear-gradient(90deg, var(--brand-surface), var(--brand-primary));
   margin: 7px 0;
 }
 .company-salary-panel .text-button {
@@ -577,21 +584,21 @@ body:has(.company-profile) .site-header .nav-links a.active {
   margin-top: 27px;
 }
 .company-working-types article {
-  background: #edf5e9;
+  background: var(--brand-surface);
   border-radius: 11px;
   padding: 24px;
-  color: #39814a;
+  color: var(--brand-strong);
 }
 .company-working-types h3 {
   font-size: 16px;
-  color: #335f3c;
+  color: var(--brand-strong);
   margin: 14px 0 0;
 }
 .company-benefit-row {
   display: flex;
   align-items: flex-start;
   gap: 17px;
-  border-top: 1px solid #ebf1e7;
+  border-top: 1px solid var(--brand-border);
   padding: 25px 0;
 }
 .company-benefit-row > span {
@@ -600,19 +607,19 @@ body:has(.company-profile) .site-header .nav-links a.active {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  color: #347948;
-  background: #edf5e8;
+  color: #a77b4f;
+  background: #f5ebdd;
   flex-shrink: 0;
 }
 .company-benefit-row h3 {
   font-size: 15px;
-  color: #345c3d;
+  color: #30251d;
   margin-bottom: 12px;
 }
 .company-benefit-row p {
   font-size: 12px;
   line-height: 1.9;
-  color: #84917e;
+  color: #7a6657;
   white-space: pre-line;
 }
 .company-profile-main .job-card {
@@ -630,14 +637,14 @@ body:has(.company-profile) .site-header .nav-links a.active {
 .company-profile-empty {
   text-align: center;
   padding: 36px 18px;
-  color: #8c9d85;
+  color: var(--brand-muted);
 }
 .company-profile-empty > svg {
-  color: #639660;
+  color: var(--brand-primary);
 }
 .company-profile-empty h3 {
   font-size: 17px;
-  color: #52784e;
+  color: var(--brand-strong);
   margin: 17px 0 12px;
 }
 .company-profile-empty p {
@@ -893,4 +900,100 @@ body:has(.company-profile) .site-header .nav-links a.active {
   .company-working-types {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Compact & Clean Company Profile Overrides */
+.company-profile-top {
+  padding-bottom: 12px;
+}
+
+.company-profile-tabs {
+  padding: 0;
+}
+
+.company-profile-tabs .container {
+  padding-top: 2px;
+  padding-bottom: 0;
+}
+
+.company-profile-body {
+  padding-top: 18px !important;
+  margin-top: 0 !important;
+}
+
+.company-profile-tabs button {
+  border-radius: 0;
+  border-bottom: 2.5px solid transparent;
+  padding: 10px 14px;
+  background: transparent;
+}
+
+.company-profile-tabs button.active {
+  background: transparent;
+  color: #30251d;
+  border-bottom-color: #8c5f32;
+}
+
+.company-info-kv-list {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.company-info-kv-list > div {
+  display: grid;
+  gap: 3px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1e6d8;
+}
+
+.company-info-kv-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.company-info-kv-list dt {
+  font-size: 12px;
+  color: #7a6657;
+  font-weight: 600;
+}
+
+.company-info-kv-list dd {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 13.5px;
+  color: #30251d;
+}
+
+.company-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #8c5f32;
+  text-decoration: none;
+}
+
+.company-map-link:hover {
+  text-decoration: underline;
+}
+
+.company-jobs-empty-box {
+  padding: 32px 20px;
+  border-radius: 14px;
+  background: #fffcf8;
+  border: 1px dashed #dfcebb;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  color: #7a6657;
+  font-size: 13.5px;
+}
+
+.company-jobs-empty-box strong {
+  color: #30251d;
+  font-size: 15px;
 }

@@ -5,19 +5,19 @@ import { api } from "./api";
 import "./admin-activity-chart.css";
 
 const periods = [
-  ["week", "Tuần", "7 ngày gần đây"],
   ["month", "Tháng", "6 tháng gần đây"],
+  ["quarter", "Quý", "4 quý gần đây"],
   ["year", "Năm", "5 năm gần đây"],
 ];
 
 const series = [
-  { key: "users", label: "Người dùng mới", color: "#26734f" },
-  { key: "jobs", label: "Tin tuyển dụng mới", color: "#df9b30" },
-  { key: "applications", label: "Đơn ứng tuyển mới", color: "#4d79d8" },
+  { key: "users", label: "Người dùng mới", color: "#a77b4f" },
+  { key: "jobs", label: "Tin tuyển dụng mới", color: "#d97706" },
+  { key: "applications", label: "Đơn ứng tuyển mới", color: "#30251d" },
 ];
 
 const format = (value) => Number(value || 0).toLocaleString("vi-VN");
-const barColor = "#dfc77d";
+const barColor = "#30251d";
 
 export function AdminActivityChart({ compact = false }) {
   const [period, setPeriod] = useState("month");
@@ -54,7 +54,7 @@ export function AdminActivityChart({ compact = false }) {
   const plotWidth = width - left - right;
   const plotHeight = height - top - bottom;
   const groupWidth = plotWidth / Math.max(1, points.length);
-  const barWidth = Math.min(compact ? 74 : 96, groupWidth * 0.76);
+  const barWidth = Math.min(24, groupWidth * 0.58);
   const x = (index) => left + (index + 0.5) * groupWidth;
   const y = (value) => top + plotHeight * (1 - Number(value || 0) / max);
 
@@ -124,6 +124,7 @@ export function AdminActivityChart({ compact = false }) {
                   height={Math.max(0, top + plotHeight - y(pointTotal(point)))}
                   rx="4"
                   fill={barColor}
+                  tabIndex="0"
                 >
                   <title>{`${point.label}: tổng ${format(pointTotal(point))}; ${series.map(({ key, label }) => `${label} ${format(point[key])}`).join(", ")}`}</title>
                 </rect>
@@ -179,7 +180,7 @@ export function AdminOverviewPanels() {
 
   return (
     <div className="admin-overview-panels">
-      <AdminActivityChart compact />
+      <AdminActivityChart />
       <aside className="admin-overview-links">
         <div className="admin-overview-recent-header">
           <h2>Hoạt động gần đây</h2>

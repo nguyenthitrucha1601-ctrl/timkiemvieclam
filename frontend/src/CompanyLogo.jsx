@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const officialLogos = {
-  'vng_logo.png': '/company-media/vng-logo.png',
-  'fpt_software.png': '/company-media/fpt-logo.webp',
+  'vng_logo.png': '/logos/vng_job_logo.png',
+  'vietcombank_job_logo.png': '/logos/vietcombank_job_logo.png',
+  'vietcombank.png': '/logos/vietcombank_job_logo.png',
+  'fpt_job_logo.png': '/logos/fpt_job_logo.png',
+  'fpt_software.png': '/logos/fpt_job_logo.png',
   'momo_logo.png': '/company-media/momo-logo.png',
   'shopee_logo.png': '/company-media/shopee-logo.png',
   'techcombank.png': '/company-media/techcombank-logo.svg',
@@ -29,8 +32,9 @@ export function resolveCompanyLogo(companyName = "", logoFile = null) {
   }
 
   const name = (companyName || "").toLowerCase();
-  if (name.includes("vng")) return "/logos/vng_logo.svg";
-  if (name.includes("fpt")) return "/logos/fpt_software.svg";
+  if (name.includes("vietcombank") || name.includes("ngoại thương")) return "/logos/vietcombank_job_logo.png";
+  if (name.includes("vng")) return "/logos/vng_job_logo.png";
+  if (name.includes("fpt")) return "/logos/fpt_job_logo.png";
   if (name.includes("vnpay")) return "/company-media/vnpay-logo.svg";
   if (name.includes("momo")) return "/logos/momo_logo.svg";
   if (name.includes("shopee")) return "/logos/shopee_logo.svg";
@@ -57,6 +61,9 @@ export function CompanyLogo({
   showSubText = false,
 }) {
   const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [logo, companyName]);
   const logoUrl = !failed ? resolveCompanyLogo(companyName, logo) : null;
 
   const words = (companyName || "TRUCHA")

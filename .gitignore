@@ -16,3 +16,4 @@ scratch/
 **/test-artifacts/
 /backend/data/
 /frontend/public/pdf-assets/
+run-backend-daemon.ps1

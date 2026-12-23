@@ -29,6 +29,7 @@ import {
 import { AccountPanel } from "./AccountPanel";
 import { JobModerationPanel } from "./JobModerationPanel";
 import { AdminOverviewPanels } from "./AdminActivityChart";
+import "./admin-activity-chart.css";
 
 const menus = {
   CANDIDATE: [
@@ -105,21 +106,34 @@ export function Dashboard({ user, notify, onUpdate }) {
       <aside
         className={mobileOpen ? "dashboard-sidebar open" : "dashboard-sidebar"}
       >
-        {user.role === "ADMIN" && <Link className="admin-sidebar-brand" to="/"><BriefcaseBusiness size={19} /> TRUCHA</Link>}
+        {user.role === "ADMIN" && (
+          <>
+            <Link className="admin-sidebar-brand" to="/">
+              <div className="admin-brand-icon-box">
+                <BriefcaseBusiness size={20} />
+              </div>
+              <div className="admin-brand-text">
+                <span className="admin-brand-title">TRUCHA</span>
+                <span className="admin-brand-subtitle">Admin</span>
+              </div>
+            </Link>
+            <div className="admin-sidebar-divider" />
+          </>
+        )}
         <div className="sidebar-caption">KHÔNG GIAN LÀM VIỆC</div>
-        <div className="sidebar-user">
-          <span>{user.fullName?.charAt(0).toUpperCase()}</span>
-          <div>
-            <strong>{user.fullName}</strong>
-            <small>
-              {user.role === "CANDIDATE"
-                ? "Ứng viên"
-                : user.role === "EMPLOYER"
-                  ? "Nhà tuyển dụng"
-                  : "Quản trị viên"}
-            </small>
+        {user.role !== "ADMIN" && (
+          <div className="sidebar-user">
+            <span>{user.fullName?.charAt(0).toUpperCase()}</span>
+            <div>
+              <strong>{user.fullName}</strong>
+              <small>
+                {user.role === "CANDIDATE"
+                  ? "Ứng viên"
+                  : "Nhà tuyển dụng"}
+              </small>
+            </div>
           </div>
-        </div>
+        )}
         <nav aria-label="Điều hướng bảng điều khiển">
           {allowed.map(([key, label, Icon]) => (
             <button
@@ -137,9 +151,11 @@ export function Dashboard({ user, notify, onUpdate }) {
             </button>
           ))}
         </nav>
-        <div className="sidebar-bottom">
-          <span>Mỗi bước nhỏ đều mở ra một cơ hội mới.</span>
-        </div>
+        {user.role !== "ADMIN" && (
+          <div className="sidebar-bottom">
+            <span>Mỗi bước nhỏ đều mở ra một cơ hội mới.</span>
+          </div>
+        )}
       </aside>
       <section className="dashboard-main">
         <div className="dashboard-top">
@@ -738,6 +754,16 @@ function Employer({ tab, notify }) {
                   onChange={(e) =>
                     setCompanyForm({ ...companyForm, name: e.target.value })
                   }
+                />
+              </label>
+              <label>
+                Đường dẫn ảnh đại diện (Logo công ty)
+                <input
+                  value={companyForm.logo || ""}
+                  onChange={(e) =>
+                    setCompanyForm({ ...companyForm, logo: e.target.value })
+                  }
+                  placeholder="https://... hoặc /company-media/..."
                 />
               </label>
               <label>

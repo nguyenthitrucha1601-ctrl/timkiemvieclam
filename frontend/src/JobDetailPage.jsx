@@ -26,6 +26,8 @@ import { api, money, workTypes } from "./api";
 import { useSchema } from "./SchemaContext";
 import { JobCard } from "./JobCard";
 import { CompanyLogo } from "./CompanyLogo";
+import { ReportViolationButton, VerifiedCompanyBadge } from "./ReportButton";
+import { publishBookmarkUpdate } from "./useBookmarkUpdates";
 
 function calendarDate(value) {
   const [year, month, day] = String(value || "")
@@ -48,8 +50,9 @@ function DetailText({ value, fallback }) {
     );
   return <p className="jd-prose">{lines[0] || fallback}</p>;
 }
-export function JobDetailPage({ user, notify }) {
-  const { id } = useParams();
+export function JobDetailPage({ user, notify, jobId, embedded = false }) {
+  const { id: routeId } = useParams();
+  const id = jobId ?? routeId;
   const { legacy } = useSchema();
   const navigate = useNavigate();
   const [job, setJob] = useState(null);
@@ -98,7 +101,7 @@ export function JobDetailPage({ user, notify }) {
     return () => controller.abort();
   }, [id]);
   useEffect(() => {
-    if (!job) return;
+    if (!job || embedded) return;
     const controller = new AbortController();
     api(`/companies/${job.company_id}`, { signal: controller.signal })
       .then((result) => setCompany(result.company))
@@ -115,7 +118,7 @@ export function JobDetailPage({ user, notify }) {
       )
       .catch(() => {});
     return () => controller.abort();
-  }, [job, id]);
+  }, [job, id, embedded]);
   useEffect(() => {
     setSaved(false);
     setResumes([]);
@@ -146,14 +149,14 @@ export function JobDetailPage({ user, notify }) {
     return () => controller.abort();
   }, [user, id, resumeRevision]);
   useEffect(() => {
-    if (!job || !heroActions.current) return;
+    if (!job || embedded || !heroActions.current) return;
     const observer = new IntersectionObserver(
       ([entry]) => setShowSticky(!entry.isIntersecting),
       { rootMargin: "-90px 0px 0px 0px" },
     );
     observer.observe(heroActions.current);
     return () => observer.disconnect();
-  }, [job]);
+  }, [job, embedded]);
   useEffect(() => {
     if (!showApply) return;
     const previousFocus = applyTrigger.current || document.activeElement;
@@ -216,7 +219,10 @@ export function JobDetailPage({ user, notify }) {
       await api(`/candidate/bookmarks/${id}`, {
         method: saved ? "DELETE" : "POST",
       });
-      if (currentId.current === id) setSaved(!saved);
+      if (currentId.current === id) {
+        setSaved(!saved);
+        publishBookmarkUpdate(id, !saved);
+      }
       notify(
         saved
           ? "Đã bỏ lưu công việc."
@@ -260,11 +266,12 @@ export function JobDetailPage({ user, notify }) {
     }
   }
   async function share() {
+    const shareUrl = new URL(`/jobs/${id}`, window.location.origin).href;
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareUrl);
       notify("Đã sao chép liên kết việc làm.");
     } catch {
-      notify(`Liên kết việc làm: ${window.location.href}`);
+      notify(`Liên kết việc làm: ${shareUrl}`);
     }
   }
   async function report(event) {
@@ -302,7 +309,9 @@ export function JobDetailPage({ user, notify }) {
     .split(/\s+/)[0]
     .slice(0, 4)
     .toUpperCase();
-  const location = [job.address, job.district, job.location].filter(Boolean).join(", ");
+  const location = [job.address, job.district, job.location]
+    .filter(Boolean)
+    .join(", ");
   const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
   const sections = [
     ["jd-description", "Tổng quan", ClipboardList],
@@ -313,15 +322,17 @@ export function JobDetailPage({ user, notify }) {
   ];
   const saveLabel = saving ? "Đang lưu…" : saved ? "Đã lưu tin" : "Lưu tin";
   return (
-    <main className="job-profile">
+    <main className={`job-profile${embedded ? " job-profile-preview" : ""}`}>
       <div className="container">
-        <nav className="jd-breadcrumb" aria-label="Đường dẫn">
-          <Link to="/">Trang chủ</Link>
-          <ChevronRight size={13} />
-          <Link to="/jobs">Việc làm</Link>
-          <ChevronRight size={13} />
-          <span>{job.title}</span>
-        </nav>
+        {!embedded && (
+          <nav className="jd-breadcrumb" aria-label="Đường dẫn">
+            <Link to="/">Trang chủ</Link>
+            <ChevronRight size={13} />
+            <Link to="/jobs">Việc làm</Link>
+            <ChevronRight size={13} />
+            <span>{job.title}</span>
+          </nav>
+        )}
         <section className="jd-hero">
           <div className="jd-hero-heading">
             <span className="jd-company-logo">
@@ -339,13 +350,22 @@ export function JobDetailPage({ user, notify }) {
                 <span>{job.category}</span>
               </div>
               <h1>{job.title}</h1>
-              <Link
-                className="jd-company-link"
-                to={`/companies/${job.company_id}`}
-              >
-                {job.company_name}
-                <ArrowUpRight size={13} />
-              </Link>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                <Link
+                  className="jd-company-link"
+                  to={`/companies/${job.company_id}`}
+                >
+                  {job.company_name}
+                  <ArrowUpRight size={13} />
+                </Link>
+                <VerifiedCompanyBadge verified={job.company_verified} />
+                <ReportViolationButton
+                  targetType="JOB"
+                  targetId={job.id}
+                  targetName={job.title}
+                  notify={notify}
+                />
+              </div>
             </div>
           </div>
           <div className="jd-hero-salary">
@@ -410,19 +430,24 @@ export function JobDetailPage({ user, notify }) {
           </div>
         )}
       </div>
-      <nav className="jd-section-nav" aria-label="Các mục thông tin việc làm">
-        <div className="container">
-          {sections.map(([target, label, Icon]) => (
-            <a href={`#${target}`} key={target}>
-              <Icon size={15} />
-              {label}
-            </a>
-          ))}
-        </div>
-      </nav>
+      {!embedded && (
+        <nav className="jd-section-nav" aria-label="Các mục thông tin việc làm">
+          <div className="container">
+            {sections.map(([target, label, Icon]) => (
+              <a href={`#${target}`} key={target}>
+                <Icon size={15} />
+                {label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
       <div className="container jd-layout">
         <article className="jd-main">
-          <section className="jd-card" id="jd-description">
+          <section
+            className="jd-card"
+            id={embedded ? undefined : "jd-description"}
+          >
             <div className="jd-section-heading">
               <span>
                 <ClipboardList size={20} />
@@ -433,26 +458,33 @@ export function JobDetailPage({ user, notify }) {
               value={job.description}
               fallback="Thông tin công việc đang được cập nhật."
             />
-            <div className="jd-role-facts">
-              <div>
-                <span>Hình thức làm việc</span>
-                <strong>{workTypes[job.work_type] || job.work_type}</strong>
+            {!embedded && (
+              <div className="jd-role-facts">
+                <div>
+                  <span>Hình thức làm việc</span>
+                  <strong>{workTypes[job.work_type] || job.work_type}</strong>
+                </div>
+                <div>
+                  <span>{legacy ? "Cấp bậc" : "Kinh nghiệm"}</span>
+                  <strong>
+                    {(legacy ? job.level : job.experience) || "Chưa cập nhật"}
+                  </strong>
+                </div>
+                <div>
+                  <span>Số lượng tuyển</span>
+                  <strong>
+                    {job.headcount
+                      ? `${job.headcount} người`
+                      : "Theo thông báo"}
+                  </strong>
+                </div>
               </div>
-              <div>
-                <span>{legacy ? "Cấp bậc" : "Kinh nghiệm"}</span>
-                <strong>
-                  {(legacy ? job.level : job.experience) || "Chưa cập nhật"}
-                </strong>
-              </div>
-              <div>
-                <span>Số lượng tuyển</span>
-                <strong>
-                  {job.headcount ? `${job.headcount} người` : "Theo thông báo"}
-                </strong>
-              </div>
-            </div>
+            )}
           </section>
-          <section className="jd-card" id="jd-requirements">
+          <section
+            className="jd-card"
+            id={embedded ? undefined : "jd-requirements"}
+          >
             <div className="jd-section-heading">
               <span>
                 <GraduationCap size={21} />
@@ -479,7 +511,10 @@ export function JobDetailPage({ user, notify }) {
               </div>
             )}
           </section>
-          <section className="jd-card" id="jd-benefits">
+          <section
+            className="jd-card"
+            id={embedded ? undefined : "jd-benefits"}
+          >
             <div className="jd-section-heading">
               <span>
                 <HeartHandshake size={21} />
@@ -499,80 +534,84 @@ export function JobDetailPage({ user, notify }) {
               dụng.
             </div>
           </section>
-          <section className="jd-card" id="jd-company">
-            <div className="jd-section-heading">
-              <span>
-                <Building2 size={20} />
-              </span>
-              <h2>Về doanh nghiệp tuyển dụng</h2>
-            </div>
-            <div className="jd-company-intro">
-              <span className="jd-company-logo">
-                <CompanyLogo
-                  companyName={job.company_name}
-                  logo={job.company_logo}
-                  fallbackText={logo}
+          {!embedded && (
+            <>
+              <section className="jd-card" id="jd-company">
+                <div className="jd-section-heading">
+                  <span>
+                    <Building2 size={20} />
+                  </span>
+                  <h2>Về doanh nghiệp tuyển dụng</h2>
+                </div>
+                <div className="jd-company-intro">
+                  <span className="jd-company-logo">
+                    <CompanyLogo
+                      companyName={job.company_name}
+                      logo={job.company_logo}
+                      fallbackText={logo}
+                    />
+                  </span>
+                  <div>
+                    <h3>{job.company_name}</h3>
+                    <p>{company?.industry || job.category}</p>
+                  </div>
+                  <Link
+                    className="button button-outline"
+                    to={`/companies/${job.company_id}`}
+                  >
+                    Hồ sơ công ty <ArrowUpRight size={15} />
+                  </Link>
+                </div>
+                <DetailText
+                  value={company?.description || job.company_description}
+                  fallback="Thông tin doanh nghiệp đang được cập nhật."
                 />
-              </span>
-              <div>
-                <h3>{job.company_name}</h3>
-                <p>{company?.industry || job.category}</p>
-              </div>
-              <Link
-                className="button button-outline"
-                to={`/companies/${job.company_id}`}
-              >
-                Hồ sơ công ty <ArrowUpRight size={15} />
-              </Link>
-            </div>
-            <DetailText
-              value={company?.description || job.company_description}
-              fallback="Thông tin doanh nghiệp đang được cập nhật."
-            />
-            <div className="jd-company-facts">
-              {company?.size && (
-                <span>
-                  <Users size={15} />
-                  {company.size}
-                </span>
-              )}
-              {company?.location && (
-                <span>
-                  <MapPin size={15} />
-                  {company.location}
-                </span>
-              )}
-            </div>
-            <div
-              className="jd-company-image"
-              role="img"
-              aria-label="Ảnh minh họa không gian văn phòng xanh"
-            />
-          </section>
-          <section className="jd-card" id="jd-location">
-            <div className="jd-section-heading">
-              <span>
-                <MapPin size={20} />
-              </span>
-              <h2>Địa điểm làm việc</h2>
-            </div>
-            <p className="jd-location-line">
-              <MapPin size={17} />
-              {location}
-            </p>
-            <div className="jd-map">
-              <iframe
-                title={`Bản đồ khu vực ${location}`}
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(location)}&z=12&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <a href={mapLink} target="_blank" rel="noreferrer">
-                Xem trên Google Maps <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </section>
-          {!legacy && (
+                <div className="jd-company-facts">
+                  {company?.size && (
+                    <span>
+                      <Users size={15} />
+                      {company.size}
+                    </span>
+                  )}
+                  {company?.location && (
+                    <span>
+                      <MapPin size={15} />
+                      {company.location}
+                    </span>
+                  )}
+                </div>
+                <div
+                  className="jd-company-image"
+                  role="img"
+                  aria-label="Ảnh minh họa không gian văn phòng xanh"
+                />
+              </section>
+              <section className="jd-card" id="jd-location">
+                <div className="jd-section-heading">
+                  <span>
+                    <MapPin size={20} />
+                  </span>
+                  <h2>Địa điểm làm việc</h2>
+                </div>
+                <p className="jd-location-line">
+                  <MapPin size={17} />
+                  {location}
+                </p>
+                <div className="jd-map">
+                  <iframe
+                    title={`Bản đồ khu vực ${location}`}
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(location)}&z=12&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                  <a href={mapLink} target="_blank" rel="noreferrer">
+                    Xem trên Google Maps <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </section>
+            </>
+          )}
+          {!legacy && !embedded && (
             <button
               className="text-button"
               onClick={() => {
@@ -584,86 +623,93 @@ export function JobDetailPage({ user, notify }) {
             </button>
           )}
         </article>
-        <aside className="jd-sidebar">
-          <section className="jd-card jd-summary">
-            <div className="jd-summary-heading">
-              <ClipboardList size={18} />
-              <h2>Thông tin vắn tắt</h2>
-            </div>
-            {[
-              ["Mức lương", money(job.salary_min, job.salary_max)],
-              ["Ngành nghề", job.category],
-              ["Hình thức", workTypes[job.work_type] || job.work_type],
-              [
-                legacy ? "Cấp bậc" : "Kinh nghiệm",
-                (legacy ? job.level : job.experience) || "Chưa cập nhật",
-              ],
-              [
-                "Số lượng tuyển",
-                job.headcount ? `${job.headcount} người` : "Theo thông báo",
-              ],
-              ["Ngày đăng", calendarDate(job.created_at)],
-              ["Hạn nộp hồ sơ", calendarDate(job.expires_at)],
-            ].map(([label, value]) => (
-              <div className="jd-summary-row" key={label}>
-                <span>{label}</span>
-                <strong>{value}</strong>
+        {!embedded && (
+          <aside className="jd-sidebar">
+            <section className="jd-card jd-summary">
+              <div className="jd-summary-heading">
+                <ClipboardList size={18} />
+                <h2>Thông tin vắn tắt</h2>
               </div>
-            ))}
-          </section>
-          <section className="jd-card jd-apply-card">
-            <span className="jd-apply-icon">
-              <FileText size={25} />
-            </span>
-            <h2>Nộp hồ sơ ứng tuyển</h2>
-            <p>
-              Chọn CV và gửi lời nhắn để giới thiệu bản thân với doanh nghiệp.
-            </p>
-            <div>
-              <CalendarDays size={16} />
-              <span>
-                Hạn nộp hồ sơ<strong>{calendarDate(job.expires_at)}</strong>
-              </span>
-            </div>
-            <button className="button button-primary full" onClick={openApply}>
-              Nộp hồ sơ <Send size={16} />
-            </button>
-          </section>
-          <section className="jd-card jd-company-sidebar">
-            <span className="jd-sidebar-company-logo">
-              <CompanyLogo
-                companyName={job.company_name}
-                logo={job.company_logo}
-                fallbackText={logo}
-              />
-            </span>
-            <h2>{job.company_name}</h2>
-            <p>{company?.industry || job.category}</p>
-            <div>
-              <MapPin size={15} />
-              {job.address || company?.location || [job.district, job.location].filter(Boolean).join(", ")}
-            </div>
-            {company?.size && (
-              <div>
-                <Users size={15} />
-                {company.size}
-              </div>
-            )}
-            <Link className="link-arrow" to={`/companies/${job.company_id}`}>
-              Khám phá công ty <ArrowRight size={15} />
-            </Link>
-          </section>
-          {related.length > 0 && (
-            <section className="jd-card jd-related">
-              <h2>Việc làm cùng ngành</h2>
-              {related.map((item) => (
-                <JobCard key={item.id} job={item} />
+              {[
+                ["Mức lương", money(job.salary_min, job.salary_max)],
+                ["Ngành nghề", job.category],
+                ["Hình thức", workTypes[job.work_type] || job.work_type],
+                [
+                  legacy ? "Cấp bậc" : "Kinh nghiệm",
+                  (legacy ? job.level : job.experience) || "Chưa cập nhật",
+                ],
+                [
+                  "Số lượng tuyển",
+                  job.headcount ? `${job.headcount} người` : "Theo thông báo",
+                ],
+                ["Ngày đăng", calendarDate(job.created_at)],
+                ["Hạn nộp hồ sơ", calendarDate(job.expires_at)],
+              ].map(([label, value]) => (
+                <div className="jd-summary-row" key={label}>
+                  <span>{label}</span>
+                  <strong>{value}</strong>
+                </div>
               ))}
             </section>
-          )}
-        </aside>
+            <section className="jd-card jd-apply-card">
+              <span className="jd-apply-icon">
+                <FileText size={25} />
+              </span>
+              <h2>Nộp hồ sơ ứng tuyển</h2>
+              <p>
+                Chọn CV và gửi lời nhắn để giới thiệu bản thân với doanh nghiệp.
+              </p>
+              <div>
+                <CalendarDays size={16} />
+                <span>
+                  Hạn nộp hồ sơ<strong>{calendarDate(job.expires_at)}</strong>
+                </span>
+              </div>
+              <button
+                className="button button-primary full"
+                onClick={openApply}
+              >
+                Nộp hồ sơ <Send size={16} />
+              </button>
+            </section>
+            <section className="jd-card jd-company-sidebar">
+              <span className="jd-sidebar-company-logo">
+                <CompanyLogo
+                  companyName={job.company_name}
+                  logo={job.company_logo}
+                  fallbackText={logo}
+                />
+              </span>
+              <h2>{job.company_name}</h2>
+              <p>{company?.industry || job.category}</p>
+              <div>
+                <MapPin size={15} />
+                {job.address ||
+                  company?.location ||
+                  [job.district, job.location].filter(Boolean).join(", ")}
+              </div>
+              {company?.size && (
+                <div>
+                  <Users size={15} />
+                  {company.size}
+                </div>
+              )}
+              <Link className="link-arrow" to={`/companies/${job.company_id}`}>
+                Khám phá công ty <ArrowRight size={15} />
+              </Link>
+            </section>
+            {related.length > 0 && (
+              <section className="jd-card jd-related">
+                <h2>Việc làm cùng ngành</h2>
+                {related.map((item) => (
+                  <JobCard key={item.id} job={item} />
+                ))}
+              </section>
+            )}
+          </aside>
+        )}
       </div>
-      {showSticky && !showApply && (
+      {!embedded && showSticky && !showApply && (
         <div className="jd-sticky">
           <div className="container">
             <span className="jd-sticky-logo">

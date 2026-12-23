@@ -9,18 +9,25 @@ import {
 } from "react-router-dom";
 import {
   Bell,
+  Bookmark,
+  Briefcase,
   BriefcaseBusiness,
+  Building2,
   ChevronDown,
-  LogOut,
-  Menu,
-  X,
-  Search,
-  UserRound,
   Eye,
   EyeOff,
+  LockKeyhole,
+  LogOut,
+  Mail,
+  Menu,
+  Search,
+  ShieldCheck,
+  UserRound,
+  X,
 } from "lucide-react";
 import { api } from "./api";
 import { SchemaContext, useSchema } from "./SchemaContext";
+import { JobPreviewProvider } from "./JobPreviewProvider";
 const LegacyDashboard = lazy(() =>
   import("./LegacyDashboard").then((module) => ({
     default: module.LegacyDashboard,
@@ -38,6 +45,7 @@ import { CVPreview } from "./CVPages";
 import { Pricing } from "./CommercePages";
 import { Articles, ArticleDetail } from "./ContentPages";
 import { Dashboard } from "./Dashboards";
+import { ForgotPasswordModal } from "./AuthRecoveryModal";
 
 function getInitials(name) {
   if (!name) return "HA";
@@ -52,14 +60,13 @@ function getInitials(name) {
 function Header({ user, logout, loggingOut }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const candidateWorkspace = user?.role === "CANDIDATE" && location.pathname === "/dashboard";
   const [unread, setUnread] = useState(0);
   const headerAction = user?.role === "ADMIN"
     ? { to: "/dashboard", label: "Bảng quản trị" }
-    : user?.role === "CANDIDATE"
-      ? { to: "/jobs", label: "Khám phá việc làm" }
-      : user?.role === "EMPLOYER"
-        ? { to: "/dashboard?tab=jobs&create=1", label: "Đăng tin tuyển dụng" }
-        : { to: "/login", label: "Đăng tin tuyển dụng" };
+    : user?.role === "EMPLOYER"
+      ? { to: "/dashboard?tab=jobs&create=1", label: "Đăng tin tuyển dụng +" }
+      : null;
   useEffect(() => setOpen(false), [location.pathname, location.search]);
   useEffect(() => {
     if (!user) {
@@ -81,7 +88,7 @@ function Header({ user, logout, loggingOut }) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" to="/" aria-label="TRUCHA — Trang chủ">
+        {!candidateWorkspace && <Link className="brand" to="/" aria-label="TRUCHA — Trang chủ">
           <span className="brand-icon">
             <BriefcaseBusiness size={22} strokeWidth={2.5} />
           </span>
@@ -89,7 +96,7 @@ function Header({ user, logout, loggingOut }) {
             <strong>TRUCHA</strong>
             <small>Tìm việc · Tuyển dụng</small>
           </span>
-        </Link>
+        </Link>}
         <button
           className="icon-button mobile-menu"
           aria-label={open ? "Đóng menu" : "Mở menu"}
@@ -154,12 +161,14 @@ function Header({ user, logout, loggingOut }) {
                 )}
               </Link>
             )}
-            <Link
-              className="button button-primary header-post"
-              to={headerAction.to}
-            >
-              {headerAction.label}
-            </Link>
+            {headerAction && (
+              <Link
+                className="button button-primary header-post"
+                to={headerAction.to}
+              >
+                {headerAction.label}
+              </Link>
+            )}
             {user ? (
               <>
                 <Link className="user-pill" to="/dashboard">
@@ -220,6 +229,10 @@ function Header({ user, logout, loggingOut }) {
 }
 
 function Footer({ user }) {
+  const location = useLocation();
+  if (location.pathname === "/login" || location.pathname === "/register") {
+    return null;
+  }
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -284,20 +297,14 @@ function AuthPage({ mode, onAuth }) {
     confirm: "",
   });
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [forgotOpen, setForgotOpen] = useState(false);
   const fieldId = useId();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [showDemo, setShowDemo] = useState(false);
   const pending = useRef(false);
   const register = mode === "register";
-  const demoEnabled =
-    legacy &&
-    (import.meta.env.DEV || import.meta.env.VITE_DEMO_LOGIN === "true");
-  const demoAccounts = [
-    { label: "Ứng viên", email: "an@gmail.com" },
-    { label: "Nhà tuyển dụng", email: "nam@trucha.local" },
-    { label: "Admin", email: "admin@gmail.com" },
-  ];
   async function authenticate(data) {
     if (pending.current) return;
     pending.current = true;
@@ -352,216 +359,406 @@ function AuthPage({ mode, onAuth }) {
     await authenticate(data);
   }
   return (
-    <main className="auth-shell">
-      <div className="auth-aside">
-        <span className="eyebrow light">KẾT NỐI CƠ HỘI</span>
-        <h1>Một bước gần hơn đến hành trình sự nghiệp của bạn.</h1>
-        <p>
-          Khám phá việc làm phù hợp, lưu cơ hội quan tâm và theo dõi từng bước
-          ứng tuyển.
-        </p>
-        <div className="auth-orbit">
-          <BriefcaseBusiness size={76} />
+    <main className="auth-page-container">
+      {/* Left Hero Panel: Razor-Sharp Vector Typography */}
+      <div className="auth-hero-panel">
+        <div>
+          <span className="auth-hero-badge">KẾT NỐI CƠ HỘI</span>
+          <h1 className="auth-hero-title">
+            Một bước gần hơn<br />
+            đến hành trình<br />
+            sự nghiệp của bạn
+          </h1>
+          <p className="auth-hero-desc">
+            {register
+              ? "Tạo tài khoản TRUCHA để khám phá việc làm phù hợp, lưu cơ hội quan tâm và theo dõi từng bước ứng tuyển."
+              : "Đăng nhập TRUCHA để khám phá việc làm phù hợp, lưu cơ hội quan tâm và theo dõi từng bước ứng tuyển."}
+          </p>
+          <div className="auth-hero-features">
+            <div className="auth-hero-feature-item">
+              <div className="auth-hero-feature-icon">
+                <Search size={18} />
+              </div>
+              <div className="auth-hero-feature-text">
+                <h4>Tìm việc dễ dàng</h4>
+                <p>Hàng nghìn cơ hội từ các doanh nghiệp uy tín</p>
+              </div>
+            </div>
+            <div className="auth-hero-feature-item">
+              <div className="auth-hero-feature-icon">
+                <Bookmark size={18} />
+              </div>
+              <div className="auth-hero-feature-text">
+                <h4>Quản lý hồ sơ</h4>
+                <p>Lưu việc làm yêu thích, theo dõi ứng tuyển</p>
+              </div>
+            </div>
+            <div className="auth-hero-feature-item">
+              <div className="auth-hero-feature-icon">
+                <Bell size={18} />
+              </div>
+              <div className="auth-hero-feature-text">
+                <h4>Nhận thông báo mới</h4>
+                <p>Cập nhật nhanh các việc làm phù hợp</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="auth-hero-paper-plane">
+          <svg width="220" height="70" viewBox="0 0 220 70" fill="none">
+            <path
+              d="M 10 55 Q 100 65 150 40 T 205 18"
+              stroke="rgba(255, 255, 255, 0.45)"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+            />
+            <g transform="translate(195, 8) rotate(-15) scale(0.85)">
+              <path
+                d="M2 12L22 2L12 22L10 14L2 12Z"
+                fill="none"
+                stroke="rgba(255, 255, 255, 0.9)"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M10 14L22 2"
+                stroke="rgba(255, 255, 255, 0.9)"
+                strokeWidth="1.8"
+              />
+            </g>
+          </svg>
         </div>
       </div>
-      <div className="auth-panel">
-        <Link className="back-link" to="/">
-          ← Về trang chủ
-        </Link>
-        <span className="eyebrow">CHÀO MỪNG BẠN</span>
-        <h2>{register ? "Tạo tài khoản mới" : "Đăng nhập"}</h2>
-        <p className="muted">
-          {register
-            ? "Bắt đầu với thông tin cơ bản của bạn."
-            : "Tiếp tục quản lý cơ hội và hồ sơ của bạn."}
-        </p>
-        <form onSubmit={submit} className="stack-form auth-form">
-          <fieldset disabled={busy}>
-            {register && (
-              <>
-                <div className="auth-field">
-                  <label htmlFor={`${fieldId}-name`}>Họ và tên</label>
+
+      {/* Right Form Panel */}
+      <div className="auth-form-panel">
+        {/* Decorative concentric arcs */}
+        <svg className="auth-bg-arcs" viewBox="0 0 600 572" fill="none" preserveAspectRatio="none">
+          <path d="M 600 50 C 450 150 420 380 600 550" stroke="#dfcebb" strokeWidth="60" strokeOpacity="0.35" />
+          <path d="M 600 120 C 490 200 470 340 600 480" stroke="#f5ebdd" strokeWidth="40" strokeOpacity="0.5" />
+          <path d="M 600 200 C 530 250 510 320 600 400" stroke="#FBEFF4" strokeWidth="30" strokeOpacity="0.6" />
+        </svg>
+
+        <section className="auth-card">
+          <div className="auth-card-top-icon-wrap">
+            <svg
+              className="auth-radiating-lines"
+              width="22"
+              height="11"
+              viewBox="0 0 22 11"
+              fill="none"
+            >
+              <line
+                x1="3"
+                y1="10"
+                x2="1"
+                y2="2"
+                stroke="#5c493a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              <line
+                x1="11"
+                y1="10"
+                x2="11"
+                y2="1"
+                stroke="#5c493a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              <line
+                x1="19"
+                y1="10"
+                x2="21"
+                y2="2"
+                stroke="#5c493a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+            <div className="auth-card-top-icon">
+              <Briefcase size={20} color="#5c493a" strokeWidth={2} />
+            </div>
+          </div>
+
+          <h2 className="auth-card-title">
+            {register ? "Tạo tài khoản mới" : "Đăng nhập"}
+          </h2>
+          <p className="auth-card-subtitle">
+            {register
+              ? "Bắt đầu với thông tin cơ bản của bạn"
+              : "Chào mừng bạn quay lại với TRUCHA"}
+          </p>
+
+          {error && (
+            <div className="auth-error-banner" role="alert">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={submit} noValidate>
+            <fieldset disabled={busy} style={{ border: "none", padding: 0, margin: 0 }}>
+              {register && (
+                <>
+                  <div className="auth-field-group">
+                    <label className="auth-field-label" htmlFor={`${fieldId}-name`}>
+                      Họ và tên <span className="auth-required">*</span>
+                    </label>
+                    <div className="auth-input-container">
+                      <UserRound size={15} className="auth-input-icon" />
+                      <input
+                        id={`${fieldId}-name`}
+                        required
+                        autoComplete="name"
+                        maxLength={legacy ? 90 : 120}
+                        value={form.fullName}
+                        onChange={(event) =>
+                          setForm({ ...form, fullName: event.target.value })
+                        }
+                        placeholder="Nguyễn Văn An"
+                        className="auth-input"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="auth-field-group">
+                    <label className="auth-field-label">
+                      Bạn muốn sử dụng TRUCHA để <span className="auth-required">*</span>
+                    </label>
+                    <div className="auth-roles-grid">
+                      <div
+                        className={`auth-role-card ${form.role === "CANDIDATE" ? "active" : ""}`}
+                        onClick={() => setForm({ ...form, role: "CANDIDATE" })}
+                        role="button"
+                        tabIndex={0}
+                      >
+                        <div className="auth-role-card-left">
+                          <UserRound size={16} className="auth-role-icon" />
+                          <div className="auth-role-texts">
+                            <span className="auth-role-title">Ứng viên</span>
+                            <span className="auth-role-desc">Tìm việc và quản lý hồ sơ</span>
+                          </div>
+                        </div>
+                        <div className="auth-radio-circle">
+                          {form.role === "CANDIDATE" && <span className="auth-radio-dot" />}
+                        </div>
+                      </div>
+
+                      <div
+                        className={`auth-role-card ${form.role === "EMPLOYER" ? "active" : ""}`}
+                        onClick={() => setForm({ ...form, role: "EMPLOYER" })}
+                        role="button"
+                        tabIndex={0}
+                      >
+                        <div className="auth-role-card-left">
+                          <Building2 size={16} className="auth-role-icon" />
+                          <div className="auth-role-texts">
+                            <span className="auth-role-title">Nhà tuyển dụng</span>
+                            <span className="auth-role-desc">Đăng tin và quản lý ứng viên</span>
+                          </div>
+                        </div>
+                        <div className="auth-radio-circle">
+                          {form.role === "EMPLOYER" && <span className="auth-radio-dot" />}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {form.role === "EMPLOYER" && (
+                    <div className="auth-field-group">
+                      <label className="auth-field-label" htmlFor={`${fieldId}-company`}>
+                        Tên công ty <span className="auth-required">*</span>
+                      </label>
+                      <div className="auth-input-container">
+                        <Building2 size={15} className="auth-input-icon" />
+                        <input
+                          id={`${fieldId}-company`}
+                          required
+                          maxLength={legacy ? 140 : 160}
+                          value={form.companyName}
+                          onChange={(event) =>
+                            setForm({ ...form, companyName: event.target.value })
+                          }
+                          placeholder="Công ty của bạn"
+                          className="auth-input"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+
+              <div className="auth-field-group">
+                <label className="auth-field-label" htmlFor={`${fieldId}-email`}>
+                  Email <span className="auth-required">*</span>
+                </label>
+                <div className="auth-input-container">
+                  <Mail size={15} className="auth-input-icon" />
                   <input
-                    id={`${fieldId}-name`}
+                    id={`${fieldId}-email`}
                     required
-                    autoComplete="name"
-                    maxLength={legacy ? 90 : 120}
-                    value={form.fullName}
+                    type="email"
+                    maxLength={legacy ? 90 : 160}
+                    autoComplete="email"
+                    value={form.email}
                     onChange={(event) =>
-                      setForm({ ...form, fullName: event.target.value })
+                      setForm({ ...form, email: event.target.value })
                     }
-                    placeholder="Nguyễn Văn A"
+                    placeholder="email@example.com"
+                    className="auth-input"
                   />
                 </div>
-                <fieldset className="auth-role-picker">
-                  <legend>Bạn muốn sử dụng TRUCHA để</legend>
-                  {[
-                    ["CANDIDATE", "Ứng viên", "Tìm việc và quản lý hồ sơ"],
-                    [
-                      "EMPLOYER",
-                      "Nhà tuyển dụng",
-                      "Đăng tin và quản lý ứng viên",
-                    ],
-                  ].map(([value, label, description]) => (
-                    <label
-                      key={value}
-                      className={form.role === value ? "is-selected" : ""}
-                    >
-                      <input
-                        type="radio"
-                        name="role"
-                        aria-label={label}
-                        value={value}
-                        checked={form.role === value}
-                        onChange={() => setForm({ ...form, role: value })}
-                      />
-                      <span>
-                        <strong>{label}</strong>
-                        <small>{description}</small>
-                      </span>
-                    </label>
-                  ))}
-                </fieldset>
-                {form.role === "EMPLOYER" && (
-                  <div className="auth-field">
-                    <label htmlFor={`${fieldId}-company`}>Tên công ty</label>
-                    <input
-                      id={`${fieldId}-company`}
-                      required
-                      maxLength={legacy ? 140 : 160}
-                      value={form.companyName}
-                      onChange={(event) =>
-                        setForm({ ...form, companyName: event.target.value })
-                      }
-                      placeholder="Công ty của bạn"
-                    />
-                  </div>
-                )}
-              </>
-            )}
-            <div className="auth-field">
-              <label htmlFor={`${fieldId}-email`}>Email</label>
-              <input
-                id={`${fieldId}-email`}
-                required
-                type="email"
-                maxLength={legacy ? 90 : 160}
-                autoComplete="email"
-                value={form.email}
-                onChange={(event) =>
-                  setForm({ ...form, email: event.target.value })
-                }
-                placeholder="email@example.com"
-              />
-            </div>
-            <div className="auth-field">
-              <label htmlFor={`${fieldId}-password`}>Mật khẩu</label>
-              <div className="auth-password-control">
-                <input
-                  id={`${fieldId}-password`}
-                  required
-                  type={showPassword ? "text" : "password"}
-                  minLength={register ? 8 : undefined}
-                  maxLength={72}
-                  autoComplete={register ? "new-password" : "current-password"}
-                  value={form.password}
-                  onChange={(event) =>
-                    setForm({ ...form, password: event.target.value })
-                  }
-                  placeholder={
-                    register ? "Ít nhất 8 ký tự" : "Mật khẩu của bạn"
-                  }
-                />
-                <button
-                  type="button"
-                  aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                  aria-pressed={showPassword}
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-                </button>
               </div>
-            </div>
-            {register && (
-              <div className="auth-field">
-                <label htmlFor={`${fieldId}-confirm`}>Xác nhận mật khẩu</label>
-                <input
-                  id={`${fieldId}-confirm`}
-                  required
-                  type={showPassword ? "text" : "password"}
-                  maxLength={72}
-                  autoComplete="new-password"
-                  value={form.confirm}
-                  onChange={(event) =>
-                    setForm({ ...form, confirm: event.target.value })
-                  }
-                  placeholder="Nhập lại mật khẩu"
-                />
-              </div>
-            )}
-          </fieldset>
-          {error && (
-            <p className="form-error" role="alert">
-              {error}
-            </p>
-          )}
-          <button className="button button-primary full" disabled={busy}>
-            {busy ? "Đang xử lý…" : register ? "Tạo tài khoản" : "Đăng nhập"}
-          </button>
-        </form>
-        {!register && demoEnabled && (
-          <section className="demo-login">
-            <button
-              type="button"
-              className="button button-outline full"
-              aria-expanded={showDemo}
-              aria-controls="demo-login-options"
-              disabled={busy}
-              onClick={() => setShowDemo(!showDemo)}
-            >
-              Đăng nhập nhanh demo
-            </button>
-            {showDemo && (
-              <div id="demo-login-options" className="demo-login-options">
-                <p className="muted">Chọn vai trò để vào bản demo.</p>
-                <div className="demo-login-roles">
-                  {demoAccounts.map((account) => (
-                    <button
-                      type="button"
-                      key={account.email}
-                      className="button button-outline"
-                      disabled={busy}
-                      onClick={() =>
-                        authenticate({
-                          email: account.email,
-                          password: "123456",
-                        })
-                      }
-                    >
-                      {account.label}
-                    </button>
-                  ))}
+
+              <div className="auth-field-group">
+                <label className="auth-field-label" htmlFor={`${fieldId}-password`}>
+                  Mật khẩu <span className="auth-required">*</span>
+                </label>
+                <div className="auth-input-container">
+                  <LockKeyhole size={15} className="auth-input-icon" />
+                  <input
+                    id={`${fieldId}-password`}
+                    required
+                    type={showPassword ? "text" : "password"}
+                    minLength={register ? 8 : undefined}
+                    maxLength={72}
+                    autoComplete={register ? "new-password" : "current-password"}
+                    value={form.password}
+                    onChange={(event) =>
+                      setForm({ ...form, password: event.target.value })
+                    }
+                    placeholder={
+                      register ? "Ít nhất 8 ký tự" : "Nhập mật khẩu"
+                    }
+                    className="auth-input"
+                  />
+                  <button
+                    type="button"
+                    className="auth-eye-btn"
+                    aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                  </button>
                 </div>
               </div>
+
+              {register && (
+                <div className="auth-field-group">
+                  <label className="auth-field-label" htmlFor={`${fieldId}-confirm`}>
+                    Xác nhận mật khẩu <span className="auth-required">*</span>
+                  </label>
+                  <div className="auth-input-container">
+                    <LockKeyhole size={15} className="auth-input-icon" />
+                    <input
+                      id={`${fieldId}-confirm`}
+                      required
+                      type={showConfirmPassword ? "text" : "password"}
+                      maxLength={72}
+                      autoComplete="new-password"
+                      value={form.confirm}
+                      onChange={(event) =>
+                        setForm({ ...form, confirm: event.target.value })
+                      }
+                      placeholder="Nhập lại mật khẩu"
+                      className="auth-input"
+                    />
+                    <button
+                      type="button"
+                      className="auth-eye-btn"
+                      aria-label={showConfirmPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    >
+                      {showConfirmPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {!register && (
+                <div className="auth-remember-row">
+                  <label className="auth-remember-label">
+                    <input
+                      type="checkbox"
+                      className="auth-checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                    />
+                    <span>Ghi nhớ đăng nhập</span>
+                  </label>
+                  <a
+                    href="#forgot"
+                    className="auth-forgot-link"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setForgotOpen(true);
+                    }}
+                  >
+                    Quên mật khẩu?
+                  </a>
+                </div>
+              )}
+            </fieldset>
+
+            <button className="auth-submit-btn" disabled={busy}>
+              {busy ? "Đang xử lý…" : register ? "Tạo tài khoản" : "Đăng nhập"}
+            </button>
+          </form>
+
+          {!register && (
+            <div className="auth-demo-box">
+              <div className="auth-demo-title">Đăng nhập nhanh (Demo)</div>
+              <div className="auth-demo-grid">
+                {[
+                  { label: "Ứng viên", email: "1250080251@sv.hcmunre.edu.vn", Icon: UserRound },
+                  { label: "Nhà tuyển dụng", email: "nam@trucha.local", Icon: Building2 },
+                  { label: "Quản trị viên", email: "admin@gmail.com", Icon: ShieldCheck },
+                ].map(({ label, email, Icon }) => (
+                  <button
+                    key={email}
+                    type="button"
+                    className="auth-demo-btn"
+                    disabled={busy}
+                    onClick={() => {
+                      setForm((curr) => ({ ...curr, email, password: "123456" }));
+                      authenticate({ email, password: "123456" });
+                    }}
+                  >
+                    <Icon size={15} />
+                    <strong>{label}</strong>
+                    <span>{email}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="auth-footer-switch">
+            {register ? (
+              <>
+                Đã có tài khoản?{" "}
+                <Link to="/login" state={authLocation.state} className="auth-switch-link">
+                  Đăng nhập
+                </Link>
+              </>
+            ) : (
+              <>
+                Chưa có tài khoản?{" "}
+                <Link to="/register" state={authLocation.state} className="auth-switch-link">
+                  Đăng ký ngay
+                </Link>
+              </>
             )}
-          </section>
-        )}
-        <p className="auth-switch">
-          {register ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
-          <Link
-            to={register ? "/login" : "/register"}
-            state={authLocation.state}
-          >
-            {register ? "Đăng nhập" : "Đăng ký ngay"}
-          </Link>
-        </p>
-        {!legacy && (
-          <p className="auth-note">
-            Đăng nhập bằng Google, Facebook và OTP sẽ khả dụng sau khi cấu hình
-            nhà cung cấp xác thực.
-          </p>
-        )}
+          </div>
+        </section>
       </div>
+      {forgotOpen && (
+        <ForgotPasswordModal
+          initialEmail={form.email}
+          onClose={() => setForgotOpen(false)}
+        />
+      )}
     </main>
   );
 }
@@ -594,6 +791,8 @@ export default function App() {
       if (result.authenticated === false) setUser(null);
       else if (result.user) setUser(result.user);
       setToast(result.message);
+    } catch {
+      setToast("Chưa xác minh được trạng thái đăng xuất. Vui lòng thử lại.");
     } finally {
       logoutPending.current = false;
       setLoggingOut(false);
@@ -615,6 +814,7 @@ export default function App() {
     );
   return (
     <SchemaContext.Provider value={schema}>
+      <JobPreviewProvider user={user} notify={setToast}>
       <>
         <Header user={user} logout={logout} loggingOut={loggingOut} />
         <Routes>
@@ -683,10 +883,16 @@ export default function App() {
                       user={user}
                       notify={setToast}
                       onUpdate={setUser}
+                      logout={logout}
                     />
                   </Suspense>
                 ) : (
-                  <Dashboard user={user} notify={setToast} onUpdate={setUser} />
+                  <Dashboard
+                    user={user}
+                    notify={setToast}
+                    onUpdate={setUser}
+                    logout={logout}
+                  />
                 )
               ) : (
                 <Navigate to="/login" />
@@ -702,6 +908,7 @@ export default function App() {
           </div>
         )}
       </>
+      </JobPreviewProvider>
     </SchemaContext.Provider>
   );
 }

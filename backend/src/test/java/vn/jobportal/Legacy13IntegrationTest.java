@@ -7,6 +7,7 @@ import jakarta.servlet.http.Cookie;
 import java.nio.file.*;
 import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.*;
 import org.junit.jupiter.api.*;
@@ -72,6 +73,136 @@ class Legacy13IntegrationTest {
     ResultActions apply(Fixture f,long resume) throws Exception { return send("POST","/api/candidate/applications",f.candidateCookie(),Map.of("jobId",f.job(),"resumeId",resume,"message","Ứng tuyển kiểm thử")); }
     long application(Fixture f) { return db.queryForObject("SELECT MaUngTuyen FROM UngTuyen WHERE MaTin=?",Long.class,f.job()); }
 
+    long publicJob(Fixture source,String title,LocalDateTime posted) {
+        long employer=user("NhaTuyenDung");
+        String name="Public company "+UUID.randomUUID();
+        db.update("INSERT INTO CongTy(TenCongTy) VALUES (?)",name);
+        long company=db.queryForObject("SELECT MaCongTy FROM CongTy WHERE TenCongTy=?",Long.class,name);
+        db.update("INSERT INTO NhaTuyenDung(MaNTD,MaCongTy) VALUES (?,?)",employer,company);
+        db.update("INSERT INTO TinTuyenDung(MaNTD,MaDanhMuc,MaDiaDiem,TieuDe,LoaiHinh,NgayDang,NgayHetHan) SELECT ?,MaDanhMuc,MaDiaDiem,?,'Toan thoi gian',?,NgayHetHan FROM TinTuyenDung WHERE MaTin=?",employer,title,Timestamp.valueOf(posted),source.job());
+        return db.queryForObject("SELECT MaTin FROM TinTuyenDung WHERE MaNTD=?",Long.class,employer);
+    }
+
+    void subscribeJob(long job,int plan,LocalDateTime start,LocalDateTime end) {
+        var owner=db.queryForMap("SELECT j.MaNTD AS employer,n.MaCongTy AS company FROM TinTuyenDung j JOIN NhaTuyenDung n ON n.MaNTD=j.MaNTD WHERE j.MaTin=?",job);
+        String reference="TEST-"+UUID.randomUUID();
+        db.update("INSERT INTO GoiDichVuDonHang(MaNTD,MaGoi,TenGoi,SoTien,SoNgay,NoiBat,MaThamChieu,PhuongThuc,TrangThai) VALUES (?,?,?,0,60,1,?,'BANK','PAID')",owner.get("employer"),plan,plan==3 ? "Gói Doanh Nghiệp VIP" : "Gói Tuyển Dụng Nổi Bật",reference);
+        long order=db.queryForObject("SELECT MaDon FROM GoiDichVuDonHang WHERE MaThamChieu=?",Long.class,reference);
+        db.update("INSERT INTO GoiDichVuDangKy(MaCongTy,MaDon,TenGoi,NoiBat,BatDau,KetThuc) VALUES (?,?,?,1,?,?)",owner.get("company"),order,plan==3 ? "Gói Doanh Nghiệp VIP" : "Gói Tuyển Dụng Nổi Bật",Timestamp.valueOf(start),Timestamp.valueOf(end));
+    }
+
+    @Test void sampleCompanyJobsArePublicAcrossListsAndDetails() throws Exception {
+        var f=fixture();
+        for (String company:List.of("Công ty TNHH Giải pháp Số An Hòa","Công ty TNHH Giáo dục Khai Minh","Công ty TNHH Thương mại Sông Việt")) {
+            db.update("UPDATE CongTy SET TenCongTy=? WHERE MaCongTy=?",company,f.company());
+            mvc.perform(get("/api/jobs").param("keyword","Developer")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(1)).andExpect(jsonPath("$.data.items[0].company_name").value(company));
+            mvc.perform(get("/api/jobs/"+f.job())).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.company_name").value(company));
+            mvc.perform(get("/api/companies").param("keyword",company)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(1)).andExpect(jsonPath("$.data.items[0].name").value(company))
+                .andExpect(jsonPath("$.data.items[0].job_count").value(1));
+            mvc.perform(get("/api/companies/"+f.company())).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.company.name").value(company)).andExpect(jsonPath("$.data.jobs.length()").value(1));
+        }
+    }
+
+    @Test void vipPriorityUsesActiveSubscriptionsAndPostingTime() throws Exception {
+        var f=fixture();
+        var now=LocalDateTime.now();
+        db.update("UPDATE CongTy SET TenCongTy=? WHERE MaCongTy=?","Công ty TNHH Giải pháp Số An Hòa",f.company());
+        db.update("UPDATE TinTuyenDung SET NgayDang=? WHERE MaTin=?",Timestamp.valueOf(now.minusDays(3)),f.job());
+        subscribeJob(f.job(),3,now.minusDays(1),now.plusDays(1));
+        long newerVip=publicJob(f,"Newer VIP",now.minusDays(2));
+        subscribeJob(newerVip,3,now.minusDays(1),now.plusDays(1));
+        long featured=publicJob(f,"Featured",now.minusDays(1));
+        subscribeJob(featured,2,now.minusDays(1),now.plusDays(1));
+        long normal=publicJob(f,"Newest normal",now);
+        long expiredVip=publicJob(f,"Expired VIP",now.minusHours(1));
+        subscribeJob(expiredVip,3,now.minusDays(30),now.minusDays(1));
+        long scheduledVip=publicJob(f,"Scheduled VIP",now.minusHours(2));
+        subscribeJob(scheduledVip,3,now.plusDays(1),now.plusDays(2));
+        mvc.perform(get("/api/jobs")).andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.total").value(6))
+            .andExpect(jsonPath("$.data.items[0].id").value(newerVip)).andExpect(jsonPath("$.data.items[0].is_vip").value(2))
+            .andExpect(jsonPath("$.data.items[1].id").value(f.job())).andExpect(jsonPath("$.data.items[1].is_vip").value(2))
+            .andExpect(jsonPath("$.data.items[2].id").value(featured)).andExpect(jsonPath("$.data.items[2].is_vip").value(1))
+            .andExpect(jsonPath("$.data.items[3].id").value(normal)).andExpect(jsonPath("$.data.items[3].is_vip").value(0))
+            .andExpect(jsonPath("$.data.items[4].id").value(expiredVip)).andExpect(jsonPath("$.data.items[4].is_vip").value(0))
+            .andExpect(jsonPath("$.data.items[5].id").value(scheduledVip)).andExpect(jsonPath("$.data.items[5].is_vip").value(0));
+    }
+
+    @Test void sampleCompanyVisibilityStillRejectsClosedExpiredAndLockedJobs() throws Exception {
+        var f=fixture();
+        var now=LocalDateTime.now();
+        db.update("UPDATE CongTy SET TenCongTy=? WHERE MaCongTy=?","Công ty TNHH Giải pháp Số An Hòa",f.company());
+        subscribeJob(f.job(),3,now.minusDays(1),now.plusDays(1));
+        for (String status:List.of("Da dong","Het han")) {
+            db.update("UPDATE TinTuyenDung SET TrangThai=? WHERE MaTin=?",status,f.job());
+            mvc.perform(get("/api/jobs")).andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(0));
+            mvc.perform(get("/api/jobs/"+f.job())).andExpect(status().isNotFound());
+            mvc.perform(get("/api/companies/"+f.company())).andExpect(status().isOk()).andExpect(jsonPath("$.data.jobs.length()").value(0));
+        }
+        db.update("UPDATE TinTuyenDung SET TrangThai='Dang tuyen',NgayDang=?,NgayHetHan=? WHERE MaTin=?",Timestamp.valueOf(LocalDate.now().minusDays(2).atStartOfDay()),Timestamp.valueOf(LocalDate.now().minusDays(1).atTime(23,59)),f.job());
+        mvc.perform(get("/api/jobs")).andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(0));
+        mvc.perform(get("/api/jobs/"+f.job())).andExpect(status().isNotFound());
+        db.update("UPDATE TinTuyenDung SET NgayHetHan=? WHERE MaTin=?",Timestamp.valueOf(LocalDate.now().atStartOfDay()),f.job());
+        mvc.perform(get("/api/jobs")).andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(1));
+        db.update("UPDATE NguoiDung SET TrangThai='Khoa' WHERE MaNguoiDung=?",f.employer());
+        mvc.perform(get("/api/jobs")).andExpect(status().isOk()).andExpect(jsonPath("$.data.total").value(0));
+        mvc.perform(get("/api/jobs/"+f.job())).andExpect(status().isNotFound());
+        mvc.perform(get("/api/companies/"+f.company())).andExpect(status().isOk()).andExpect(jsonPath("$.data.jobs.length()").value(0));
+    }
+
+    @Test void employersCanOnlyListAndUpdateTheirOwnCompany() throws Exception {
+        var f=fixture();
+        String foreignName="Foreign "+UUID.randomUUID();
+        db.update("INSERT INTO CongTy(TenCongTy) VALUES (?)",foreignName);
+        long foreign=db.queryForObject("SELECT MaCongTy FROM CongTy WHERE TenCongTy=?",Long.class,foreignName);
+        db.update("UPDATE NhaTuyenDung SET MaCongTy=? WHERE MaNTD=?",foreign,f.otherEmployer());
+        mvc.perform(get("/api/employer/companies").cookie(f.employerCookie())).andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.length()").value(1)).andExpect(jsonPath("$.data[0].id").value(f.company()));
+        mvc.perform(get("/api/employer/companies").cookie(cookie(f.otherEmployer()))).andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.length()").value(1)).andExpect(jsonPath("$.data[0].id").value(foreign));
+        send("PUT","/api/employer/companies/"+foreign,f.employerCookie(),Map.of("name","Unauthorized change"))
+            .andExpect(status().isNotFound());
+        send("DELETE","/api/employer/companies/"+foreign,f.employerCookie(),null).andExpect(status().isNotFound());
+        assertEquals(foreignName,db.queryForObject("SELECT TenCongTy FROM CongTy WHERE MaCongTy=?",String.class,foreign));
+        send("PUT","/api/employer/companies/"+f.company(),f.employerCookie(),Map.of("name","Updated own company","size","10-50"))
+            .andExpect(status().isOk());
+        mvc.perform(get("/api/employer/company").cookie(f.employerCookie())).andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.name").value("Updated own company")).andExpect(jsonPath("$.data.size").value("10-50"));
+        send("PUT","/api/employer/companies/"+f.company(),f.candidateCookie(),Map.of("name","Forbidden"))
+            .andExpect(status().isForbidden());
+    }
+    @Test void employerCannotCreateOrDeleteLinkedCompany() throws Exception {
+        var f=fixture();
+        int count=db.queryForObject("SELECT COUNT(*) FROM CongTy",Integer.class);
+        send("POST","/api/employer/companies",f.employerCookie(),Map.of("name","Orphan company"))
+            .andExpect(status().isConflict());
+        send("DELETE","/api/employer/companies/"+f.company(),f.employerCookie(),null).andExpect(status().isConflict());
+        assertEquals(count,db.queryForObject("SELECT COUNT(*) FROM CongTy",Integer.class));
+        assertEquals(f.company(),db.queryForObject("SELECT MaCongTy FROM NhaTuyenDung WHERE MaNTD=?",Long.class,f.employer()));
+    }
+    @Test void newEmployerHasOwnCompanyAndNoInheritedVipOrOrders() throws Exception {
+        var f=fixture();
+        subscribeJob(f.job(),3,LocalDateTime.now().minusDays(1),LocalDateTime.now().plusDays(30));
+        String email=UUID.randomUUID()+"@new-employer.test";
+        send("POST","/api/auth/register",null,Map.of("email",email,"password","NewEmployer123!","fullName","New employer","role","EMPLOYER","companyName","New company"))
+            .andExpect(status().isCreated());
+        long employer=db.queryForObject("SELECT MaNguoiDung FROM NguoiDung WHERE Email=?",Long.class,email);
+        Cookie session=cookie(employer);
+        long company=db.queryForObject("SELECT MaCongTy FROM NhaTuyenDung WHERE MaNTD=?",Long.class,employer);
+        assertNotEquals(f.company(),company);
+        mvc.perform(get("/api/employer/subscriptions").cookie(session)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.items.length()").value(0)).andExpect(jsonPath("$.data.orders.length()").value(0));
+        mvc.perform(get("/api/employer/companies").cookie(session)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.length()").value(1)).andExpect(jsonPath("$.data[0].id").value(company));
+        send("POST","/api/employer/orders",session,Map.of("planId",3,"method","BANK"))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.data.status").value("PENDING"));
+        mvc.perform(get("/api/employer/subscriptions").cookie(session)).andExpect(status().isOk())
+            .andExpect(jsonPath("$.data.items.length()").value(0)).andExpect(jsonPath("$.data.orders[0].status").value("PENDING"));
+    }
     @Test void schemaHasThirteenCoreTablesAndBillingExtension() {
         assertEquals(15,db.queryForObject("SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA IN ('PUBLIC','dbo') AND TABLE_TYPE='BASE TABLE'",Integer.class));
         mvcResultCapabilities();
@@ -257,11 +388,11 @@ class Legacy13IntegrationTest {
         var f=fixture(); apply(f,f.resume()).andExpect(status().isOk()); long id=application(f);
         send("PATCH","/api/employer/applications/"+id,f.employerCookie(),Map.of("status","HIRED")).andExpect(status().isBadRequest());
         send("PATCH","/api/employer/applications/"+id,cookie(f.otherEmployer()),Map.of("status","VIEWED")).andExpect(status().isNotFound());
-        for (String status:List.of("VIEWED","INTERVIEW","HIRED")) send("PATCH","/api/employer/applications/"+id,f.employerCookie(),Map.of("status",status)).andExpect(status().isOk());
+        for (String status:List.of("VIEWED","APPROVED","INTERVIEW","HIRED")) send("PATCH","/api/employer/applications/"+id,f.employerCookie(),Map.of("status",status)).andExpect(status().isOk());
         assertEquals("Trung tuyen",db.queryForObject("SELECT TrangThai FROM UngTuyen WHERE MaUngTuyen=?",String.class,id));
         assertEquals("Ứng tuyển kiểm thử",db.queryForObject("SELECT GhiChu FROM UngTuyen WHERE MaUngTuyen=?",String.class,id));
         send("PATCH","/api/employer/applications/"+id,f.employerCookie(),Map.of("status","VIEWED")).andExpect(status().isBadRequest());
-        assertEquals(3,db.queryForObject("SELECT COUNT(*) FROM ThongBao WHERE MaNguoiDung=?",Integer.class,f.candidate()));
+        assertEquals(4,db.queryForObject("SELECT COUNT(*) FROM ThongBao WHERE MaNguoiDung=?",Integer.class,f.candidate()));
     }
     @Test void employerJobCreateEditSkillsAndOwnershipWorkWithDecimal12() throws Exception {
         var f=fixture();
@@ -272,6 +403,8 @@ class Legacy13IntegrationTest {
         send("POST","/api/employer/jobs",f.employerCookie(),body).andExpect(status().isOk());
         long job=db.queryForObject("SELECT MaTin FROM TinTuyenDung WHERE TieuDe='New Job'",Long.class);
         assertEquals("141/15 đường số 17, phường 11, quận Gò Vấp",db.queryForObject("SELECT DiaChiChiTiet FROM TinTuyenDung WHERE MaTin=?",String.class,job));
+        mvc.perform(get("/api/jobs/"+job)).andExpect(status().isNotFound());
+        send("PATCH","/api/admin/jobs/"+job+"/approve",f.adminCookie(),null).andExpect(status().isOk());
         mvc.perform(get("/api/jobs/"+job)).andExpect(status().isOk()).andExpect(jsonPath("$.data.address").value("141/15 đường số 17, phường 11, quận Gò Vấp"));
         send("PUT","/api/employer/jobs/"+job,cookie(f.otherEmployer()),body).andExpect(status().isNotFound());
         body.put("title","Edited Job"); body.put("address","Lầu 2, 20 Nguyễn Huệ, Quận 1"); send("PUT","/api/employer/jobs/"+job,f.employerCookie(),body).andExpect(status().isOk());

@@ -5,12 +5,15 @@ import {
   Bell,
   Building2,
   Check,
+  ChevronDown,
   Eye,
   EyeOff,
   FileText,
   Info,
   LockKeyhole,
   Mail,
+  MapPin,
+  Pencil,
   Phone,
   RefreshCw,
   Save,
@@ -18,6 +21,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { api } from "./api";
+import { DashboardModal } from "./DashboardModal";
 
 const roles = {
   CANDIDATE: "Ứng viên",
@@ -99,7 +103,8 @@ export function AccountWorkspace({ user, onUpdate, notify }) {
     [passwordErrors, setPasswordErrors] = useState({}),
     [passwordError, setPasswordError] = useState("");
   const [busy, setBusy] = useState(null),
-    [passwordChanged, setPasswordChanged] = useState(false);
+    [passwordChanged, setPasswordChanged] = useState(false),
+    [showSecurity, setShowSecurity] = useState(false);
   const requestBusy = useRef(false),
     nameInput = useRef(null),
     phoneInput = useRef(null),
@@ -275,24 +280,343 @@ export function AccountWorkspace({ user, onUpdate, notify }) {
       setBusy(null);
     }
   }
+  if (user.role === "CANDIDATE") {
+    return (
+      <section className="cand-account-workspace">
+        {loadError && (
+          <div className="account-load-error" role="alert" style={{ marginBottom: "16px" }}>
+            <Info size={20} />
+            <div>
+              <strong>Chưa tải được thông tin tài khoản</strong>
+              <p>{loadError}</p>
+              <button
+                className="button button-outline"
+                onClick={() => setRevision((value) => value + 1)}
+              >
+                <RefreshCw size={15} />
+                Thử lại
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Main Grid: Left editor, Right preview */}
+        <div className="cand-account-layout">
+          <div className="cand-account-editor">
+            <form
+              className="cand-account-form"
+              noValidate
+              onSubmit={saveProfile}
+            >
+              {/* Card 01: Thông tin cá nhân */}
+              <section className="cand-account-card">
+                <div className="cand-account-card-header">
+                  <div className="cand-account-header-left">
+                    <span className="cand-account-badge">01</span>
+                    <div className="cand-account-header-titles">
+                      <h3 className="cand-account-card-title">Thông tin cá nhân</h3>
+                      <p className="cand-account-card-subtitle">
+                        Tên của bạn xuất hiện trong tài khoản và hồ sơ ứng tuyển.
+                      </p>
+                    </div>
+                  </div>
+                  <UserRound size={18} color="#5c493a" strokeWidth={1.8} />
+                </div>
+                <div className="cand-account-field-group">
+                  <label className="cand-account-label" htmlFor={`${prefix}-name`}>
+                    Họ và tên <span className="cand-required">*</span>
+                  </label>
+                  <input
+                    ref={nameInput}
+                    id={`${prefix}-name`}
+                    name="fullName"
+                    className="cand-account-input"
+                    required
+                    autoComplete="name"
+                    maxLength={90}
+                    value={draft.fullName}
+                    disabled={disabled}
+                    onChange={(event) => edit("fullName", event.target.value)}
+                    aria-invalid={Boolean(profileErrors.fullName)}
+                  />
+                  {profileErrors.fullName && (
+                    <p className="cand-account-field-error" role="alert">
+                      {profileErrors.fullName}
+                    </p>
+                  )}
+                </div>
+              </section>
+
+              {/* Card 02: Thông tin hồ sơ */}
+              <section className="cand-account-card">
+                <div className="cand-account-card-header">
+                  <div className="cand-account-header-left">
+                    <span className="cand-account-badge">02</span>
+                    <div className="cand-account-header-titles">
+                      <h3 className="cand-account-card-title">Thông tin hồ sơ</h3>
+                      <p className="cand-account-card-subtitle">
+                        Thông tin bổ sung giúp nhà tuyển dụng liên hệ phù hợp.
+                      </p>
+                    </div>
+                  </div>
+                  <UserRound size={18} color="#5c493a" strokeWidth={1.8} />
+                </div>
+                <div className="cand-account-two-cols">
+                  <div className="cand-account-field-group">
+                    <label className="cand-account-label" htmlFor={`${prefix}-birth-date`}>
+                      Ngày sinh
+                    </label>
+                    <input
+                      ref={birthDateInput}
+                      id={`${prefix}-birth-date`}
+                      name="birthDate"
+                      type="date"
+                      className="cand-account-input cand-date-input"
+                      value={draft.birthDate || ""}
+                      disabled={disabled}
+                      onChange={(event) => edit("birthDate", event.target.value)}
+                      aria-invalid={Boolean(profileErrors.birthDate)}
+                    />
+                    {profileErrors.birthDate && (
+                      <p className="cand-account-field-error" role="alert">
+                        {profileErrors.birthDate}
+                      </p>
+                    )}
+                  </div>
+                  <div className="cand-account-field-group">
+                    <label className="cand-account-label" htmlFor={`${prefix}-gender`}>
+                      Giới tính
+                    </label>
+                    <div className="cand-account-select-wrap">
+                      <select
+                        ref={genderInput}
+                        id={`${prefix}-gender`}
+                        name="gender"
+                        className="cand-account-select"
+                        value={draft.gender || ""}
+                        disabled={disabled}
+                        onChange={(event) => edit("gender", event.target.value)}
+                        aria-invalid={Boolean(profileErrors.gender)}
+                      >
+                        <option value="">Chưa cập nhật</option>
+                        <option value="Nam">Nam</option>
+                        <option value="Nu">Nữ</option>
+                        <option value="Khac">Khác</option>
+                      </select>
+                      <ChevronDown size={16} className="cand-account-select-chevron" />
+                    </div>
+                    {profileErrors.gender && (
+                      <p className="cand-account-field-error" role="alert">
+                        {profileErrors.gender}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <div className="cand-account-field-group cand-address-group">
+                  <label className="cand-account-label" htmlFor={`${prefix}-address`}>
+                    Địa chỉ
+                  </label>
+                  <input
+                    ref={addressInput}
+                    id={`${prefix}-address`}
+                    name="address"
+                    className="cand-account-input"
+                    maxLength={190}
+                    value={draft.address || ""}
+                    disabled={disabled}
+                    onChange={(event) => edit("address", event.target.value)}
+                    placeholder="Số 124 Đường 3 Tháng 2, Phường Hưng Lợi, Quận Ninh Kiều, TP. Cần Thơ"
+                    aria-invalid={Boolean(profileErrors.address)}
+                  />
+                  {profileErrors.address && (
+                    <p className="cand-account-field-error" role="alert">
+                      {profileErrors.address}
+                    </p>
+                  )}
+                </div>
+
+                {dirty && (
+                  <div className="cand-account-actions-row">
+                    <button
+                      type="submit"
+                      className="cand-btn-primary"
+                      disabled={disabled || !dirty}
+                    >
+                      <Save size={15} />
+                      {busy === "profile" ? "Đang lưu..." : "Lưu thay đổi"}
+                    </button>
+                    <button
+                      type="button"
+                      className="cand-btn-secondary"
+                      disabled={disabled || !dirty}
+                      onClick={cancel}
+                    >
+                      Hủy thay đổi
+                    </button>
+                  </div>
+                )}
+                {profileError && (
+                  <p className="cand-account-field-error cand-submit-error">{profileError}</p>
+                )}
+              </section>
+            </form>
+
+            {/* Security Modal */}
+            {showSecurity && (
+              <DashboardModal
+                title="Đổi mật khẩu tài khoản"
+                close={() => {
+                  setShowSecurity(false);
+                  setPassword(emptyPassword);
+                  setPasswordErrors({});
+                  setPasswordError("");
+                }}
+              >
+                <form
+                  ref={passwordForm}
+                  className="cand-account-password-form"
+                  noValidate
+                  onSubmit={changePassword}
+                >
+                  <p className="account-hint" style={{ marginBottom: "16px" }}>
+                    Dùng mật khẩu an toàn có ít nhất 8 ký tự để bảo vệ tài khoản của bạn.
+                  </p>
+                  {[
+                    ["currentPassword", "Mật khẩu hiện tại", "current-password"],
+                    ["newPassword", "Mật khẩu mới", "new-password"],
+                    ["confirm", "Xác nhận mật khẩu mới", "new-password"],
+                  ].map(([key, label, autoComplete]) => (
+                    <PasswordField
+                      key={key}
+                      name={key}
+                      label={label}
+                      value={password[key]}
+                      change={(value) => editPassword(key, value)}
+                      visible={visible[key]}
+                      toggle={() =>
+                        setVisible((current) => ({
+                          ...current,
+                          [key]: !current[key],
+                        }))
+                      }
+                      error={passwordErrors[key]}
+                      disabled={busy !== null}
+                      autoComplete={autoComplete}
+                    />
+                  ))}
+                  {passwordError && (
+                    <p className="account-submit-error" role="alert">
+                      {passwordError}
+                    </p>
+                  )}
+                  {passwordChanged && (
+                    <p className="account-success" role="status">
+                      <Check size={16} />
+                      Đã đổi mật khẩu thành công.
+                    </p>
+                  )}
+                  <div style={{ display: "flex", gap: "10px", marginTop: "18px", justifyContent: "flex-end" }}>
+                    <button
+                      type="button"
+                      className="cand-btn-secondary"
+                      onClick={() => setShowSecurity(false)}
+                    >
+                      Đóng
+                    </button>
+                    <button
+                      className="cand-btn-primary"
+                      disabled={busy !== null}
+                    >
+                      <LockKeyhole size={15} />
+                      {busy === "password" ? "Đang đổi…" : "Đổi mật khẩu"}
+                    </button>
+                  </div>
+                </form>
+              </DashboardModal>
+            )}
+          </div>
+
+          {/* Right Column: Preview Card */}
+          <aside className="cand-account-sidebar">
+            <section className="cand-preview-card">
+              <div className="cand-preview-header">
+                <span className="cand-preview-eyebrow">XEM TRƯỚC THÔNG TIN</span>
+                <button
+                  type="button"
+                  className="cand-preview-edit-btn"
+                  onClick={() => nameInput.current?.focus()}
+                >
+                  <Pencil size={13} />
+                  <span>Chỉnh sửa</span>
+                </button>
+              </div>
+
+              <div className="cand-preview-center">
+                <div className="cand-preview-avatar-circle">
+                  <span>{initials}</span>
+                </div>
+                <h2 className="cand-preview-name">{name}</h2>
+                <div className="cand-preview-role-pill-wrap">
+                  <span className="cand-preview-role-pill">Ứng viên</span>
+                </div>
+              </div>
+
+              <div className="cand-preview-list">
+                <div className="cand-preview-item">
+                  <div className="cand-preview-item-icon">
+                    <Mail size={16} color="#5c493a" />
+                  </div>
+                  <div className="cand-preview-item-meta">
+                    <span className="cand-preview-item-label">Email</span>
+                    <span className="cand-preview-item-val">{user.email}</span>
+                  </div>
+                </div>
+
+                <div className="cand-preview-item">
+                  <div className="cand-preview-item-icon">
+                    <Phone size={16} color="#5c493a" />
+                  </div>
+                  <div className="cand-preview-item-meta">
+                    <span className="cand-preview-item-label">Số điện thoại</span>
+                    <span className="cand-preview-item-val">
+                      {draft.phone.trim() || "0901000001"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="cand-preview-item">
+                  <div className="cand-preview-item-icon">
+                    <MapPin size={16} color="#5c493a" />
+                  </div>
+                  <div className="cand-preview-item-meta">
+                    <span className="cand-preview-item-label">Địa chỉ</span>
+                    <span className="cand-preview-item-val">
+                      {draft.address.trim() ||
+                        "Số 124 Đường 3 Tháng 2, Phường Hưng Lợi, Quận Ninh Kiều, TP. Cần Thơ"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ marginTop: "18px", textAlign: "center" }}>
+                <button
+                  type="button"
+                  className="cand-preview-security-btn"
+                  onClick={() => setShowSecurity(true)}
+                >
+                  <LockKeyhole size={12} />
+                  <span>Đổi mật khẩu</span>
+                </button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="account-workspace">
-      <section className="forest-dashboard-banner account-banner">
-        <div className="forest-dashboard-person">
-          <span className="forest-dashboard-avatar">
-            <UserRound size={29} />
-          </span>
-          <div>
-            <span className="eyebrow">TÀI KHOẢN TRUCHA</span>
-            <h2>Thông tin rõ ràng, kết nối dễ dàng</h2>
-            <p>
-              Giữ thông tin liên hệ chính xác và chủ động quản lý mật khẩu của
-              bạn.
-            </p>
-          </div>
-        </div>
-        <span className="account-role-badge">{role}</span>
-      </section>
       <div className="account-layout">
         <div className="account-editor">
           {loadError && (

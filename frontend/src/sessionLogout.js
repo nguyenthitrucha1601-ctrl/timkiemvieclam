@@ -24,8 +24,7 @@ export async function logoutSession(request = api) {
       }
       return {
         authenticated: null,
-        message:
-          "Chưa xác minh được trạng thái đăng xuất. Vui lòng kiểm tra kết nối và thử lại.",
+        message: "Chưa xác minh được trạng thái đăng xuất. Vui lòng kiểm tra kết nối và thử lại.",
       };
     }
   }

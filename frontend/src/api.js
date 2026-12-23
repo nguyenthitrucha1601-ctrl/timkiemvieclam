@@ -91,6 +91,7 @@ export const workTypes = {
 export const statuses = {
   NEW: "Mới ứng tuyển",
   VIEWED: "Đã xem",
+  APPROVED: "Đã duyệt hồ sơ",
   INTERVIEW: "Hẹn phỏng vấn",
   REJECTED: "Từ chối",
   HIRED: "Trúng tuyển",

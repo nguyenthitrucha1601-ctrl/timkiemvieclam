@@ -31,12 +31,14 @@ public class AdminActivityService {
         int count = switch (period) {
             case "week" -> 7;
             case "month" -> 12;
+            case "quarter" -> 4;
             case "year" -> 5;
             default -> throw new ApiException(HttpStatus.BAD_REQUEST, "Khoảng thời gian không hợp lệ.");
         };
         LocalDate start = switch (period) {
             case "week" -> today.minusDays(count - 1);
             case "month" -> today.withDayOfMonth(1).minusMonths(count - 1);
+            case "quarter" -> today.withDayOfMonth(1).withMonth(((today.getMonthValue() - 1) / 3) * 3 + 1).minusMonths(3L * (count - 1));
             default -> today.withDayOfYear(1).minusYears(count - 1);
         };
         Map<String,Map<String,Object>> buckets = new LinkedHashMap<>();
@@ -44,12 +46,14 @@ public class AdminActivityService {
             LocalDate day = switch (period) {
                 case "week" -> start.plusDays(i);
                 case "month" -> start.plusMonths(i);
+                case "quarter" -> start.plusMonths(3L * i);
                 default -> start.plusYears(i);
             };
             String key = key(day, period);
             String label = switch (period) {
                 case "week" -> day.format(DAY_LABEL);
                 case "month" -> day.format(MONTH_LABEL);
+                case "quarter" -> "Quý " + ((day.getMonthValue() - 1) / 3 + 1) + "/" + day.getYear();
                 default -> String.valueOf(day.getYear());
             };
             Map<String,Object> point = new LinkedHashMap<>();
@@ -92,6 +96,7 @@ public class AdminActivityService {
         return switch (period) {
             case "week" -> day.toString();
             case "month" -> YearMonth.from(day).toString();
+            case "quarter" -> day.getYear() + "-Q" + ((day.getMonthValue() - 1) / 3 + 1);
             default -> String.valueOf(day.getYear());
         };
     }

@@ -22,6 +22,7 @@ import { api } from "./api";
 import { JobCard } from "./JobCard";
 import { CompanyLogo } from "./CompanyLogo";
 import { companySources } from "./companySources";
+import { useBookmarkUpdates } from "./useBookmarkUpdates";
 
 const featuredOffices = [
   { id: 34, name: "VNG", location: "VNG Campus · TP. Hồ Chí Minh" },
@@ -49,6 +50,18 @@ export function ForestHome({ user, notify }) {
   });
   const [saved, setSaved] = useState(new Set());
   const [busy, setBusy] = useState(new Set());
+  useBookmarkUpdates(user, setSaved);
+  useEffect(() => {
+    document.title = "TRUCHA — Nền Tảng Tìm Việc Làm & Tuyển Dụng Uy Tín Hàng Đầu";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        "content",
+        "Tìm kiếm việc làm mơ ước với hàng ngàn cơ hội nghề nghiệp từ các doanh nghiệp hàng đầu tại Việt Nam trên TRUCHA."
+      );
+    }
+  }, []);
+
   useEffect(() => {
     const scrollToPhotos = () => {
       if (window.location.hash === "#company-photos") {
@@ -126,18 +139,14 @@ export function ForestHome({ user, notify }) {
             <span /> KẾT NỐI CƠ HỘI · KIẾN TẠO TƯƠNG LAI
           </span>
           <h1>
-            Tìm kiếm công việc mơ ước,
-            <br />
-            <em>nâng tầm sự nghiệp</em> tương lai
+            Tìm kiếm công việc mơ ước, <em>nâng tầm sự nghiệp</em> tương lai
           </h1>
           <p>
-            Khám phá cơ hội phù hợp với bạn. Kết nối với doanh nghiệp,
-            <br className="desktop-break" /> chuẩn bị hồ sơ và bắt đầu hành
-            trình mới.
+            Khám phá cơ hội phù hợp với bạn. Kết nối với doanh nghiệp, chuẩn bị hồ sơ và bắt đầu hành trình mới.
           </p>
-          <form className="forest-search" onSubmit={submit}>
+          <form className="forest-search" onSubmit={submit} role="search" aria-label="Tìm kiếm công việc">
             <label>
-              <Search size={22} />
+              <Search size={18} />
               <span>
                 <small>Vị trí, từ khóa hoặc công ty</small>
                 <input
@@ -151,7 +160,7 @@ export function ForestHome({ user, notify }) {
               </span>
             </label>
             <label>
-              <MapPin size={22} />
+              <MapPin size={18} />
               <span>
                 <small>Địa điểm</small>
                 <select
@@ -169,7 +178,7 @@ export function ForestHome({ user, notify }) {
               </span>
             </label>
             <label>
-              <BriefcaseBusiness size={21} />
+              <BriefcaseBusiness size={18} />
               <span>
                 <small>Ngành nghề</small>
                 <select
@@ -186,39 +195,10 @@ export function ForestHome({ user, notify }) {
                 </select>
               </span>
             </label>
-            <button className="button button-primary">
-              <Search size={18} /> Tìm kiếm
+            <button className="button button-primary" type="submit" aria-label="Tìm kiếm">
+              <Search size={16} /> Tìm kiếm
             </button>
           </form>
-          <div className="forest-trending">
-            <span>
-              <TrendingUp size={16} /> Khám phá nhanh:
-            </span>
-            {(data?.filters.skills || []).slice(0, 5).map((skill) => (
-              <Link key={skill} to={`/jobs?skill=${encodeURIComponent(skill)}`}>
-                {skill}
-              </Link>
-            ))}
-          </div>
-          <section
-            className="forest-stats"
-            aria-label="Thông tin thị trường việc làm"
-          >
-            {[
-              [BriefcaseBusiness, data?.jobs.total, "Việc làm đang tuyển"],
-              [Building2, data?.companies.total, "Doanh nghiệp"],
-              [Users, data?.filters.categories.length, "Ngành nghề"],
-              [MapPin, data?.filters.locations.length, "Địa điểm tuyển dụng"],
-            ].map(([Icon, value, label]) => (
-              <div key={label}>
-                <span className="forest-stat-icon">
-                  <Icon size={22} />
-                </span>
-                <strong>{value ?? "—"}</strong>
-                <small>{label}</small>
-              </div>
-            ))}
-          </section>
         </div>
       </section>
       {error && (
@@ -281,7 +261,7 @@ export function ForestHome({ user, notify }) {
                 to={`/jobs?category=${encodeURIComponent(category)}`}
               >
                 <span>
-                  <Icon size={25} />
+                  <Icon size={20} />
                 </span>
                 <strong>{category}</strong>
                 <small>
@@ -459,6 +439,53 @@ export function ForestHome({ user, notify }) {
           ))}
         </div>
       </section>
+      {/* Structured data JSON-LD for Search Engines / Google Jobs */}
+      {data?.jobs?.items?.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              "itemListElement": data.jobs.items.slice(0, 10).map((job, index) => ({
+                "@type": "ListItem",
+                "position": index + 1,
+                "item": {
+                  "@type": "JobPosting",
+                  "title": job.title,
+                  "description": job.description || job.title,
+                  "datePosted": job.created_at || new Date().toISOString(),
+                  "validThrough": job.expires_at || undefined,
+                  "employmentType": job.job_type || "FULL_TIME",
+                  "hiringOrganization": {
+                    "@type": "Organization",
+                    "name": job.company_name,
+                    "sameAs": `http://localhost:5174/companies/${job.company_id}`
+                  },
+                  "jobLocation": {
+                    "@type": "Place",
+                    "address": {
+                      "@type": "PostalAddress",
+                      "addressLocality": job.location || "Việt Nam",
+                      "addressCountry": "VN"
+                    }
+                  },
+                  "baseSalary": job.salary_min ? {
+                    "@type": "MonetaryAmount",
+                    "currency": "VND",
+                    "value": {
+                      "@type": "QuantitativeValue",
+                      "minValue": job.salary_min,
+                      "maxValue": job.salary_max || job.salary_min,
+                      "unitText": "MONTH"
+                    }
+                  } : undefined
+                }
+              }))
+            })
+          }}
+        />
+      )}
     </main>
   );
 }

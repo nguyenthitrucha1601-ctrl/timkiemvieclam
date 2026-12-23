@@ -34,8 +34,8 @@ public class BillingController {
     @GetMapping("/employer/subscriptions")
     public Object subscriptions(HttpServletRequest request) {
         long userId=sessions.require(request,"EMPLOYER").id();
-        return Map.of("items",db.queryForList("SELECT s.id,p.name,s.featured,s.starts_at,s.ends_at,CASE WHEN s.starts_at>"+time.nowSql()+" THEN 'SCHEDULED' WHEN s.ends_at>"+time.nowSql()+" THEN 'ACTIVE' ELSE 'EXPIRED' END AS status FROM subscriptions s JOIN plans p ON p.id=s.plan_id JOIN companies c ON c.id=s.company_id WHERE c.owner_id=? ORDER BY s.ends_at DESC",userId),
-            "orders",db.queryForList("SELECT o.id,o.reference,o.amount,o.status,o.created_at,p.name AS plan_name FROM payment_orders o JOIN plans p ON p.id=o.plan_id WHERE o.employer_id=? ORDER BY o.created_at DESC",userId),
+        return Map.of("items",db.queryForList("SELECT s.id,s.plan_id,p.name,s.featured,s.starts_at,s.ends_at,CASE WHEN s.starts_at>"+time.nowSql()+" THEN 'SCHEDULED' WHEN s.ends_at>"+time.nowSql()+" THEN 'ACTIVE' ELSE 'EXPIRED' END AS status FROM subscriptions s JOIN plans p ON p.id=s.plan_id JOIN companies c ON c.id=s.company_id WHERE c.owner_id=? ORDER BY s.ends_at DESC",userId),
+            "orders",db.queryForList("SELECT o.id,o.reference,o.amount,o.status,o.created_at,o.plan_id,p.name AS plan_name FROM payment_orders o JOIN plans p ON p.id=o.plan_id WHERE o.employer_id=? ORDER BY o.created_at DESC",userId),
             "payment",billing.paymentInfo());
     }
 
@@ -44,6 +44,17 @@ public class BillingController {
         if (input.method()!=null && !"BANK".equals(input.method()) && !"MOMO".equals(input.method()))
             throw new ApiException(HttpStatus.BAD_REQUEST,"Phương thức thanh toán chưa được hỗ trợ.");
         return billing.createOrder(sessions.require(request,"EMPLOYER").id(),input.planId());
+    }
+
+    @PostMapping("/employer/orders/{id}/auto-confirm")
+    public Object autoConfirm(HttpServletRequest request,@PathVariable long id) {
+        long userId=sessions.require(request,"EMPLOYER").id();
+        var orders=db.queryForList("SELECT id,status,reference FROM payment_orders WHERE id=? AND employer_id=?",id,userId);
+        if (orders.isEmpty()) throw new ApiException(HttpStatus.NOT_FOUND,"Không tìm thấy đơn thanh toán.");
+        if (!"PENDING".equals(orders.get(0).get("status"))) throw new ApiException(HttpStatus.CONFLICT,"Đơn đã được xử lý trước đó.");
+        String autoRef="AUTO"+java.util.UUID.randomUUID().toString().replace("-","").substring(0,10).toUpperCase(java.util.Locale.ROOT);
+        billing.confirmOrder(id,userId,autoRef);
+        return Map.of("message","Đã xác nhận thanh toán tự động và kích hoạt gói thành công!","confirmationReference",autoRef);
     }
 
     @PatchMapping("/employer/orders/{id}/cancel")

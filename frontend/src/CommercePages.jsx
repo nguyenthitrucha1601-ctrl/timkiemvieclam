@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, CreditCard, Landmark, Smartphone } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { api } from "./api";
 
 const FALLBACK_PLANS = [
@@ -77,15 +77,6 @@ export function Pricing({ user }) {
           </div>
         ))}
       </div>
-      <section className="payment-methods-summary" aria-label="Phương thức thanh toán">
-        <h2>Phương thức thanh toán</h2>
-        <div className="payment-methods-grid">
-          <div><Landmark /><strong>Chuyển khoản ngân hàng</strong><span>Vietcombank · quét VietQR hoặc nhập số tài khoản</span></div>
-          <div><Smartphone /><strong>MoMo</strong><span>Quét VietQR bằng ứng dụng MoMo, tiền chuyển đến tài khoản Vietcombank</span></div>
-          <div className="unavailable"><CreditCard /><strong>Visa</strong><span>Đang chờ kết nối cổng thanh toán thẻ</span></div>
-        </div>
-        <p>Gói chỉ được kích hoạt sau khi quản trị viên đối chiếu và xác nhận giao dịch.</p>
-      </section>
     </main>
   );
 }

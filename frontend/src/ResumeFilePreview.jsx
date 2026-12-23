@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Download, FileText, RefreshCw } from "lucide-react";
+import { Download, FileText, RefreshCw, Upload } from "lucide-react";
 
 const ResumePdfViewer = lazy(() => import("./ResumePdfViewer"));
 
 // File endpoints require the signed-in cookie; an object URL lets PDF preview
 // use the same protected download without changing the backend attachment API.
-export function ResumeFilePreview({ resume, revision = 0 }) {
+export function ResumeFilePreview({ resume, revision = 0, onUploadClick, fit = false }) {
   const [attempt, setAttempt] = useState(0);
   const [file, setFile] = useState({ loading: true });
   const extension = String(resume?.file_path || "")
@@ -63,12 +63,24 @@ export function ResumeFilePreview({ resume, revision = 0 }) {
     };
   }, [resume?.id, resume?.file_path, extension, revision, attempt]);
 
-  if (!resume?.file_path)
+  if (!resume?.file_path || file.error)
     return (
-      <div className="resume-preview-empty">
-        <FileText size={42} />
-        <h3>CV của bạn sẽ xuất hiện tại đây</h3>
-        <p>Tải lên một file PDF để xem trước, hoặc file Word để tải xuống.</p>
+      <div className="cand-empty-preview-container">
+        <div className="cand-empty-doc-illustration">
+          <FileText size={56} strokeWidth={1.2} />
+        </div>
+        <h3 className="cand-empty-preview-title">Chưa có bản xem trước</h3>
+        <p className="cand-empty-preview-desc">Tải lên CV để xem trước tại đây.</p>
+        {onUploadClick && (
+          <button
+            type="button"
+            className="cand-empty-upload-btn"
+            onClick={onUploadClick}
+          >
+            <Upload size={15} />
+            <span>Tải lên CV</span>
+          </button>
+        )}
       </div>
     );
   if (file.loading)
@@ -76,21 +88,6 @@ export function ResumeFilePreview({ resume, revision = 0 }) {
       <div className="resume-preview-empty" role="status">
         <FileText size={42} />
         <p>Đang tải CV…</p>
-      </div>
-    );
-  if (file.error)
-    return (
-      <div className="resume-preview-empty cv-file-error">
-        <FileText size={42} />
-        <h3>Chưa thể mở tệp CV</h3>
-        <p role="alert">{file.error}</p>
-        <button
-          className="button button-outline"
-          onClick={() => setAttempt((value) => value + 1)}
-        >
-          <RefreshCw size={16} />
-          Thử lại
-        </button>
       </div>
     );
   const filename = `${(resume.title || "CV").replace(/[\\/:*?"<>|]/g, "-")}.${extension}`;
@@ -115,7 +112,7 @@ export function ResumeFilePreview({ resume, revision = 0 }) {
             </div>
           }
         >
-          <ResumePdfViewer key={file.url} url={file.url} title={resume.title} />
+          <ResumePdfViewer key={file.url} url={file.url} title={resume.title} fit={fit} />
         </Suspense>
       ) : (
         <div className="resume-preview-empty">

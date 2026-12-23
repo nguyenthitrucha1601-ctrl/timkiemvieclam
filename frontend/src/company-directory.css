@@ -1,58 +1,419 @@
-.section.company-directory-page {
-  padding-top: 28px;
-  padding-bottom: 56px;
+/* ==========================================================================
+   TRUCHA /companies — 100% Match to Clean Minimal Corporate Reference
+   ========================================================================== */
+
+body:has(.company-directory-page) {
+  background: #f5ebdd;
 }
 
-.company-directory-page .center-heading {
-  margin-bottom: 20px;
+/* Compact Header scoped to /companies */
+body:has(.company-directory-page) .site-header {
+  height: 58px !important;
+  background: #49301f !important;
+  border-bottom: 1px solid rgba(167, 123, 79, 0.24) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16) !important;
 }
 
-.company-directory-page .center-heading .eyebrow {
-  font-size: 10px;
+body:has(.company-directory-page) .site-header .header-inner {
+  height: 58px !important;
+  width: min(1480px, calc(100% - 32px)) !important;
+  max-width: none !important;
 }
 
-.company-directory-page .center-heading h1 {
-  margin: 7px 0 9px;
-  font-size: clamp(32px, 3.3vw, 43px);
-  line-height: 1.17;
+body:has(.company-directory-page) .site-header .brand-icon {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
 }
 
-.company-directory-page .center-heading p {
-  max-width: 760px;
+/* One-Screen Desktop Lock (>= 1025px) */
+@media (min-width: 1025px) {
+  body:has(.company-directory-page) {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  body:has(.company-directory-page) .site-footer {
+    display: none !important;
+  }
+  .company-directory-page {
+    height: calc(100dvh - 54px);
+    overflow: hidden;
+  }
+}
+
+.company-directory-page {
+  background:
+    radial-gradient(640px 260px at 96% 12%, rgba(167, 123, 79, 0.08), transparent 70%),
+    radial-gradient(520px 240px at 4% 88%, rgba(167, 123, 79, 0.06), transparent 70%),
+    #f5ebdd;
+  color: #30251d;
+}
+
+.cd-wrap {
+  width: min(1480px, calc(100% - 32px));
+  height: 100%;
   margin: 0 auto;
-  color: #76877c;
+  padding: 14px 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/* 1. Centered Serif Hero */
+.cd-hero {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.cd-hero h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(27px, 2.5vw, 33px);
+  font-weight: 700;
+  color: #49301f;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.cd-hero p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #7a6657;
+  line-height: 1.4;
+}
+
+/* 2. Centered Pill Search Bar */
+.cd-search-bar {
+  flex-shrink: 0;
+  width: min(860px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1px solid #dfcebb;
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: 0 2px 10px rgba(48, 37, 29, 0.03);
+  transition: border-color 0.15s ease;
+}
+
+.cd-search-bar:focus-within {
+  border-color: #30251d;
+}
+
+.cd-search-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  background: transparent;
+  color: #30251d;
+  font: inherit;
+  font-size: 13px;
+}
+
+.cd-search-bar input::placeholder {
+  color: #7a6657;
+}
+
+.cd-search-bar input:focus {
+  outline: none;
+}
+
+.cd-search-bar button {
+  flex-shrink: 0;
+  min-width: 112px;
+  height: 36px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #30251d;
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cd-search-bar button:hover {
+  background: #49301f;
+}
+
+/* 3. Filter Row */
+.cd-filter-row {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cd-filter-left,
+.cd-filter-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cd-pill-select {
+  height: 33px;
+  padding: 0 13px;
+  border: 1px solid #dfcebb;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #30251d;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.cd-pill-select:hover,
+.cd-pill-select:focus {
+  outline: none;
+  border-color: #30251d;
+}
+
+/* 4. Count Heading */
+.cd-count-bar {
+  flex-shrink: 0;
+}
+
+.cd-count-bar h2 {
+  margin: 0;
+  font-family: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #30251d;
+}
+
+/* 5. 3-Column Photo Cards (All companies scrollable inside one-screen frame) */
+.cd-grid-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cd-loading,
+.cd-empty-box {
+  padding: 36px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #dfcebb;
+  border-radius: 14px;
+  color: #7a6657;
+  font-size: 13px;
+}
+
+.cd-empty-box h3 {
+  margin: 0 0 4px;
+  color: #30251d;
+  font-size: 15px;
+}
+
+.cd-empty-box p {
+  margin: 0;
+}
+
+.cd-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-bottom: 12px;
+}
+
+.cd-photo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 22px;
+  background: #ffffff;
+  border: 1px solid #dfcebb;
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 14px rgba(48, 37, 29, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cd-photo-card:hover {
+  border-color: #a77b4f;
+  box-shadow: 0 8px 22px rgba(48, 37, 29, 0.08);
+}
+
+.cd-photo-box {
+  width: 100%;
+  height: 152px;
+  border-radius: 10px;
+  background: #f6eef1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dfcebb;
+}
+
+.cd-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cd-photo-box.is-brand {
+  background: #fdf6f8;
+}
+
+.cd-photo-box.is-brand img {
+  width: 56%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.cd-card-logo-row {
+  display: flex;
+  align-items: center;
+}
+
+.cd-card-logo-badge {
+  border-radius: 10px !important;
+  border: 1px solid #dfcebb;
+  background: #ffffff;
+}
+
+.cd-photo-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cd-photo-body h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #30251d;
+}
+
+.cd-photo-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 12px;
+  color: #7a6657;
+  line-height: 1.45;
+}
+
+.cd-photo-desc {
+  margin: 2px 0 8px;
   font-size: 13px;
   line-height: 1.55;
+  color: #30251d;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.company-directory-page .company-search {
-  max-width: 710px;
-  min-height: 60px;
-  margin: 0 auto 24px;
-  padding: 7px 7px 7px 17px;
-  border: 1px solid #e1e9e0;
-  box-shadow: 0 12px 30px #284a3310;
+.cd-photo-link {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #30251d;
 }
 
-.company-directory-page .company-search .button {
-  min-height: 45px;
+.cd-photo-card:hover .cd-photo-link {
+  text-decoration: underline;
 }
 
-.company-directory-page .results-heading {
-  margin-bottom: 16px;
+/* 6. Centered Circular Pagination */
+.cd-circle-pager {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 2px;
 }
 
-.company-directory-page .results-heading h2 {
-  margin: 0;
-  font-size: clamp(23px, 2.2vw, 29px);
+.cd-circle-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #dfcebb;
+  background: #ffffff;
+  color: #30251d;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-@media (max-width: 600px) {
-  .section.company-directory-page { padding-top: 24px; padding-bottom: 38px; }
-  .company-directory-page .center-heading { margin-bottom: 17px; }
-  .company-directory-page .center-heading h1 { font-size: 31px; margin: 6px 0 9px; }
-  .company-directory-page .center-heading p { font-size: 12px; }
-  .company-directory-page .company-search { margin-bottom: 24px; padding: 12px; gap: 10px; }
-  .company-directory-page .company-search .button { min-height: 42px; }
-  .company-directory-page .results-heading h2 { font-size: 23px; }
+.cd-circle-btn:hover:not(:disabled):not(.is-active) {
+  background: #f5ebdd;
+  border-color: #a77b4f;
+}
+
+.cd-circle-btn.is-active {
+  background: #30251d;
+  border-color: #30251d;
+  color: #ffffff;
+}
+
+.cd-circle-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Responsive: Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .cd-wrap {
+    width: min(100%, calc(100% - 32px));
+    padding: 16px 0 32px;
+  }
+  .cd-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Responsive: Mobile (<= 640px) */
+@media (max-width: 640px) {
+  .cd-wrap {
+    width: calc(100% - 24px);
+  }
+  .cd-search-bar {
+    border-radius: 12px;
+    flex-direction: column;
+    padding: 6px;
+    gap: 6px;
+  }
+  .cd-search-bar button {
+    width: 100%;
+    border-radius: 8px;
+  }
+  .cd-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cd-filter-left,
+  .cd-filter-right {
+    width: 100%;
+  }
+  .cd-pill-select {
+    flex: 1;
+  }
+  .cd-grid-3 {
+    grid-template-columns: 1fr;
+  }
 }

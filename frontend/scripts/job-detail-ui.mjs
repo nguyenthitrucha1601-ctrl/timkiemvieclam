@@ -113,13 +113,9 @@ try {
     .getByRole("button", { name: "Ứng tuyển ngay", exact: true })
     .click();
   await page.waitForURL("**/login");
-  await page
-    .getByRole("button", { name: "Đăng nhập nhanh demo", exact: true })
-    .click();
-  await page
-    .locator("#demo-login-options")
-    .getByRole("button", { name: "Ứng viên", exact: true })
-    .click();
+  await page.locator('input[type="email"]').fill("an@gmail.com");
+  await page.locator('input[type="password"]').fill("123456");
+  await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
   await page.waitForURL(`**/jobs/${jobId}`);
   await page.getByRole("button", { name: "Lưu tin", exact: true }).click();
   await page.getByRole("button", { name: "Đã lưu tin", exact: true }).click();

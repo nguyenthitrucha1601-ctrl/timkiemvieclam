@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    CSDL: WEBSITE TÌM KIẾM VIỆC LÀM
    DBMS: SQL SERVER
    ============================================================ */
@@ -544,7 +544,7 @@ VALUES
 (
     N'nam@trucha.local',
     N'123456',
-    N'Lê Văn Nam',
+    N'Nguyễn Na My',
     '0901000003',
     N'nam.jpg',
     N'NhaTuyenDung',
@@ -2433,3 +2433,4 @@ JOIN sys.partitions p ON t.object_id = p.object_id AND p.index_id IN (0,1)
 WHERE t.is_ms_shipped = 0
 ORDER BY t.name;
 GO
+

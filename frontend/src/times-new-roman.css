@@ -1,0 +1,121 @@
+/* Luxury SaaS Typography: Be Vietnam Pro & Inter for UI, Playfair Display for brand accents */
+:root,
+body {
+  font-family: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #30251d;
+  background-color: #f5ebdd;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.brand-wordmark,
+.lux-serif {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Typography Scale */
+body {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+p,
+.prose,
+.list-row p,
+.welcome-card p,
+.applicant-body p,
+.notice-panel,
+.empty-panel,
+.company-hero p,
+.center-heading p {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.button,
+button.button,
+a.button {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.button-small {
+  font-size: 12.5px;
+}
+
+.text-button {
+  font-size: 14px;
+}
+
+/* Inputs & Forms */
+input,
+select,
+textarea,
+.stack-form input,
+.stack-form select,
+.stack-form textarea {
+  font-size: 14px;
+}
+
+label,
+.stack-form label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* Header & Navigation */
+.site-header .nav-links a,
+.site-header .header-actions > .text-button,
+.site-header .header-register,
+.site-header .header-post {
+  font-size: 14px;
+}
+
+/* Badges, Tags, Captions */
+small,
+.muted,
+.small-note,
+.footnote,
+.pricing-note,
+.status-badge,
+.badge,
+.tag,
+.chip,
+.meta-tag,
+.eyebrow {
+  font-size: 12px;
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Tables & Data Lists */
+table th,
+.admin-company-table th {
+  font-size: 12px;
+}
+
+table td {
+  font-size: 13.5px;
+}
+
+.list-row strong {
+  font-size: 14.5px;
+}
+
+.list-row small {
+  font-size: 12.5px;
+}

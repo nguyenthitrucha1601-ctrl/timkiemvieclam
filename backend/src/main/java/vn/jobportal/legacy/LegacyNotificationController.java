@@ -28,4 +28,9 @@ public class LegacyNotificationController {
         LegacyData.changed(db.update("UPDATE ThongBao SET DaDoc=1 WHERE MaThongBao=? AND MaNguoiDung=?",id,sessions.require(request).id()));
         return Map.of("message","Đã đánh dấu đọc.");
     }
+    @PatchMapping("/seen-all")
+    public Object seenAll(HttpServletRequest request) {
+        LegacyData.changed(db.update("UPDATE ThongBao SET DaDoc=1 WHERE MaNguoiDung=?",sessions.require(request).id()));
+        return Map.of("message","Đã đánh dấu tất cả là đã đọc.");
+    }
 }

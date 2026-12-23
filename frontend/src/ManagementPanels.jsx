@@ -1,6 +1,25 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { CheckCircle2, CreditCard, FileText, Landmark, Plus, Smartphone } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Copy,
+  CreditCard,
+  Download,
+  FileText,
+  Landmark,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Zap,
+} from "lucide-react";
 import { api } from "./api";
 import { EmptyState } from "./PublicPages";
 
@@ -26,12 +45,12 @@ export function paymentQrUrl(payment, order) {
     addInfo: order.reference,
     accountName: payment.owner || "",
   });
-  return `https://img.vietqr.io/image/${bank}-${account}-compact2.svg?${query}`;
+  return `https://img.vietqr.io/image/${bank}-${account}-compact2.png?${query}`;
 }
 
 export function EmployerSubscriptions({ notify }) {
-  const [params] = useSearchParams();
-  const [method, setMethod] = useState("BANK");
+  const [params, setParams] = useSearchParams();
+  const method = "BANK";
   const [data, setData] = useState({
     items: [],
     orders: [],
@@ -41,40 +60,122 @@ export function EmployerSubscriptions({ notify }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [refresh, setRefresh] = useState(0);
+  const [copiedField, setCopiedField] = useState("");
+  const [recentSuccess, setRecentSuccess] = useState(null);
+  const [modalClosedByUser, setModalClosedByUser] = useState(false);
+  const [modalSuccess, setModalSuccess] = useState(false);
+  const [modalSuccessInfo, setModalSuccessInfo] = useState(null);
+
   const pendingOrder = data.orders.find((order) => order.status === "PENDING");
+  const isModalOpen = (Boolean(pendingOrder) || modalSuccess) && !modalClosedByUser;
   const qrUrl = paymentQrUrl(data.payment, pendingOrder);
+
   useEffect(() => {
     Promise.all([api("/employer/subscriptions"), api("/plans")])
       .then(([subscriptions, all]) => {
         setData(subscriptions);
-        setPlans(all.items);
+        setPlans(all.items || []);
       })
       .catch((err) => setError(err.message));
   }, [refresh]);
+
+  // Tự động kiểm tra trạng thái thanh toán (polling mỗi 6s khi có đơn chờ)
+  useEffect(() => {
+    if (!pendingOrder) return;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      api("/employer/subscriptions")
+        .then((res) => {
+          if (res?.orders) {
+            const updated = res.orders.find((o) => o.id === pendingOrder.id);
+            if (updated && updated.status === "PAID") {
+              setData(res);
+              setRecentSuccess(updated);
+              notify(`Thanh toán thành công! Gói ${updated.plan_name} đã được kích hoạt.`);
+            }
+          }
+        })
+        .catch(() => {});
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [pendingOrder?.id]);
+
   async function create(planId) {
     setBusy(true);
     setError("");
+    setModalClosedByUser(false);
+    setModalSuccess(false);
     try {
       await api("/employer/orders", { method: "POST", body: { planId, method } });
       setRefresh((x) => x + 1);
-      notify(
-        "Đã tạo yêu cầu chuyển khoản. Gói sẽ được kích hoạt sau khi đối chiếu giao dịch.",
-      );
+      notify("Đã tạo đơn thanh toán và mở trang chuyển khoản VietQR.");
     } catch (err) {
       setError(err.message);
     } finally {
       setBusy(false);
     }
   }
+
   async function cancel(id) {
+    setBusy(true);
     try {
       await api(`/employer/orders/${id}/cancel`, { method: "PATCH" });
       setRefresh((x) => x + 1);
       notify("Đã hủy đơn.");
     } catch (err) {
       setError(err.message);
+    } finally {
+      setBusy(false);
     }
   }
+
+  async function handleAutoConfirm(orderId) {
+    setBusy(true);
+    setError("");
+    try {
+      const targetOrder = pendingOrder;
+      const res = await api(`/employer/orders/${orderId}/auto-confirm`, { method: "POST" });
+      notify(res?.message || "Đã xác nhận thanh toán tự động và kích hoạt gói thành công!");
+      try {
+        const refreshed = await api("/employer/subscriptions");
+        setData(refreshed);
+      } catch {}
+      if (targetOrder) {
+        setRecentSuccess({ ...targetOrder, status: "PAID" });
+        setModalSuccessInfo({ ...targetOrder, status: "PAID" });
+      }
+      setModalSuccess(true);
+      setRefresh((x) => x + 1);
+      setTimeout(() => {
+        setModalClosedByUser(true);
+        setModalSuccess(false);
+        setModalSuccessInfo(null);
+      }, 2500);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function copyText(field, text) {
+    if (!text) return;
+    try {
+      navigator.clipboard.writeText(String(text));
+    } catch {}
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(""), 2000);
+  }
+
+  function downloadQr() {
+    if (!qrUrl) return;
+    const a = document.createElement("a");
+    a.href = qrUrl;
+    a.download = `VietQR-${pendingOrder?.reference || "payment"}.png`;
+    a.target = "_blank";
+    a.click();
+  }
+
   return (
     <div className="dashboard-content">
       {error && (
@@ -82,7 +183,408 @@ export function EmployerSubscriptions({ notify }) {
           {error}
         </p>
       )}
-      <h2 className="subheading">Gói đang sử dụng</h2>
+
+      {recentSuccess && (
+        <div className="card payment-success-banner" role="alert">
+          <CheckCircle2 size={36} color="#a77b4f" />
+          <div className="success-copy">
+            <h3>Thanh toán thành công!</h3>
+            <p>Đơn <code>{recentSuccess.reference}</code> ({recentSuccess.plan_name}) đã được kích hoạt. Gói dịch vụ đã sẵn sàng sử dụng.</p>
+          </div>
+          <button type="button" className="button button-outline button-small" onClick={() => setRecentSuccess(null)}>
+            Đóng
+          </button>
+        </div>
+      )}
+
+      {/* --- Xác định gói đang sử dụng và cấp bậc --- */}
+      {(() => null)()}
+
+      <div className="sub-pricing-grid-three sub-cards-grid">
+        {(() => {
+          const getTier = (name, price, id) => {
+            if (id === 3 || name?.includes("VIP") || name?.includes("Doanh Nghiệp VIP")) return 3;
+            if (id === 2 || name?.includes("Nổi Bật") || name?.includes("Noi Bat")) return 2;
+            return 1; // Free / Cơ bản
+          };
+
+          // Lọc danh sách gói đang hoạt động
+          const activeSubs = data.items.filter(
+            (s) => s.status === "ACTIVE" || (new Date(s.starts_at) <= new Date() && new Date(s.ends_at) > new Date())
+          );
+
+          // Chọn gói đang active có cấp bậc cao nhất
+          let activeSub = null;
+          let maxActiveTier = 1;
+          if (activeSubs.length > 0) {
+            activeSubs.sort((a, b) => {
+              const tierA = getTier(a.name, 1, a.plan_id);
+              const tierB = getTier(b.name, 1, b.plan_id);
+              if (tierB !== tierA) return tierB - tierA;
+              return new Date(b.starts_at || 0) - new Date(a.starts_at || 0);
+            });
+            activeSub = activeSubs[0];
+            maxActiveTier = getTier(activeSub.name, 1, activeSub.plan_id);
+          }
+
+          const hasMaxPlan = maxActiveTier >= 3;
+
+          return plans.map((p) => {
+            const thisTier = getTier(p.name, p.price, p.id);
+            const isFree = Number(p.price) === 0 || thisTier === 1;
+            const isVip = thisTier === 3;
+            const isFeatured = p.featured;
+            const isSelected = String(p.id) === params.get("plan");
+
+            // Kiểm tra xem p có phải gói hiện tại đang dùng không
+            const isCurrentPlan = Boolean(
+              activeSub
+                ? (activeSub.plan_id === p.id ||
+                    (thisTier === maxActiveTier && thisTier > 1) ||
+                    activeSub.name?.trim().toLowerCase() === p.name?.trim().toLowerCase())
+                : isFree
+            );
+
+            const isDowngrade = maxActiveTier > thisTier;
+            const isUpgrade = maxActiveTier < thisTier;
+            const blockedByMaxPlan = hasMaxPlan && thisTier < 3;
+            const hasPendingForPlan = data.orders.some(
+              (o) =>
+                o.status === "PENDING" &&
+                (o.plan_id === p.id ||
+                  o.plan_name?.trim().toLowerCase() === p.name?.trim().toLowerCase())
+            );
+
+            return (
+              <div
+                className={`card sub-pricing-card ${
+                  isFree ? "standard-card" : isVip ? "vip-card" : "featured-card"
+                } ${isSelected ? "payment-selected-plan" : ""} ${
+                  isCurrentPlan ? "current-plan-card" : ""
+                }`}
+                key={p.id}
+              >
+                {isCurrentPlan && (
+                  <div className="current-plan-badge">
+                    <CheckCircle2 size={14} />
+                    <span>Đang sử dụng</span>
+                  </div>
+                )}
+
+                <div className="card-header-inner">
+                  <span className="card-tier-label">
+                    {isFeatured ? "ƯU TIÊN HIỂN THỊ" : "TIÊU CHUẨN"}
+                  </span>
+                  <h3 className="card-plan-title">{p.name}</h3>
+                  <p className="card-plan-desc">{p.description}</p>
+                </div>
+
+                <div className="card-price-container">
+                  <div className="card-price-main">
+                    <span className="price-number">
+                      {isFree ? "Miễn phí" : amount(p.price)}
+                    </span>
+                    {!isFree && (
+                      <span className="price-unit">/ {p.duration_days} ngày</span>
+                    )}
+                  </div>
+                </div>
+
+                {isCurrentPlan && activeSub && (
+                  <div className="current-plan-expiry">
+                    <Clock size={13} />
+                    <span>Hạn dùng: {date(activeSub.ends_at)}</span>
+                  </div>
+                )}
+
+                <div className="card-features-divider" />
+
+                <ul className="card-features-list">
+                  <li>
+                    <CheckCircle2 size={16} className="feature-check emerald" />
+                    <span>Quản lý tin và hồ sơ ứng tuyển</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 size={16} className="feature-check emerald" />
+                    <span>Theo dõi tiến trình tuyển dụng</span>
+                  </li>
+                  {isFeatured && (
+                    <li>
+                      <CheckCircle2 size={16} className="feature-check emerald" />
+                      <span>Ưu tiên trong danh sách việc làm</span>
+                    </li>
+                  )}
+                </ul>
+
+                <div className="card-cta-wrap">
+                  {isCurrentPlan ? (
+                    <button
+                      type="button"
+                      className="button button-outline full sub-cta-button current-plan-btn"
+                      disabled
+                    >
+                      <CheckCircle2 size={15} />
+                      <span>Gói hiện tại</span>
+                    </button>
+                  ) : (blockedByMaxPlan || isDowngrade) ? (
+                    <button
+                      type="button"
+                      className="button button-outline full sub-cta-button"
+                      disabled
+                    >
+                      <CheckCircle2 size={15} />
+                      <span>{hasMaxPlan ? "Đang dùng gói cao nhất" : "Đang dùng gói cao hơn"}</span>
+                    </button>
+                  ) : isFree ? (
+                    <button
+                      type="button"
+                      className="button button-outline full sub-cta-button standard-btn"
+                      onClick={() => setParams({ tab: "jobs" })}
+                      disabled={maxActiveTier > 1}
+                    >
+                      {maxActiveTier > 1 ? "Đang dùng gói cao hơn" : "Bắt đầu"}
+                    </button>
+                  ) : hasPendingForPlan ? (
+                    <button
+                      type="button"
+                      className="button button-primary full sub-cta-button"
+                      onClick={() => {
+                        setModalClosedByUser(false);
+                      }}
+                    >
+                      <Clock size={15} />
+                      <span>Đang chờ thanh toán</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className={`button button-primary full sub-cta-button ${
+                        isVip ? "vip-btn" : "featured-btn"
+                      }`}
+                      disabled={busy || !data.payment.available || blockedByMaxPlan || isDowngrade}
+                      onClick={() => create(p.id)}
+                    >
+                      <CreditCard size={15} />
+                      <span>
+                        {!data.payment.available
+                          ? "Chưa mở thanh toán"
+                          : blockedByMaxPlan
+                          ? "Đang dùng gói cao nhất"
+                          : isDowngrade
+                          ? "Đang dùng gói cao hơn"
+                          : isUpgrade
+                          ? "Nâng cấp gói"
+                          : "Chọn gói và thanh toán"}
+                      </span>
+                      {(!isDowngrade && !blockedByMaxPlan && data.payment.available) && (
+                        <ArrowRight size={14} className="cta-arrow" />
+                      )}
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          });
+        })()}
+      </div>
+
+      {!data.payment.available && (
+        <p className="muted small-note">
+          Thông tin nhận chuyển khoản ngân hàng chưa được cấu hình.
+        </p>
+      )}
+
+      {isModalOpen && (pendingOrder || modalSuccessInfo) && (
+        <div className="checkout-modal-backdrop" onClick={() => setModalClosedByUser(true)}>
+          <div
+            className="checkout-modal-card payment-qr-active"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Trang thanh toán đơn hàng"
+          >
+            <button
+              type="button"
+              className="checkout-modal-close-btn"
+              onClick={() => setModalClosedByUser(true)}
+              title="Đóng trang thanh toán"
+            >
+              ×
+            </button>
+
+            {modalSuccess ? (
+              <div className="checkout-success-view">
+                <div className="checkout-success-icon-wrap">
+                  <CheckCircle2 size={68} color="#a77b4f" />
+                </div>
+                <h2>Xác nhận đơn hàng thành công! 🎉</h2>
+                <p className="checkout-success-sub">
+                  Đơn hàng <code>{modalSuccessInfo?.reference || pendingOrder?.reference}</code> ({modalSuccessInfo?.plan_name || pendingOrder?.plan_name}) đã được kích hoạt thành công.
+                </p>
+                <div className="checkout-success-tier-badge">
+                  <span>Hạng dịch vụ mới của bạn:</span>
+                  <strong>{modalSuccessInfo?.plan_name || pendingOrder?.plan_name}</strong>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    className="button button-primary checkout-done-btn"
+                    onClick={() => {
+                      setModalClosedByUser(true);
+                      setModalSuccess(false);
+                      setModalSuccessInfo(null);
+                    }}
+                  >
+                    Hoàn tất & Quay lại Dashboard
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="checkout-modal-body">
+                <div className="checkout-modal-header">
+                  <div className="checkout-header-left">
+                    <span className="payment-live-badge">
+                      <span className="pulsing-dot" /> Đang chờ chuyển khoản
+                    </span>
+                    <h3>Thanh toán đơn {pendingOrder.reference}</h3>
+                    <p className="checkout-plan-info">
+                      Gói: <strong>{pendingOrder.plan_name}</strong> · Số tiền:{" "}
+                      <strong className="checkout-highlight-price">
+                        {amount(pendingOrder.amount)}
+                      </strong>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="checkout-two-columns">
+                  <div className="checkout-info-col">
+                    <div className="payment-info-list">
+                      <div className="payment-info-row">
+                        <span className="payment-info-label">Ngân hàng nhận:</span>
+                        <span className="payment-info-value">
+                          <strong>{data.payment.bankName}</strong> ({data.payment.owner})
+                        </span>
+                      </div>
+
+                      <div className="payment-info-row">
+                        <span className="payment-info-label">Số tài khoản:</span>
+                        <span className="payment-info-value">
+                          <code>{data.payment.account}</code>
+                          <button
+                            type="button"
+                            className="copy-chip-btn"
+                            onClick={() => copyText("account", data.payment.account)}
+                            title="Sao chép số tài khoản"
+                          >
+                            {copiedField === "account" ? <Check size={14} /> : <Copy size={14} />}
+                            {copiedField === "account" ? "Đã sao chép" : "Sao chép"}
+                          </button>
+                        </span>
+                      </div>
+
+                      <div className="payment-info-row">
+                        <span className="payment-info-label">Số tiền cần chuyển:</span>
+                        <span className="payment-info-value highlight-amount">
+                          <strong>{amount(pendingOrder.amount)}</strong>
+                          <button
+                            type="button"
+                            className="copy-chip-btn"
+                            onClick={() => copyText("amount", pendingOrder.amount)}
+                            title="Sao chép số tiền"
+                          >
+                            {copiedField === "amount" ? <Check size={14} /> : <Copy size={14} />}
+                            {copiedField === "amount" ? "Đã sao chép" : "Sao chép"}
+                          </button>
+                        </span>
+                      </div>
+
+                      <div className="payment-info-row">
+                        <span className="payment-info-label">Nội dung chuyển khoản:</span>
+                        <span className="payment-info-value">
+                          <code className="ref-code">{pendingOrder.reference}</code>
+                          <button
+                            type="button"
+                            className="copy-chip-btn"
+                            onClick={() => copyText("reference", pendingOrder.reference)}
+                            title="Sao chép nội dung"
+                          >
+                            {copiedField === "reference" ? <Check size={14} /> : <Copy size={14} />}
+                            {copiedField === "reference" ? "Đã sao chép" : "Sao chép"}
+                          </button>
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="payment-instruction">
+                      Quét mã VietQR bằng ứng dụng <strong>Vietcombank</strong> hoặc bất kỳ app ngân hàng nào (VietinBank, BIDV, MB, Techcombank...). Số tiền và mã đơn hàng đã được điền sẵn chính xác.
+                    </p>
+
+                    <div className="checkout-confirm-box">
+                      <button
+                        type="button"
+                        className="button button-primary auto-confirm-btn checkout-main-confirm-btn"
+                        disabled={busy}
+                        onClick={() => handleAutoConfirm(pendingOrder.id)}
+                        title="Xác nhận đơn hàng để làm demo kích hoạt thanh toán thành công"
+                      >
+                        <Zap size={18} />
+                        <span>Xác nhận đơn hàng (Demo - Tự động kích hoạt gói)</span>
+                      </button>
+                    </div>
+
+                    <div className="checkout-secondary-actions">
+                      <button
+                        type="button"
+                        className="button button-outline"
+                        disabled={busy}
+                        onClick={() => setRefresh((x) => x + 1)}
+                        title="Làm mới trạng thái từ hệ thống"
+                      >
+                        <RefreshCw size={15} /> Kiểm tra trạng thái
+                      </button>
+                      <button
+                        type="button"
+                        className="text-button danger"
+                        disabled={busy}
+                        onClick={() => {
+                          cancel(pendingOrder.id);
+                          setModalClosedByUser(true);
+                        }}
+                      >
+                        Hủy đơn này
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="checkout-qr-col">
+                    <div className="qr-box-wrapper">
+                      <div className="qr-badge-top">
+                        <Sparkles size={14} />
+                        <span>VietQR 24/7 Tự Động</span>
+                      </div>
+                      {qrUrl && (
+                        <img
+                          src={qrUrl}
+                          alt={`VietQR thanh toán ${amount(pendingOrder.amount)} cho đơn ${pendingOrder.reference}`}
+                        />
+                      )}
+                      <button
+                        type="button"
+                        className="button button-small button-ghost qr-download-btn"
+                        onClick={downloadQr}
+                      >
+                        <Download size={14} /> Tải ảnh mã QR
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <h2 className="subheading">Gói dịch vụ đã đăng ký</h2>
       {data.items.length ? (
         <div className="card list-card">
           {data.items.map((s) => (
@@ -90,99 +592,38 @@ export function EmployerSubscriptions({ notify }) {
               <div>
                 <strong>{s.name}</strong>
                 <small>
-                  {date(s.starts_at)} → {date(s.ends_at)}
+                  Thời hạn: {date(s.starts_at)} — {date(s.ends_at)}
                 </small>
               </div>
-              <span className={`status-badge status-${s.status.toLowerCase()}`}>
-                {
+              <div className="row-actions">
+                <span
+                  className={`status-badge status-${
+                    s.status === "ACTIVE"
+                      ? "paid"
+                      : s.status === "SCHEDULED"
+                      ? "pending"
+                      : "cancelled"
+                  }`}
+                >
                   {
-                    ACTIVE: "Đang hiệu lực",
-                    EXPIRED: "Hết hạn",
-                    SCHEDULED: "Sắp có hiệu lực",
-                  }[s.status]
-                }
-              </span>
+                    {
+                      ACTIVE: "Đang hiệu lực",
+                      EXPIRED: "Hết hạn",
+                      SCHEDULED: "Sắp có hiệu lực",
+                    }[s.status] || s.status
+                  }
+                </span>
+              </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="notice-panel">
-          Bạn đang dùng chức năng tuyển dụng cơ bản. Tin đang tuyển vẫn hiển thị
-          trong danh sách việc làm.
-        </div>
+        <EmptyState
+          title="Chưa đăng ký gói nào"
+          text="Chọn một trong các gói bên trên để nâng cấp tài khoản và ưu tiên hiển thị tin tuyển dụng."
+        />
       )}
-      <h2 className="subheading">Chọn gói dịch vụ</h2>
-      <div className="payment-choice" role="group" aria-label="Chọn phương thức thanh toán">
-        <button type="button" className={method === "BANK" ? "selected" : ""} onClick={() => setMethod("BANK")}>
-          <Landmark size={21} /><strong>Ngân hàng</strong><small>Vietcombank · VietQR</small>
-        </button>
-        <button type="button" className={method === "MOMO" ? "selected" : ""} onClick={() => setMethod("MOMO")}>
-          <Smartphone size={21} /><strong>MoMo</strong><small>Quét VietQR trong MoMo</small>
-        </button>
-        <button type="button" className={method === "VISA" ? "selected" : ""} onClick={() => setMethod("VISA")}>
-          <CreditCard size={21} /><strong>Visa</strong><small>Chưa kết nối cổng thẻ</small>
-        </button>
-      </div>
-      {method === "MOMO" && <p className="payment-choice-note">MoMo sẽ chuyển tiền vào tài khoản Vietcombank bên dưới qua VietQR; đây là chuyển khoản, không phải cổng MoMo tự động.</p>}
-      {method === "VISA" && <p className="payment-choice-note">Thanh toán thẻ Visa cần cổng thanh toán của đơn vị cung cấp. Trang chưa nhận thông tin thẻ.</p>}
-      <div className="job-grid two-col">
-        {plans
-          .filter((p) => Number(p.price) > 0)
-          .map((p) => (
-            <div className={`card form-card${String(p.id) === params.get("plan") ? " payment-selected-plan" : ""}`} key={p.id}>
-              <span className="eyebrow">
-                {p.featured ? "ƯU TIÊN HIỂN THỊ" : "DỊCH VỤ TUYỂN DỤNG"}
-              </span>
-              <h3>{p.name}</h3>
-              <p className="muted">{p.description}</p>
-              <p className="plan-price">
-                {amount(p.price)} <small>/ {p.duration_days} ngày</small>
-              </p>
-              <button
-                className="button button-primary full"
-                disabled={busy || !data.payment.available || method === "VISA"}
-                onClick={() => create(p.id)}
-              >
-                <CreditCard size={17} />
-                {method === "VISA" ? "Chưa hỗ trợ Visa" : data.payment.available
-                  ? "Tạo đơn thanh toán"
-                  : "Chưa mở thanh toán"}
-              </button>
-            </div>
-          ))}
-      </div>
-      {!data.payment.available && (
-        <p className="muted small-note">
-          Thông tin nhận chuyển khoản chưa được cấu hình. Visa chưa được kết nối.
-        </p>
-      )}
-      {data.payment.available && pendingOrder && (
-        <div className="notice-panel bank-panel">
-          <div>
-            <strong>Thanh toán đơn {pendingOrder.reference}</strong>
-            <p>
-              {data.payment.bankName} · {data.payment.owner}
-            </p>
-            <p>Số tài khoản: <code>{data.payment.account}</code></p>
-            <p>Số tiền: <strong>{amount(pendingOrder.amount)}</strong></p>
-            <p>Nội dung chuyển khoản: <code>{pendingOrder.reference}</code></p>
-            <p>
-              Quét QR bằng ứng dụng ngân hàng hoặc MoMo. Kiểm tra đúng người nhận,
-              số tiền và mã đơn trước khi xác nhận. Gói chỉ kích hoạt sau khi admin
-              đối chiếu tiền nhận được.
-            </p>
-          </div>
-          {qrUrl && (
-            <img
-              src={qrUrl}
-              alt={`VietQR thanh toán ${amount(pendingOrder.amount)} cho đơn ${pendingOrder.reference}`}
-            />
-          )}
-        </div>
-      )}
-      {data.payment.available && !pendingOrder && (
-        <p className="payment-choice-note">Chọn gói và tạo đơn để nhận mã VietQR có sẵn số tiền cùng nội dung chuyển khoản.</p>
-      )}
+
       <h2 className="subheading">Lịch sử yêu cầu</h2>
       {data.orders.length ? (
         <div className="card list-card">
@@ -262,41 +703,84 @@ export function LegacyBillingAdmin({ notify }) {
     }
   }
   return (
-    <div className="dashboard-content">
-      <h2 className="subheading">Đối chiếu thanh toán</h2>
-      <p className="muted">Chỉ xác nhận sau khi kiểm tra tiền đã vào tài khoản Vietcombank, đúng số tiền và nội dung mã đơn.</p>
+    <div className="management-page">
+      <div className="management-heading">
+        <div>
+          <span className="eyebrow">QUẢN TRỊ DOANH THU</span>
+          <h2>Đối chiếu & Quản lý thanh toán</h2>
+          <p>Kiểm tra và xác nhận các giao dịch chuyển khoản ngân hàng nâng cấp gói dịch vụ nhà tuyển dụng.</p>
+        </div>
+      </div>
+      <div className="management-stats">
+        <div>
+          <small>Tổng đơn hàng</small>
+          <strong>{orders.length}</strong>
+        </div>
+        <div>
+          <small>Đã xác nhận</small>
+          <strong>{orders.filter((o) => o.status === "PAID").length}</strong>
+        </div>
+        <div>
+          <small>Chờ đối chiếu</small>
+          <strong>{orders.filter((o) => o.status === "PENDING").length}</strong>
+        </div>
+      </div>
       {error && <p className="inline-error" role="alert">{error}</p>}
       {orders.length ? (
-        <div className="card list-card">
-          {orders.map((order) => (
-            <div className="list-row wrap" key={order.id}>
-              <div>
-                <strong>{order.plan_name} · {amount(order.amount)}</strong>
-                <small>{order.employer_email} · {order.method === "MOMO" ? "Quét VietQR bằng MoMo" : "Chuyển khoản ngân hàng"}</small>
-                <small>Mã đơn: <code>{order.reference}</code> · {date(order.created_at)}</small>
-                {order.confirmation_reference && <small>Mã giao dịch: {order.confirmation_reference}</small>}
-              </div>
-              <div className="row-actions">
+        <>
+          <div className="management-list-head management-payments-head" aria-hidden="true">
+            <span />
+            <span>Gói dịch vụ & Giá trị</span>
+            <span>Nhà tuyển dụng & Mã đơn</span>
+            <span>Trạng thái</span>
+            <span style={{ textAlign: "right" }}>Thao tác</span>
+          </div>
+          <div className="management-list">
+            {orders.map((order) => (
+              <article className="management-row management-payment-row" key={order.id}>
+                <span className="management-avatar"><CreditCard size={20} /></span>
+                <div className="management-row-main">
+                  <h3>{order.plan_name}</h3>
+                  <p className="job-salary-tag">{amount(order.amount)}</p>
+                </div>
+                <div className="management-row-meta">
+                  <p className="management-email-text">{order.employer_email}</p>
+                  <small>Mã đơn: <code>{order.reference}</code> · {date(order.created_at)}</small>
+                  {order.confirmation_reference && <small> · Giao dịch: {order.confirmation_reference}</small>}
+                </div>
                 <span className={`status-badge status-${order.status.toLowerCase()}`}>
                   {order.status === "PENDING" ? "Chờ đối chiếu" : order.status === "PAID" ? "Đã xác nhận" : "Đã hủy"}
                 </span>
-                {order.status === "PENDING" && <button type="button" className="button button-outline" onClick={() => { setSelected(order); setTransaction(""); }}>Xác nhận</button>}
-              </div>
-            </div>
-          ))}
-        </div>
+                <div className="management-row-actions">
+                  {order.status === "PENDING" ? (
+                    <button type="button" className="button button-primary" onClick={() => { setSelected(order); setTransaction(""); }}>
+                      Xác nhận
+                    </button>
+                  ) : (
+                    <span className="payment-confirmed-pill">Hoàn tất</span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </>
       ) : <EmptyState title="Chưa có đơn thanh toán" text="Đơn mua gói sẽ xuất hiện tại đây." />}
       {selected && (
-        <form className="card form-card payment-confirm-form" onSubmit={confirm}>
-          <h3>Xác nhận đơn {selected.reference}</h3>
-          <p>Đối chiếu giao dịch {amount(selected.amount)} với sao kê Vietcombank trước khi nhập mã giao dịch.</p>
-          <label htmlFor="payment-transaction">Mã giao dịch trên sao kê</label>
-          <input id="payment-transaction" value={transaction} onChange={(event) => setTransaction(event.target.value)} minLength={6} maxLength={160} required />
-          <div className="row-actions">
-            <button className="button button-primary" type="submit" disabled={busy}>Xác nhận đã nhận tiền</button>
-            <button className="button button-outline" type="button" onClick={() => setSelected(null)}>Hủy</button>
+        <div className="modal-backdrop" onClick={() => setSelected(null)}>
+          <div className="modal card" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelected(null)}>×</button>
+            <form className="payment-confirm-form" onSubmit={confirm}>
+              <h3>Xác nhận đơn {selected.reference}</h3>
+              <p>Đối chiếu giao dịch <strong>{amount(selected.amount)}</strong> với sao kê Vietcombank trước khi nhập mã giao dịch.</p>
+              <label htmlFor="payment-transaction" style={{ display: "block", margin: "14px 0 6px", fontSize: "11px", fontWeight: "600", color: "#49301f" }}>Mã giao dịch trên sao kê</label>
+              <input id="payment-transaction" value={transaction} onChange={(event) => setTransaction(event.target.value)} minLength={6} maxLength={160} required style={{ width: "100%", padding: "10px 12px", border: "1.5px solid #dfcebb", borderRadius: "8px", fontSize: "13px" }} />
+              <div className="row-actions" style={{ marginTop: "18px", display: "flex", gap: "10px" }}>
+                <button className="button button-primary" type="submit" disabled={busy}>Xác nhận đã nhận tiền</button>
+                <button className="button button-outline" type="button" onClick={() => setSelected(null)}>Hủy</button>
+              </div>
+            </form>
           </div>
-        </form>
+        </div>
       )}
     </div>
   );
